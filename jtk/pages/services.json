@@ -1,19 +1,19 @@
 {
   "id": "01a24bc5-ffca-727a-8b3b-993835a9bb01",
   "path": "/services",
-  "name": "Services",
+  "name": "Услуги и цены",
   "seo": {
-    "title": "Services and prices",
-    "description": "What _romanovna.beauty_ does, how long it takes and what it costs."
+    "title": "Услуги и цены — ресницы и брови в Рустави",
+    "description": "Прайс _romanovna.beauty_: наращивание ресниц, снятие, коррекция, окрашивание и ламинирование бровей. Цены в лари."
   },
   "blocks": [
     {
       "_key": "intr0001",
       "type": "intro",
       "v": 1,
-      "eyebrow": "_romanovna.beauty_",
-      "title": "Services and prices",
-      "lead": "Prices include materials unless it says otherwise. Ask us about anything that is not on the list."
+      "eyebrow": "Прайс",
+      "title": "Услуги и цены",
+      "lead": "Все цены — в лари. Сначала ресницы, ниже — брови и комплексы."
     },
     {
       "_key": "serv0002",

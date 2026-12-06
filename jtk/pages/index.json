@@ -3,191 +3,102 @@
   "path": "/",
   "name": "Главная",
   "seo": {
-    "description": "_romanovna.beauty_ in Zurich: services and prices, the team, opening hours and how to reach us.",
-    "title": "_romanovna.beauty_ — good work, done with care"
+    "title": "Наращивание ресниц и брови в Рустави — _romanovna.beauty_",
+    "description": "Наращивание ресниц (классика, 2D, 3D), коррекция, окрашивание и ламинирование бровей в Рустави. Цены в прайсе, запись через форму."
   },
   "blocks": [
     {
       "_key": "hero0001",
       "type": "hero",
       "v": 1,
+      "eyebrow": "Ресницы и брови · Рустави",
+      "title": "Ресницы и брови в Рустави",
+      "lead": "Наращивание ресниц — классика, 2D и 3D. Коррекция, окрашивание и ламинирование бровей. Цены — в прайсе, запись — через форму.",
+      "cta_label": "Записаться",
       "cta_href": "#contact",
-      "cta_label": "Write to us",
-      "eyebrow": "_romanovna.beauty_ · Zurich",
-      "image": {
-        "alt": "A long oak table in morning light, two ceramic cups and a folded linen cloth",
-        "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/a7a52f1ef1b7c2b1.jpg"
-      },
-      "lead": "Tell people in one or two sentences what you do, for whom, and why it is worth the visit.",
-      "more_href": "/services",
-      "more_label": "Services and prices",
-      "title": "Good work, done with care."
+      "more_label": "Услуги и цены",
+      "more_href": "/services"
     },
     {
       "_key": "valu0001",
       "type": "values",
       "v": 1,
-      "eyebrow": "What matters to us",
+      "eyebrow": "Коротко о главном",
+      "title": "Просто и понятно.",
       "items": [
         {
           "_key": "valu0101",
-          "text": "We listen first and work second. Nobody is rushed, and nothing is decided for you.",
-          "title": "Time for you"
+          "title": "Ресницы и брови в одном месте",
+          "text": "Наращивание, коррекция, окрашивание и ламинирование — можно сделать за один визит."
         },
         {
           "_key": "valu0102",
-          "text": "What it costs is written down before we start, and that is what you pay.",
-          "title": "Honest prices"
+          "title": "Цены без сюрпризов",
+          "text": "Все цены — на странице услуг. Доплаты названы заранее, например +5 лари за изгиб L, M или цветные ресницы."
         },
         {
           "_key": "valu0103",
-          "text": "If something is not right, tell us. We put it right, without a discussion.",
-          "title": "Work we stand behind"
+          "title": "Коррекция выгоднее",
+          "text": "Коррекция наращивания стоит 70% от цены наращивания."
         }
-      ],
-      "title": "Three promises, kept every day."
+      ]
     },
     {
       "_key": "serv0001",
       "type": "services_list",
       "v": 1,
-      "eyebrow": "Services and prices",
-      "lead": "Every visit starts with a conversation. These are the things people ask us for most.",
+      "eyebrow": "Услуги и цены",
+      "title": "Что мы делаем и сколько это стоит.",
+      "lead": "Самое популярное — наращивание ресниц. Полный прайс, включая брови, — на отдельной странице.",
       "limit": 3,
-      "more_label": "All services and prices",
-      "title": "What we do, and what it costs."
-    },
-    {
-      "_key": "gall0001",
-      "type": "gallery",
-      "v": 1,
-      "arrangement": "ragged",
-      "eyebrow": "A look inside",
-      "images": [
-        {
-          "_key": "gall0101",
-          "alt": "A bentwood chair with a wool blanket by a linen curtain",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/3293c35698d6a860.jpg"
-        },
-        {
-          "_key": "gall0102",
-          "alt": "Folded linen in sand, oat and rust on a plaster shelf",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/7e3e64956981dd4e.jpg"
-        },
-        {
-          "_key": "gall0103",
-          "alt": "Afternoon sun and the shadow of a window on a white wall, a wooden stool below",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/6873bb8c13a2c7b8.jpg"
-        },
-        {
-          "_key": "gall0104",
-          "alt": "Hand-thrown cups and bowls on an oak shelf",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/3d1d56369e29625d.jpg"
-        },
-        {
-          "_key": "gall0105",
-          "alt": "Dried branches in a stoneware vase on an oak sideboard at dusk",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/6d57350539d23c41.jpg"
-        },
-        {
-          "_key": "gall0106",
-          "alt": "Oak grain, a sharpened pencil and a few shavings in raking light",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/25efd8c76f202a73.jpg"
-        },
-        {
-          "_key": "gall0107",
-          "alt": "Scissors, a brush, a brass ruler and twine on a pegboard",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/c13d9440f0c3dbdb.jpg"
-        },
-        {
-          "_key": "gall0108",
-          "alt": "An open door onto a bright room with a bench, a basket and a tree",
-          "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/0c4da58756d199a4.jpg"
-        }
-      ],
-      "title": "The room, the tools, the details."
-    },
-    {
-      "_key": "team0001",
-      "type": "team_list",
-      "v": 1,
-      "eyebrow": "Who you will meet",
-      "lead": "Three people, each with their own craft, and one way of working.",
-      "title": "A small team, one standard."
-    },
-    {
-      "_key": "test0001",
-      "type": "testimonials",
-      "v": 1,
-      "eyebrow": "In their words",
-      "items": [
-        {
-          "_key": "test0101",
-          "detail": "an example",
-          "name": "Anna",
-          "quote": "They listened, explained every step and finished exactly when they said they would."
-        },
-        {
-          "_key": "test0102",
-          "detail": "an example",
-          "name": "Luca",
-          "quote": "Calm, careful and honest about the price. I have recommended them to everyone I know."
-        },
-        {
-          "_key": "test0103",
-          "detail": "an example",
-          "name": "Mira",
-          "quote": "The kind of place you go back to, because nothing has to be explained twice."
-        }
-      ],
-      "title": "What people tell us."
+      "more_label": "Все услуги и цены"
     },
     {
       "_key": "ques0001",
       "type": "questions",
       "v": 1,
+      "title": "Вопросы и ответы.",
       "items": [
         {
           "_key": "ques0101",
-          "answer": "Yes, so that there is time for you when you arrive. Write to us or call, and we will find a time that suits you.",
-          "question": "Do I need an appointment?"
+          "question": "Сколько времени занимает наращивание?",
+          "answer": "Классика — около 1,5–2 часов, 2D — около 2–2,3 часа, 3D — около 2–2,5 часа."
         },
         {
           "_key": "ques0102",
-          "answer": "By card or in cash, at the end of the visit.",
-          "question": "How do I pay?"
+          "question": "Сколько стоит коррекция ресниц?",
+          "answer": "70% от стоимости наращивания."
         },
         {
           "_key": "ques0103",
-          "answer": "Let us know a day before and it costs nothing. Later than that, we may charge half the price.",
-          "question": "What if I have to cancel?"
+          "question": "Можно ли снять наращённые ресницы?",
+          "answer": "Да. Снятие своей работы без нового наращивания стоит 10 лари, чужой работы — 15 лари."
         },
         {
           "_key": "ques0104",
-          "answer": "Of course. Tell us when you book, so that there is a chair for them too.",
-          "question": "Can I bring someone along?"
+          "question": "Чем отличаются классика, 2D и 3D?",
+          "answer": "Это разный объём. Классика — самый лёгкий вариант, 2D и 3D делают взгляд выразительнее. Подскажем, что подойдёт вам, когда вы запишетесь."
         },
         {
           "_key": "ques0105",
-          "answer": "There is a public car park two minutes away, and the tram stops almost at the door.",
-          "question": "Where can I park?"
+          "question": "Как записаться?",
+          "answer": "Оставьте заявку в форме внизу страницы: имя, как с вами связаться, и что интересует. Мы свяжемся с вами."
         }
-      ],
-      "title": "Questions, answered."
+      ]
     },
     {
       "_key": "ctab0001",
       "type": "cta_banner",
       "v": 1,
-      "contact_label": "Телефон или почта",
-      "cta_href": "#contact",
-      "cta_label": "Отправить",
       "form": true,
-      "lead": "Tell us what you have in mind. We answer within one working day.",
-      "message_label": "Сообщение",
+      "title": "Записаться.",
+      "lead": "Напишите, что хотите сделать — наращивание, брови или и то и другое. Мы свяжемся с вами и подберём время.",
+      "cta_label": "Отправить заявку",
+      "cta_href": "#contact",
       "name_label": "Имя",
-      "title": "Write to us.",
-      "topic_label": "О чём речь"
+      "contact_label": "Телефон или Instagram",
+      "topic_label": "Какая услуга интересует",
+      "message_label": "Пожелания и удобное время"
     }
   ]
 }

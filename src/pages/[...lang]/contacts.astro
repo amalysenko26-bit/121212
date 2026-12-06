@@ -1,0 +1,27 @@
+---
+/**
+ * Contacts: the page's own heading, then the way in — the enquiry form and the
+ * card of contacts, drawn by the Contact section from the home page's form
+ * block (the form's words are that block's).
+ */
+import Layout from '../../layouts/Layout.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { site } from '../../lib/site';
+import { FRAME } from '../../lib/sections';
+import { localeOf, localeParams } from '../../lib/locale';
+
+export const getStaticPaths = localeParams;
+
+const locale = localeOf(Astro.url.pathname);
+const page = site.page('/contacts', locale);
+const cta = site.page('/', locale).block('cta_banner');
+const Page = FRAME.Page;
+const seo = (key: string): string => (typeof page.seo[key] === 'string' ? (page.seo[key] as string) : '');
+---
+
+<Layout title={seo('title') || page.name || ''} description={seo('description')} alternates={site.alternatesOf(page)} languages={site.languagesOf(page)}>
+  <main id="content">
+    <Page page={page} />
+    <Contact block={cta} locale={locale} contact />
+  </main>
+</Layout>
