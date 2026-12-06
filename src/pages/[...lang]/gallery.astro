@@ -1,0 +1,23 @@
+---
+/**
+ * The gallery: the page's own heading and its photographs, drawn by the
+ * sections of the page (src/components/site/Page.astro).
+ */
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../lib/site';
+import { FRAME } from '../../lib/sections';
+import { localeOf, localeParams } from '../../lib/locale';
+
+export const getStaticPaths = localeParams;
+
+const locale = localeOf(Astro.url.pathname);
+const page = site.page('/gallery', locale);
+const Page = FRAME.Page;
+const seo = (key: string): string => (typeof page.seo[key] === 'string' ? (page.seo[key] as string) : '');
+---
+
+<Layout title={seo('title') || page.name || ''} description={seo('description')} alternates={site.alternatesOf(page)} languages={site.languagesOf(page)}>
+  <main id="content">
+    <Page page={page} />
+  </main>
+</Layout>

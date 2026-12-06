@@ -54,6 +54,19 @@
       "more_label": "Все услуги и цены"
     },
     {
+      "_key": "gall0001",
+      "type": "gallery",
+      "v": 1,
+      "arrangement": "ragged",
+      "eyebrow": "Работы",
+      "title": "Так выглядит результат.",
+      "images": [
+        { "_key": "gall0101", "alt": "Наращённые ресницы и оформленные брови, крупный план", "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/0ab7ed283b266679.jpg" },
+        { "_key": "gall0102", "alt": "Объёмные наращённые ресницы и брови, крупный план", "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/82eab2a30a911175.jpg" },
+        { "_key": "gall0103", "alt": "Оформленные брови и взгляд, крупный план", "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/88f4c0a2ca0e0a83.jpg" }
+      ]
+    },
+    {
       "_key": "ques0001",
       "type": "questions",
       "v": 1,
