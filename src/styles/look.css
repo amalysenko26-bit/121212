@@ -333,3 +333,58 @@ html .entry dt {
 html .entry dd {
   margin: 0;
 }
+
+
+/* ── harmony: rhythm of grounds, an editorial ornament, softer surfaces ───── */
+
+.label--accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--accent-ink);
+}
+.label--accent::before {
+  content: '';
+  inline-size: 2rem;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Every other band rests on a deeper paper, so the page breathes in turns. */
+.s.values,
+.s.faq,
+.s.quotes {
+  background: var(--paper-deep);
+}
+.s.values,
+.s.faq {
+  border-radius: var(--r-4);
+  margin-inline: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.s.values .values__title,
+.s.ledger .ledger__price {
+  color: var(--accent-ink);
+}
+
+.s.pictures :is(.shot__frame) {
+  box-shadow: 0 24px 44px -32px rgb(var(--glow) / 0.5);
+}
+
+.s.ledger .ledger__row {
+  transition: background var(--dur) var(--ease);
+}
+.s.ledger .ledger__row:hover {
+  background: color-mix(in srgb, var(--paper-deep) 70%, transparent);
+}
+
+html h2 em,
+html h1 em {
+  font-style: italic;
+  color: var(--accent-deep);
+}
+
+html ::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
