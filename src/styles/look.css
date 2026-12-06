@@ -561,3 +561,78 @@ html summary {
     text-align: center;
   }
 }
+
+/* ── Outlines: the tools of the work, drawn as faint line-art in the corners of the bands ── */
+:root {
+  --ico-tweezers: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M60 10c-9 0-11 7-11 14L36 112%22/%3E%3Cpath d=%22M60 10c9 0 11 7 11 14l13 88%22/%3E%3Cpath d=%22M36 112l5-2M84 112l-5-2%22/%3E%3Cpath d=%22M52 60h16M50 76h20%22/%3E%3C/svg%3E");
+  --ico-eye: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 70Q60 22 112 70Q60 100 8 70Z%22/%3E%3Ccircle cx=%2260%22 cy=%2268%22 r=%2212%22/%3E%3Ccircle cx=%2260%22 cy=%2268%22 r=%224%22/%3E%3Cpath d=%22M14 62L6 52M30 50L24 38M48 42L45 28M72 42L75 28M90 50L96 38M106 62L114 52%22/%3E%3C/svg%3E");
+  --ico-spoolie: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M30 108L72 52%22/%3E%3Crect x=%2262%22 y=%2214%22 width=%2222%22 height=%2246%22 rx=%2211%22 transform=%22rotate%2836 73 37%29%22/%3E%3Cpath d=%22M62 30l-8-4M68 22l-8-6M80 18l4-8M86 26l8-4M90 36l9-1M86 46l8 4%22/%3E%3C/svg%3E");
+  --ico-sparkle: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M60 8C64 40 80 56 112 60 80 64 64 80 60 112 56 80 40 64 8 60 40 56 56 40 60 8Z%22/%3E%3Cpath d=%22M96 14v14M89 21h14M22 96v12M16 102h12%22/%3E%3C/svg%3E");
+  --ico-lash: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 96C34 48 74 28 108 40%22/%3E%3Cpath d=%22M26 82L16 66M40 66L32 48M56 54L52 36M72 46L72 28M88 42L94 26%22/%3E%3C/svg%3E");
+  --ico-brow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 74C36 40 78 34 110 56C80 54 44 62 10 74Z%22/%3E%3Cpath d=%22M26 66l-2 10M40 58l-2 10M54 54l-1 10M68 52l0 10M82 53l1 10M96 56l2 8%22/%3E%3C/svg%3E");
+}
+
+.s {
+  overflow-x: clip;
+}
+.s > .s__in {
+  position: relative;
+  z-index: 1;
+}
+.s::before,
+.s::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inline-size: clamp(5.5rem, 13vw, 10rem);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--gold), var(--accent-hot));
+  -webkit-mask: var(--ico-sparkle) center / contain no-repeat;
+  mask: var(--ico-sparkle) center / contain no-repeat;
+  opacity: 0.2;
+  transition: opacity 1.2s ease;
+}
+/* each band takes two different tools, turned a little */
+.s:nth-of-type(4n + 1)::before { -webkit-mask-image: var(--ico-tweezers); mask-image: var(--ico-tweezers); inset: 8% 3% auto auto; rotate: 24deg; }
+.s:nth-of-type(4n + 1)::after  { -webkit-mask-image: var(--ico-sparkle);  mask-image: var(--ico-sparkle);  inset: auto auto 6% 2%; inline-size: clamp(3rem, 6vw, 5rem); }
+.s:nth-of-type(4n + 2)::before { -webkit-mask-image: var(--ico-eye);      mask-image: var(--ico-eye);      inset: 6% auto auto 2%; rotate: -8deg; inline-size: clamp(6rem, 15vw, 12rem); }
+.s:nth-of-type(4n + 2)::after  { -webkit-mask-image: var(--ico-spoolie);  mask-image: var(--ico-spoolie);  inset: auto 4% 5% auto; rotate: -28deg; }
+.s:nth-of-type(4n + 3)::before { -webkit-mask-image: var(--ico-lash);     mask-image: var(--ico-lash);     inset: 5% 4% auto auto; rotate: 6deg; inline-size: clamp(6rem, 15vw, 12rem); }
+.s:nth-of-type(4n + 3)::after  { -webkit-mask-image: var(--ico-brow);     mask-image: var(--ico-brow);     inset: auto auto 7% 3%; rotate: -10deg; }
+.s:nth-of-type(4n)::before     { -webkit-mask-image: var(--ico-sparkle);  mask-image: var(--ico-sparkle);  inset: 10% auto auto 4%; inline-size: clamp(3rem, 6vw, 5rem); }
+.s:nth-of-type(4n)::after      { -webkit-mask-image: var(--ico-tweezers); mask-image: var(--ico-tweezers); inset: auto 3% 6% auto; rotate: -32deg; }
+@media (max-width: 40rem) {
+  .s::before,
+  .s::after {
+    opacity: 0.13;
+  }
+}
+
+/* ── More colour: washes of lilac, champagne and peach, a different pair for each band ── */
+.s:not(.values):not(.faq):not(.quotes):not(.reach):nth-of-type(3n + 1) {
+  background-image:
+    radial-gradient(42rem 26rem at 96% 6%, rgb(205 178 214 / 0.26), transparent 70%),
+    radial-gradient(36rem 24rem at 2% 98%, rgb(246 222 170 / 0.3), transparent 70%);
+}
+.s:not(.values):not(.faq):not(.quotes):not(.reach):nth-of-type(3n + 2) {
+  background-image:
+    radial-gradient(40rem 26rem at 4% 8%, rgb(255 200 180 / 0.3), transparent 70%),
+    radial-gradient(38rem 24rem at 98% 94%, rgb(196 168 210 / 0.22), transparent 70%);
+}
+.s:not(.values):not(.faq):not(.quotes):not(.reach):nth-of-type(3n) {
+  background-image:
+    radial-gradient(44rem 26rem at 90% 90%, rgb(240 190 200 / 0.3), transparent 70%),
+    radial-gradient(34rem 22rem at 6% 4%, rgb(232 210 160 / 0.28), transparent 70%);
+}
+.s.values,
+.s.faq {
+  background-image:
+    radial-gradient(34rem 20rem at 92% 10%, rgb(205 178 214 / 0.35), transparent 70%),
+    linear-gradient(165deg, #f8e6e0 0%, var(--paper-deep) 55%, #f3dfd6 100%);
+}
+.s.quotes {
+  background-image:
+    radial-gradient(34rem 20rem at 8% 90%, rgb(246 222 170 / 0.4), transparent 70%),
+    linear-gradient(165deg, #f8e6e0 0%, var(--paper-deep) 55%, #f3dfd6 100%);
+}

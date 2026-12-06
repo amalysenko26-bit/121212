@@ -16,6 +16,7 @@ import { under } from '../lib/under';
 import { copyFor } from '../copy';
 import { localeOf, langOf } from '../lib/locale';
 import Languages from '../components/Languages.astro';
+import Atmosphere from '../components/Atmosphere.astro';
 import { RASTER_MARK } from '../lib/icon';
 import { FRAME } from '../lib/sections';
 import { GLASS, SOLID, groundOf, rgbOf } from '../lib/ground.mjs';
@@ -452,6 +453,7 @@ const businessSchema = {
       (12 October 2026).
     */}
     <a class="skip-link" href="#content" data-jtk-fixed lang={COPY.WORDS_LANG || undefined}>{COPY.A11Y.skipToContent}</a>
+    <Atmosphere />
     {Header && <Header languages={languages} locale={locale} />}
     <slot />
     {Footer && <Footer locale={locale} />}

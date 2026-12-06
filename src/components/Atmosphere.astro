@@ -1,0 +1,179 @@
+---
+/**
+ * The atmosphere: an eye that opens when the site is entered, and snow over the
+ * season. Both are decoration — they take no click, hold no text, and give way to
+ * `prefers-reduced-motion`.
+ */
+---
+
+<script is:inline>
+  /* The lid plays on the first page of a visit, and on the home page every time. */
+  (function () {
+    try {
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var home = /^\/(?:[a-z]{2}\/)?$/.test(location.pathname.replace(/index\.html$/, ''));
+      var seen = sessionStorage.getItem('lid') === '1';
+      if (still || (seen && !home && !/[?&]lid\b/.test(location.search))) return;
+      sessionStorage.setItem('lid', '1');
+      document.documentElement.classList.add('lid-on');
+      setTimeout(function () { document.documentElement.classList.remove('lid-on'); }, 4200);
+    } catch (e) {}
+  })();
+</script>
+
+<div class="lid" aria-hidden="true">
+  <div class="lid__dark"></div>
+  <svg class="lid__top" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="lidSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b0b10" />
+        <stop offset="0.8" stop-color="#2a1519" />
+        <stop offset="1" stop-color="#4a2430" />
+      </linearGradient>
+    </defs>
+    <path d="M0 -10H1000V150Q500 330 0 150Z" fill="url(#lidSkin)"></path>
+    <path d="M0 150Q500 330 1000 150" fill="none" stroke="#e6d3ae" stroke-opacity="0.45" stroke-width="1.2" vector-effect="non-scaling-stroke"></path>
+    <path d="M30.0 160.5Q0.1 193.8 -11.8 201.7 M50.9 167.4Q20.9 202.4 9.0 210.8 M71.8 174.0Q41.9 210.7 30.0 219.6 M92.7 180.3Q63.0 218.7 51.2 228.0 M113.6 186.2Q84.3 226.3 72.6 236.0 M134.4 191.9Q105.8 233.5 94.3 243.7 M155.3 197.2Q127.4 240.4 116.1 251.0 M176.2 202.3Q149.1 246.9 138.2 257.9 M197.1 207.0Q171.0 253.0 160.5 264.5 M218.0 211.4Q193.0 258.8 182.9 270.6 M238.9 215.5Q215.1 264.2 205.5 276.4 M259.8 219.2Q237.4 269.2 228.3 281.8 M280.7 222.7Q259.7 273.9 251.3 286.8 M301.6 225.8Q282.2 278.2 274.4 291.4 M322.4 228.7Q304.8 282.0 297.7 295.6 M343.3 231.2Q327.5 285.5 321.1 299.4 M364.2 233.4Q350.3 288.7 344.7 302.8 M385.1 235.2Q373.2 291.4 368.3 305.7 M406.0 236.8Q396.1 293.7 392.1 308.3 M426.9 238.1Q419.1 295.6 415.9 310.4 M447.8 239.0Q442.2 297.1 439.9 312.0 M468.7 239.6Q465.3 298.1 463.9 313.2 M489.6 240.0Q488.4 298.7 488.0 313.8 M510.4 240.0Q511.6 298.7 512.0 313.8 M531.3 239.6Q534.7 298.1 536.1 313.2 M552.2 239.0Q557.8 297.1 560.1 312.0 M573.1 238.1Q580.9 295.6 584.1 310.4 M594.0 236.8Q603.9 293.7 607.9 308.3 M614.9 235.2Q626.8 291.4 631.7 305.7 M635.8 233.4Q649.7 288.7 655.3 302.8 M656.7 231.2Q672.5 285.5 678.9 299.4 M677.6 228.7Q695.2 282.0 702.3 295.6 M698.4 225.8Q717.8 278.2 725.6 291.4 M719.3 222.7Q740.3 273.9 748.7 286.8 M740.2 219.2Q762.6 269.2 771.7 281.8 M761.1 215.5Q784.9 264.2 794.5 276.4 M782.0 211.4Q807.0 258.8 817.1 270.6 M802.9 207.0Q829.0 253.0 839.5 264.5 M823.8 202.3Q850.9 246.9 861.8 257.9 M844.7 197.2Q872.6 240.4 883.9 251.0 M865.6 191.9Q894.2 233.5 905.7 243.7 M886.4 186.2Q915.7 226.3 927.4 236.0 M907.3 180.3Q937.0 218.7 948.8 228.0 M928.2 174.0Q958.1 210.7 970.0 219.6 M949.1 167.4Q979.1 202.4 991.0 210.8 M970.0 160.5Q999.9 193.8 1011.8 201.7" fill="none" stroke="#120609" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <svg class="lid__bot" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
+    <path d="M0 310H1000V150Q500 -30 0 150Z" fill="url(#lidSkin)"></path>
+    <path d="M0 150Q500 -30 1000 150" fill="none" stroke="#e6d3ae" stroke-opacity="0.35" stroke-width="1.2" vector-effect="non-scaling-stroke"></path>
+  </svg>
+</div>
+
+<canvas class="snow" aria-hidden="true"></canvas>
+
+<style is:global>
+  /* ── the eye opening ── */
+  .lid {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  html.lid-on .lid {
+    display: block;
+  }
+  .lid__dark {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 60% at 50% 50%, #3a1c24, #160709 80%);
+    animation: lid-light 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+  }
+  .lid__top,
+  .lid__bot {
+    position: absolute;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: 62vh;
+    overflow: visible;
+    will-change: transform;
+  }
+  .lid__top {
+    inset-block-start: 0;
+    animation: lid-up 2.7s cubic-bezier(0.55, 0, 0.15, 1) 0.2s both;
+  }
+  .lid__bot {
+    inset-block-end: 0;
+    animation: lid-down 2.7s cubic-bezier(0.55, 0, 0.15, 1) 0.2s both;
+  }
+  @keyframes lid-up {
+    0% { transform: translateY(0); }
+    22% { transform: translateY(-9%); }
+    34% { transform: translateY(-2%); }
+    46% { transform: translateY(-14%); }
+    56% { transform: translateY(-8%); }
+    100% { transform: translateY(-112%); }
+  }
+  @keyframes lid-down {
+    0% { transform: translateY(0); }
+    46% { transform: translateY(3%); }
+    100% { transform: translateY(108%); }
+  }
+  @keyframes lid-light {
+    0% { opacity: 1; }
+    55% { opacity: 0.55; }
+    100% { opacity: 0; }
+  }
+  html.lid-on .hx .hx__title,
+  html.lid-on .hx .hx__eyebrow {
+    animation-delay: 1.9s !important;
+  }
+
+  /* ── snow ── */
+  .snow {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 60;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  /* Snow in the weeks around the New Year. Soft white flakes with a rose halo, so
+     they read on the light paper as well as on the dark footage. */
+  const canvas = document.querySelector<HTMLCanvasElement>('.snow');
+  const month = new Date().getMonth();
+  const season = month === 11 || month === 0 || /[?&]snow\b/.test(location.search);
+  if (canvas && season && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = canvas.getContext('2d')!;
+    let w = 0;
+    let h = 0;
+    const small = innerWidth < 700;
+    const count = small ? 34 : 70;
+    type Flake = { x: number; y: number; r: number; v: number; s: number; p: number; star: boolean };
+    const flakes: Flake[] = [];
+    const fit = () => {
+      const k = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * k;
+      canvas.height = h * k;
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+    };
+    const make = (top: boolean): Flake => {
+      const r = 1.2 + Math.random() * 3.2;
+      return { x: Math.random() * w, y: top ? -10 : Math.random() * h, r, v: 0.35 + r * 0.22, s: 0.4 + Math.random() * 0.9, p: Math.random() * 6.28, star: r > 3.2 && Math.random() < 0.5 };
+    };
+    fit();
+    addEventListener('resize', fit);
+    for (let i = 0; i < count; i++) flakes.push(make(false));
+    let t = 0;
+    const draw = () => {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.v;
+        f.x += Math.sin(t * f.s + f.p) * 0.45 + 0.12;
+        if (f.y > h + 10) Object.assign(f, make(true));
+        if (f.x > w + 10) f.x = -10;
+        ctx.shadowColor = 'rgba(181,101,111,0.55)';
+        ctx.shadowBlur = 5;
+        ctx.fillStyle = 'rgba(255,255,255,0.94)';
+        if (f.star) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let a = 0; a < 3; a++) {
+            const q = f.p + (a * Math.PI) / 3 + t * 0.2;
+            ctx.moveTo(f.x - Math.cos(q) * f.r * 1.7, f.y - Math.sin(q) * f.r * 1.7);
+            ctx.lineTo(f.x + Math.cos(q) * f.r * 1.7, f.y + Math.sin(q) * f.r * 1.7);
+          }
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, 6.283);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    draw();
+  } else if (canvas) {
+    canvas.remove();
+  }
+</script>
