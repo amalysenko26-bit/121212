@@ -42,9 +42,16 @@ const effects = [
   {
     key: 'd4',
     label: '4D',
-    title: '4D — максимальный объём',
-    text: 'Густой веер из нескольких тончайших ресничек: самый яркий и плотный эффект. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
+    title: '4D',
+    text: 'Густой веер из четырёх тончайших ресничек: очень плотный, выразительный взгляд. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
     volume: 4,
+  },
+  {
+    key: 'd5',
+    label: '5D',
+    title: '5D — максимальный объём',
+    text: 'Самый густой и яркий эффект: веер из пяти и более тончайших ресничек на каждую свою. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
+    volume: 5,
   },
 ];
 ---
@@ -54,45 +61,92 @@ const effects = [
     <div class="eye__stage" data-eye-stage>
       <svg class="eye__svg" viewBox="0 0 640 340" role="img" aria-label="Иллюстрация глаза: ресницы меняются в зависимости от выбранного эффекта" preserveAspectRatio="xMidYMid meet">
         <defs>
+          <radialGradient id="eye-skin" cx="50%" cy="48%" r="75%">
+            <stop offset="0" stop-color="#f4d6c7"></stop>
+            <stop offset="0.7" stop-color="#ebbfae"></stop>
+            <stop offset="1" stop-color="#dfa896"></stop>
+          </radialGradient>
+          <radialGradient id="eye-sclera" cx="52%" cy="62%" r="62%">
+            <stop offset="0" stop-color="#fffbf7"></stop>
+            <stop offset="0.65" stop-color="#f6ece6"></stop>
+            <stop offset="1" stop-color="#dcbfb7"></stop>
+          </radialGradient>
           <radialGradient id="eye-iris" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#7a4b2a"></stop>
-            <stop offset="0.55" stop-color="#a8703f"></stop>
-            <stop offset="0.85" stop-color="#5a3520"></stop>
-            <stop offset="1" stop-color="#2e1a10"></stop>
+            <stop offset="0" stop-color="#c58e55"></stop>
+            <stop offset="0.38" stop-color="#9a6535"></stop>
+            <stop offset="0.78" stop-color="#6a4326"></stop>
+            <stop offset="1" stop-color="#2c180e"></stop>
           </radialGradient>
-          <radialGradient id="eye-skin" cx="50%" cy="45%" r="70%">
-            <stop offset="0" stop-color="#f6dcd0"></stop>
-            <stop offset="1" stop-color="#efc7ba"></stop>
+          <radialGradient id="eye-duct" cx="50%" cy="50%" r="60%">
+            <stop offset="0" stop-color="#eba9a6"></stop>
+            <stop offset="1" stop-color="#c9797c"></stop>
           </radialGradient>
-          <linearGradient id="eye-shade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#8a3f4c" stop-opacity="0.34"></stop>
-            <stop offset="1" stop-color="#8a3f4c" stop-opacity="0"></stop>
+          <linearGradient id="eye-lid" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#e7b3a4" stop-opacity="0"></stop>
+            <stop offset="0.55" stop-color="#d79a8f" stop-opacity="0.25"></stop>
+            <stop offset="1" stop-color="#a65f60" stop-opacity="0.5"></stop>
           </linearGradient>
+          <linearGradient id="eye-cast" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c0f0b" stop-opacity="0.55"></stop>
+            <stop offset="0.45" stop-color="#1c0f0b" stop-opacity="0.12"></stop>
+            <stop offset="1" stop-color="#1c0f0b" stop-opacity="0"></stop>
+          </linearGradient>
+          <filter id="eye-b1" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter>
+          <filter id="eye-b4" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+          <filter id="eye-b12" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="12"></feGaussianBlur></filter>
+          <filter id="eye-grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"></feTurbulence>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0.55 -0.12"></feColorMatrix>
+          </filter>
           <clipPath id="eye-open"><path d="M96 214 C190 70 410 40 548 176 C440 262 220 270 96 214Z"></path></clipPath>
         </defs>
 
+        <!-- skin -->
         <rect width="640" height="340" rx="28" fill="url(#eye-skin)"></rect>
-        <!-- the brow -->
-        <path d="M70 92 C170 18 380 -6 590 82" fill="none" stroke="#6b4a3e" stroke-width="22" stroke-linecap="round" opacity="0.5"></path>
-        <!-- the lid fold -->
-        <path d="M112 196 C196 44 414 14 566 150" fill="none" stroke="#c98d86" stroke-width="3" stroke-linecap="round" opacity="0.65"></path>
-        <path d="M96 214 C190 70 410 40 548 176 L548 170 C410 30 190 60 96 206Z" fill="url(#eye-shade)"></path>
+        <rect width="640" height="340" rx="28" filter="url(#eye-grain)" opacity="0.5"></rect>
+        <ellipse cx="330" cy="205" rx="300" ry="112" fill="#a8585d" opacity="0.2" filter="url(#eye-b12)"></ellipse>
+        <ellipse cx="330" cy="86" rx="230" ry="40" fill="#fff3ec" opacity="0.35" filter="url(#eye-b12)"></ellipse>
+
+        <!-- brow -->
+        <path d="M80 108 C170 52 380 24 592 106" fill="none" stroke="#5d3d32" stroke-width="22" stroke-linecap="round" opacity="0.28" filter="url(#eye-b4)"></path>
+        <path data-eye-brow fill="#4e3228" opacity="0.88"></path>
+
+        <!-- the lid: crease, fold, shade -->
+        <path d="M96 214 C190 70 410 40 548 176 C566 150 414 14 112 196Z" fill="url(#eye-lid)"></path>
+        <path d="M112 196 C196 44 414 14 566 150" fill="none" stroke="#a9615f" stroke-width="3.4" stroke-linecap="round" opacity="0.5" filter="url(#eye-b1)"></path>
+        <ellipse cx="116" cy="208" rx="40" ry="30" fill="#9c4f55" opacity="0.28" filter="url(#eye-b4)"></ellipse>
+
         <!-- the eye -->
-        <path d="M96 214 C190 70 410 40 548 176 C440 262 220 270 96 214Z" fill="#fffaf6"></path>
+        <path d="M96 214 C190 70 410 40 548 176 C440 262 220 270 96 214Z" fill="url(#eye-sclera)"></path>
         <g clip-path="url(#eye-open)">
           <g data-eye-iris>
             <circle cx="330" cy="170" r="84" fill="url(#eye-iris)"></circle>
-            <circle cx="330" cy="170" r="84" fill="none" stroke="#2e1a10" stroke-width="5" opacity="0.5"></circle>
-            <circle cx="330" cy="170" r="35" fill="#120907"></circle>
-            <circle cx="356" cy="145" r="13" fill="#fff" opacity="0.9"></circle>
-            <circle cx="308" cy="196" r="6" fill="#fff" opacity="0.45"></circle>
+            <g data-eye-fibres>
+              <path data-a fill="none" stroke="#e6b47e" stroke-width="0.9" opacity="0.4"></path>
+              <path data-b fill="none" stroke="#33190d" stroke-width="1" opacity="0.45"></path>
+            </g>
+            <circle cx="330" cy="170" r="46" fill="none" stroke="#dca860" stroke-width="6" opacity="0.4" filter="url(#eye-b1)"></circle>
+            <circle cx="330" cy="170" r="81" fill="none" stroke="#150a06" stroke-width="10" opacity="0.75" filter="url(#eye-b1)"></circle>
+            <circle cx="330" cy="170" r="34" fill="#0b0504"></circle>
+            <ellipse cx="357" cy="142" rx="17" ry="12" fill="#fff" opacity="0.88" filter="url(#eye-b1)"></ellipse>
+            <ellipse cx="303" cy="202" rx="9" ry="5" fill="#fff" opacity="0.32" filter="url(#eye-b1)"></ellipse>
           </g>
+          <!-- the lid throws its shade on the eye -->
+          <rect x="90" y="40" width="470" height="150" fill="url(#eye-cast)"></rect>
+          <path d="M96 214 C190 70 410 40 548 176" fill="none" stroke="#1c0f0b" stroke-width="11" opacity="0.4" filter="url(#eye-b4)"></path>
         </g>
-        <path d="M96 214 C220 270 440 262 548 176" fill="none" stroke="#b9807a" stroke-width="2" opacity="0.7"></path>
-        <path data-eye-natural fill="none" stroke="#4a3330" stroke-width="1.3" stroke-linecap="round"></path>
-        <path data-eye-lashes fill="none" stroke="#2b1b1f" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path d="M96 214 C190 70 410 40 548 176" fill="none" stroke="#2b1b1f" stroke-width="3.2" stroke-linecap="round"></path>
-        <circle cx="104" cy="216" r="6" fill="#e9a9a6" opacity="0.9"></circle>
+        <!-- the inner corner -->
+        <ellipse cx="113" cy="212" rx="17" ry="11" fill="url(#eye-duct)" transform="rotate(-18 113 212)"></ellipse>
+        <ellipse cx="110" cy="209" rx="5" ry="2.5" fill="#fff" opacity="0.5" filter="url(#eye-b1)"></ellipse>
+        <!-- the lower lid: waterline and edge -->
+        <path d="M118 219 C226 266 440 258 540 180" fill="none" stroke="#e6aaa3" stroke-width="5" stroke-linecap="round" opacity="0.75"></path>
+        <path d="M96 214 C220 270 440 262 548 176" fill="none" stroke="#a45d5b" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path>
+        <path d="M120 232 C230 288 450 278 540 196" fill="none" stroke="#b36b66" stroke-width="10" opacity="0.18" filter="url(#eye-b4)"></path>
+        <path data-eye-lower fill="#3a2622" opacity="0.8"></path>
+        <!-- lashes -->
+        <path data-eye-natural fill="#2a1a17"></path>
+        <path data-eye-lashes fill="#1b100d"></path>
+        <path d="M94 216 C190 68 410 38 552 176" fill="none" stroke="#120908" stroke-width="4.6" stroke-linecap="round"></path>
       </svg>
 
       <button class="eye__step eye__step--prev" type="button" aria-label="Предыдущий эффект" data-eye-prev>
@@ -120,7 +174,7 @@ const effects = [
       <div class="eye__meter" aria-hidden="true">
         <span class="eye__meter-label">Густота</span>
         <span class="eye__dots" data-eye-dots>
-          {[1, 2, 3, 4].map((n) => <i class="eye__dot"></i>)}
+          {[1, 2, 3, 4, 5].map((n) => <i class="eye__dot"></i>)}
         </span>
       </div>
 

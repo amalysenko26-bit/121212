@@ -31,6 +31,10 @@ const clipDir = join(process.cwd(), 'public', 'video');
 const clips: string[] = existsSync(clipDir)
   ? readdirSync(clipDir).filter((f) => /^hero[^/]*\.mp4$/i.test(f)).sort()
   : [];
+/* Until there is footage, the backdrop is a slow turn of the master's own work. */
+const SITE_MEDIA = 'media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/';
+const BACKDROP = ['2a8d99cef4f1c627', '574b0541889039be', '7264b96b46311588', '1cd4493b6568a2db', 'c7ca22d9572bde27'].map((k) => `${SITE_MEDIA}${k}.jpg`);
+const backdrop = clips.length === 0;
 const poster = existsSync(join(clipDir, 'hero-poster.jpg')) ? '/video/hero-poster.jpg' : undefined;
 
 interface Props {
@@ -53,10 +57,16 @@ const head = words.slice(0, words.length - tail).join(' ');
 const last = words.slice(words.length - tail).join(' ');
 ---
 
-<section class:list={['hx', !shot.src && 'hx--bare', clips.length > 0 && 'hx--video']}>
+<section class:list={['hx', !shot.src && 'hx--bare', 'hx--video']}>
   {
-    clips.length > 0 && (
+    (
       <div class="hx__bg" aria-hidden="true" data-hx-bg>
+        {backdrop &&
+          BACKDROP.map((name, i) => (
+            <div class:list={['hx__vid', 'hx__slide', i === 0 && 'is-on']} data-slide>
+              <Shot name={name} alt="" decorative ratio="16 / 9" focus="50% 42%" width={1600} sizes="100vw" eager={i === 0} class="hx__slideshot" />
+            </div>
+          ))}
         {clips.map((f, i) => (
           <video class:list={['hx__vid', i === 0 && 'is-on']} src={`/video/${f}`} poster={poster} muted playsinline preload={i === 0 ? 'auto' : 'metadata'} loop={clips.length === 1} tabindex="-1" disablepictureinpicture disableremoteplayback />
         ))}
@@ -137,6 +147,22 @@ const last = words.slice(words.length - tail).join(' ');
   }
   .hx__vid.is-on {
     opacity: 1;
+  }
+  /* Photographs turn slowly: a drift and a breath of zoom while each is on. */
+  .hx__slide :global(.shot) {
+    block-size: 100%;
+  }
+  .hx__slide :global(.shot__frame) {
+    block-size: 100%;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+  }
+  .hx__slide :global(img) {
+    transform: scale(1.02);
+    transition: transform 9s linear;
+  }
+  .hx__slide.is-on :global(img) {
+    transform: scale(1.13) translate3d(-1.2%, -0.8%, 0);
   }
   /* A wash of paper so the words stay readable, strongest where they stand and
      fading into the page at the foot. */
@@ -341,36 +367,48 @@ const last = words.slice(words.length - tail).join(' ');
 <script>
   const bg = document.querySelector<HTMLElement>('[data-hx-bg]');
   if (bg) {
-    const clips = [...bg.querySelectorAll<HTMLVideoElement>('.hx__vid')];
+    const all = [...bg.querySelectorAll<HTMLElement>('.hx__vid')];
+    const videos = all.filter((el): el is HTMLVideoElement => el instanceof HTMLVideoElement);
+    const clips = videos.length > 0 ? videos : all;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let at = 0;
     let live = true;
+    let timer = 0;
 
+    const play = (clip: HTMLElement) => {
+      if (clip instanceof HTMLVideoElement) clip.play().catch(() => {});
+    };
     const next = () => {
       if (clips.length < 2) return;
       clips[at].classList.remove('is-on');
       at = (at + 1) % clips.length;
       const clip = clips[at];
-      clip.currentTime = 0;
+      if (clip instanceof HTMLVideoElement) clip.currentTime = 0;
       clip.classList.add('is-on');
-      if (live) clip.play().catch(() => {});
+      if (live) play(clip);
     };
+    const tick = () => {
+      window.clearTimeout(timer);
+      if (!(clips[0] instanceof HTMLVideoElement) && live) timer = window.setTimeout(() => (next(), tick()), 6500);
+    };
+
     clips.forEach((clip) => clip.addEventListener('ended', next));
 
     if (!still) {
-      clips[0].play().catch(() => {});
-      /* Not decoded while it is out of sight or the tab is behind. */
-      new IntersectionObserver(([e]) => {
-        live = e.isIntersecting && !document.hidden;
+      play(clips[0]);
+      tick();
+      /* Not running while it is out of sight or the tab is behind. */
+      const set = (on: boolean) => {
+        live = on;
         const clip = clips[at];
-        if (live) clip.play().catch(() => {});
-        else clip.pause();
-      }).observe(bg);
-      document.addEventListener('visibilitychange', () => {
-        live = !document.hidden;
-        if (live) clips[at].play().catch(() => {});
-        else clips[at].pause();
-      });
+        if (clip instanceof HTMLVideoElement) {
+          if (on) play(clip);
+          else clip.pause();
+        }
+        tick();
+      };
+      new IntersectionObserver(([e]) => set(e.isIntersecting && !document.hidden)).observe(bg);
+      document.addEventListener('visibilitychange', () => set(!document.hidden));
     }
   }
 </script>
