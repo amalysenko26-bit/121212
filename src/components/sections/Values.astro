@@ -26,7 +26,7 @@ const items = block.rows('items');
     </div>
     {
       items.length > 0 && (
-        <ol class="values__list">
+        <ol class="values__list" data-reveal="stagger">
           {items.map((row) => (
             <li class="values__row">
               {row.text('title') && <h3 class="values__title" {...{ ...row.at('title'), ...row.lang('title') }}>{row.text('title')}</h3>}

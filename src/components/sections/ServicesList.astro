@@ -61,7 +61,7 @@ const RowTitle = block.text('title') ? 'h3' : 'h2';
       )
     }
 
-    <ul class="ledger__rows" data-measure={measureOf(surface)}>
+    <ul class="ledger__rows" data-reveal="stagger" data-measure={measureOf(surface)}>
       {
         shown.map((entry) => {
           const { fields } = entry;

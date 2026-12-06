@@ -35,7 +35,7 @@ const pieces = pictures.map((one) => ({ name: one.src, alt: one.alt, path: one['
       {block.text('eyebrow') && <p class="label label--accent" {...{ ...block.at('eyebrow'), ...block.lang('eyebrow') }}>{block.text('eyebrow')}</p>}
       {block.text('title') && <h2 class="s__title" {...{ ...block.at('title'), ...block.lang('title') }}>{block.text('title')}</h2>}
     </div>
-    {pieces.length > 0 && <Gallery arrangement={drawn} items={pieces} columns={drawn === 'ragged' ? columns : undefined} />}
+    {pieces.length > 0 && <div data-reveal="float"><Gallery arrangement={drawn} items={pieces} columns={drawn === 'ragged' ? columns : undefined} /></div>}
   </div>
 </section>
 
