@@ -32,6 +32,11 @@ const clips: string[] = existsSync(clipDir)
   ? readdirSync(clipDir).filter((f) => /^hero[^/]*\.mp4$/i.test(f)).sort()
   : [];
 const poster = existsSync(join(clipDir, 'hero-poster.jpg')) ? '/video/hero-poster.jpg' : undefined;
+/* each clip's own still, so a column that cannot play still shows its own face */
+const stillOf = (clip: string): string | undefined => {
+  const jpg = clip.replace(/\.mp4$/i, '.jpg');
+  return existsSync(join(clipDir, jpg)) ? `/video/${jpg}` : poster;
+};
 
 interface Props {
   block: Block;
@@ -59,8 +64,8 @@ const last = words.slice(words.length - tail).join(' ');
       <div class="hx__bg" aria-hidden="true" data-hx-bg>
         <div class="hx__track">
           {[0, 1, 2, 3, 4].map((i) => (
-            <div class="hx__tile" style={poster ? `background-image:url(${poster})` : undefined}>
-              <video class="hx__clip" src={`/video/${clips[i % clips.length]}`} poster={poster} autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback />
+            <div class="hx__tile" style={stillOf(clips[i % clips.length]) ? `background-image:url(${stillOf(clips[i % clips.length])})` : undefined}>
+              <video class="hx__clip" src={`/video/${clips[i % clips.length]}`} poster={stillOf(clips[i % clips.length])} autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback />
             </div>
           ))}
         </div>
@@ -223,7 +228,12 @@ const last = words.slice(words.length - tail).join(' ');
     overflow: hidden;
     background-size: cover;
     background-position: 50% 40%;
+    animation: hx-still 14s ease-in-out infinite alternate;
     border-inline-end: 3px solid rgb(27 11 16 / 0.85);
+  }
+  @keyframes hx-still {
+    from { background-position: 50% 34%; }
+    to { background-position: 50% 52%; }
   }
   @media (max-width: 60rem) {
     .hx__track {
@@ -569,6 +579,17 @@ const last = words.slice(words.length - tail).join(' ');
       });
     }, ms),
   );
+  if (/[?&]vdebug\b/.test(location.search)) {
+    const box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;max-width:92vw;margin:0;padding:8px 10px;border-radius:8px;background:#000c;color:#9f9;font:11px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
+    document.body.appendChild(box);
+    const tick = () => {
+      box.textContent = 'safari=' + safari + ' ua=' + navigator.userAgent.slice(-60) + '\n' +
+        videos.map((v, i) => i + ': rs=' + v.readyState + ' ns=' + v.networkState + ' err=' + (v.error ? v.error.code : '-') + ' paused=' + v.paused + ' t=' + v.currentTime.toFixed(1) + ' src=' + (v.currentSrc || v.src || '').slice(-28)).join('\n');
+    };
+    tick();
+    setInterval(tick, 700);
+  }
   addEventListener('pointerdown', go, { once: true });
   addEventListener('pageshow', (e) => {
     if (e.persisted) {
