@@ -636,3 +636,46 @@ html summary {
     radial-gradient(34rem 20rem at 8% 90%, rgb(246 222 170 / 0.4), transparent 70%),
     linear-gradient(165deg, #f8e6e0 0%, var(--paper-deep) 55%, #f3dfd6 100%);
 }
+
+/* ── More of the outlines: a second pair in each band, a slow float, small stars that twinkle ── */
+.s > .s__in::before,
+.s > .s__in::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inline-size: clamp(3.5rem, 8vw, 6.5rem);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--accent-hot), var(--gold));
+  -webkit-mask: var(--ico-sparkle) center / contain no-repeat;
+  mask: var(--ico-sparkle) center / contain no-repeat;
+  opacity: 0.24;
+}
+.s:nth-of-type(4n + 1) > .s__in::before { -webkit-mask-image: var(--ico-eye); mask-image: var(--ico-eye); inset: -4% -2% auto auto; rotate: 10deg; inline-size: clamp(5rem, 11vw, 9rem); }
+.s:nth-of-type(4n + 1) > .s__in::after  { -webkit-mask-image: var(--ico-spoolie); mask-image: var(--ico-spoolie); inset: auto 12% -6% auto; rotate: 38deg; }
+.s:nth-of-type(4n + 2) > .s__in::before { -webkit-mask-image: var(--ico-tweezers); mask-image: var(--ico-tweezers); inset: -3% 8% auto auto; rotate: -18deg; }
+.s:nth-of-type(4n + 2) > .s__in::after  { -webkit-mask-image: var(--ico-lash); mask-image: var(--ico-lash); inset: auto auto -5% 6%; rotate: 4deg; inline-size: clamp(5rem, 10vw, 8rem); }
+.s:nth-of-type(4n + 3) > .s__in::before { -webkit-mask-image: var(--ico-sparkle); mask-image: var(--ico-sparkle); inset: 2% 30% auto auto; }
+.s:nth-of-type(4n + 3) > .s__in::after  { -webkit-mask-image: var(--ico-eye); mask-image: var(--ico-eye); inset: auto 2% -4% auto; rotate: -6deg; inline-size: clamp(5rem, 11vw, 9rem); }
+.s:nth-of-type(4n) > .s__in::before     { -webkit-mask-image: var(--ico-brow); mask-image: var(--ico-brow); inset: -2% auto auto 10%; rotate: 8deg; }
+.s:nth-of-type(4n) > .s__in::after      { -webkit-mask-image: var(--ico-sparkle); mask-image: var(--ico-sparkle); inset: auto 30% -3% auto; }
+
+.s::before { animation: deco-float 11s ease-in-out infinite alternate; }
+.s::after { animation: deco-float 13s ease-in-out -4s infinite alternate-reverse; }
+.s > .s__in::before { animation: deco-float 9s ease-in-out -2s infinite alternate; }
+.s > .s__in::after { animation: deco-twinkle 6s ease-in-out infinite; }
+@keyframes deco-float {
+  from { translate: 0 0; scale: 1; }
+  to { translate: 0.6rem -1rem; scale: 1.08; }
+}
+@keyframes deco-twinkle {
+  0%, 100% { opacity: 0.14; scale: 0.92; }
+  50% { opacity: 0.34; scale: 1.1; }
+}
+.s::before,
+.s::after {
+  opacity: 0.26;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s::before, .s::after, .s > .s__in::before, .s > .s__in::after { animation: none; }
+}

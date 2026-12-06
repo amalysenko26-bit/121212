@@ -13,6 +13,7 @@
 import type { Block } from '@jtakeit/kit/content';
 import Gallery from '../gallery/Gallery.astro';
 import { ARRANGEMENTS, type Arrangement } from '../gallery/galleries';
+import Shot from '../Shot.astro';
 
 interface Props {
   block: Block;
@@ -26,6 +27,7 @@ const arrangement: Arrangement = ARRANGEMENTS.includes(asked) ? asked : 'ragged'
 // Columns the pictures fill evenly; a count none of them divides is a strip.
 const columns = [4, 3, 2].find((n) => pictures.length >= n && pictures.length % n === 0);
 const drawn: Arrangement = arrangement === 'ragged' && columns === undefined ? 'strip' : arrangement;
+const drift = pictures.length > 0 && pictures.length <= 9;
 const pieces = pictures.map((one) => ({ name: one.src, alt: one.alt, path: one['data-jtk-path'] }));
 ---
 
@@ -35,11 +37,72 @@ const pieces = pictures.map((one) => ({ name: one.src, alt: one.alt, path: one['
       {block.text('eyebrow') && <p class="label label--accent" {...{ ...block.at('eyebrow'), ...block.lang('eyebrow') }}>{block.text('eyebrow')}</p>}
       {block.text('title') && <h2 class="s__title" {...{ ...block.at('title'), ...block.lang('title') }}>{block.text('title')}</h2>}
     </div>
-    {pieces.length > 0 && <div data-reveal="float"><Gallery arrangement={drawn} items={pieces} columns={drawn === 'ragged' ? columns : undefined} /></div>}
+    {
+      drift && (
+        <div class="mq" data-reveal="float" style={`--n:${pictures.length}`}>
+          <div class="mq__track">
+            {[0, 1].map((round) =>
+              pictures.map((one) => (
+                <figure class="mq__item" aria-hidden={round === 1 ? 'true' : undefined}>
+                  <Shot name={one.src} alt={round === 0 ? one.alt : ''} decorative={round === 1} lang={one.lang} path={round === 0 ? one['data-jtk-path'] : undefined} focus={one.focus} ratio="4 / 5" class="mq__shot" width={600} sizes="(min-width: 60rem) 20rem, 60vw" />
+                </figure>
+              )),
+            )}
+          </div>
+        </div>
+      )
+    }
+    {!drift && pieces.length > 0 && <div data-reveal="float"><Gallery arrangement={drawn} items={pieces} columns={drawn === 'ragged' ? columns : undefined} /></div>}
   </div>
 </section>
 
 <style>
+  /* A row of pictures that slides sideways without end: one size, one baseline, no bar. */
+  .mq {
+    margin-inline: calc(50% - 50vw);
+    overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .mq__track {
+    display: flex;
+    inline-size: max-content;
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    padding-inline-end: clamp(0.75rem, 1.6vw, 1.25rem);
+    animation: mq-slide calc(var(--n, 6) * 7s) linear infinite;
+  }
+  .mq:hover .mq__track {
+    animation-play-state: paused;
+  }
+  .mq__item {
+    flex: 0 0 auto;
+    inline-size: clamp(12rem, 22vw, 19rem);
+    margin: 0;
+  }
+  .mq__item :global(.shot),
+  .mq__item :global(.shot__frame) {
+    inline-size: 100%;
+  }
+  .mq__item :global(.shot__frame) {
+    aspect-ratio: 4 / 5 !important;
+    border-radius: var(--r-3);
+    overflow: hidden;
+    box-shadow: 0 24px 40px -30px rgb(var(--glow) / 0.7);
+  }
+  @keyframes mq-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq__track {
+      animation: none;
+    }
+    .mq {
+      overflow-x: auto;
+    }
+  }
+
   .pictures :global(.shot__frame) {
     border-radius: var(--r-3);
   }
