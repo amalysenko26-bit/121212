@@ -5,15 +5,15 @@
   "rank": "a0",
   "visible": true,
   "fields": {
-    "title": "First conversation",
     "about": "We sit down together, look at what you need and say honestly what we would do.",
-    "photo": {
-      "src": "media/jtk-example/bf11de558b35886b.jpg",
-      "alt": "Two people talking over coffee at a round table, an open notebook between them"
-    },
-    "takes": 30,
     "costs": {
       "minor": 5000
-    }
+    },
+    "photo": {
+      "alt": "Two people talking over coffee at a round table, an open notebook between them",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/bf11de558b35886b.jpg"
+    },
+    "takes": 30,
+    "title": "First conversation"
   }
 }

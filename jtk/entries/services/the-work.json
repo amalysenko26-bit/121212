@@ -5,15 +5,15 @@
   "rank": "a1",
   "visible": true,
   "fields": {
-    "title": "The work itself",
     "about": "The main thing we do, done properly, with time to get the details right.",
-    "photo": {
-      "src": "media/jtk-example/639513f4ced07c4a.jpg",
-      "alt": "Hands sanding the edge of an oak board"
-    },
-    "takes": 90,
     "costs": {
       "minor": 18000
-    }
+    },
+    "photo": {
+      "alt": "Hands sanding the edge of an oak board",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/639513f4ced07c4a.jpg"
+    },
+    "takes": 90,
+    "title": "The work itself"
   }
 }

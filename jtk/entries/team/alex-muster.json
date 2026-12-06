@@ -5,12 +5,12 @@
   "rank": "a0",
   "visible": true,
   "fields": {
-    "title": "Alex Muster",
-    "role": "Founder",
+    "bio": "Started the business to do one thing well, and still does most of it.",
     "portrait": {
-      "src": "media/jtk-example/9cc36d49a5a68ea6.jpg",
-      "alt": "A person in a linen shirt at a tall window, seen from behind"
+      "alt": "A person in a linen shirt at a tall window, seen from behind",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/9cc36d49a5a68ea6.jpg"
     },
-    "bio": "Started the business to do one thing well, and still does most of it."
+    "role": "Founder",
+    "title": "Alex Muster"
   }
 }

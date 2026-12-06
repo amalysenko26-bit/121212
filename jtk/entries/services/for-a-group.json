@@ -5,15 +5,15 @@
   "rank": "a4",
   "visible": true,
   "fields": {
-    "title": "For a group",
     "about": "For two to six people who come together: one appointment, planned around all of you.",
-    "photo": {
-      "src": "media/jtk-example/20de367cd3e742e2.jpg",
-      "alt": "A tidy work counter with a jug, a tray of tools and a linen towel"
-    },
-    "takes": 180,
     "costs": {
       "minor": 24000
-    }
+    },
+    "photo": {
+      "alt": "A tidy work counter with a jug, a tray of tools and a linen towel",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/20de367cd3e742e2.jpg"
+    },
+    "takes": 180,
+    "title": "For a group"
   }
 }

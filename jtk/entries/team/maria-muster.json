@@ -5,12 +5,12 @@
   "rank": "a1",
   "visible": true,
   "fields": {
-    "title": "Maria Muster",
-    "role": "Craft and advice",
+    "bio": "Takes the time to understand what you have in mind before she starts.",
     "portrait": {
-      "src": "media/jtk-example/fb75f6152bc2174d.jpg",
-      "alt": "Hands holding a ceramic mug in front of a linen apron"
+      "alt": "Hands holding a ceramic mug in front of a linen apron",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/fb75f6152bc2174d.jpg"
     },
-    "bio": "Takes the time to understand what you have in mind before she starts."
+    "role": "Craft and advice",
+    "title": "Maria Muster"
   }
 }

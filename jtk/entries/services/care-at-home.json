@@ -5,15 +5,15 @@
   "rank": "a3",
   "visible": true,
   "fields": {
-    "title": "Care at home",
     "about": "We show you how to keep it looking good until your next visit.",
-    "photo": {
-      "src": "media/jtk-example/360fe554c851e54e.jpg",
-      "alt": "A stoneware bowl, a wooden spoon and a rust ribbon on linen"
-    },
-    "takes": 20,
     "costs": {
       "minor": 3500
-    }
+    },
+    "photo": {
+      "alt": "A stoneware bowl, a wooden spoon and a rust ribbon on linen",
+      "src": "media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/360fe554c851e54e.jpg"
+    },
+    "takes": 20,
+    "title": "Care at home"
   }
 }
