@@ -39,6 +39,13 @@ interface Props {
 }
 
 const { block, locale } = Astro.props;
+const HINT: Record<string, string> = {
+  ru: 'Проведите, чтобы стереть',
+  uk: 'Проведіть, щоб стерти',
+  ka: 'გადაატარეთ, რომ წაშალოთ',
+  en: 'Swipe to wipe it away',
+};
+const hint = HINT[(locale || 'ru').toLowerCase().slice(0, 2)] ?? HINT.ru;
 const shot = block.picture('image');
 /** A link of the content, in this page's language. */
 const go = (href: string): string => {
@@ -67,7 +74,10 @@ const last = words.slice(words.length - tail).join(' ');
           )}
         </div>
         <div class="hx__veil" />
+        <canvas class="hx__fill" data-hx-fill></canvas>
       </div>
+      <span class="hx__brush" aria-hidden="true" data-hx-brush></span>
+      <p class="hx__hint" aria-hidden="true" data-hx-hint>{hint}</p>
     )
   }
   <div class="hx__in">
@@ -245,6 +255,70 @@ const last = words.slice(words.length - tail).join(' ');
     .hx__track {
       animation: none;
     }
+  }
+
+  /* ── a pearl-wine glaze over the footage; the pointer wipes it off like a cloth ── */
+  .hx__fill {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 2;
+  }
+  .hx__brush {
+    position: absolute;
+    z-index: 3;
+    inline-size: 7rem;
+    block-size: 7rem;
+    margin: -3.5rem 0 0 -3.5rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    box-shadow: 0 0 24px rgb(227 166 171 / 0.5), inset 0 0 18px rgb(255 255 255 / 0.18);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    left: 0;
+    top: 0;
+  }
+  .hx__brush.is-on {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .hx__brush {
+      display: none;
+    }
+  }
+  .hx__hint {
+    position: absolute;
+    z-index: 3;
+    inset-inline-end: clamp(1rem, 4vw, 3rem);
+    inset-block-end: clamp(1rem, 3vw, 2rem);
+    margin: 0;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: rgb(32 14 20 / 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 0 1px rgb(230 211 174 / 0.4);
+    pointer-events: none;
+    animation: hx-hint 2.6s ease-in-out infinite;
+    transition: opacity 0.8s ease;
+  }
+  .hx__hint.is-gone {
+    opacity: 0;
+    animation: none;
+  }
+  @keyframes hx-hint {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  .hx__in {
+    position: relative;
+    z-index: 4;
   }
 
   /* ── Evening over the footage: the picture goes dark and warm at the edges and
@@ -548,3 +622,157 @@ const last = words.slice(words.length - tail).join(' ');
     });
   }
 </script>
+
+<script>
+  /* The glaze. A canvas over the footage is filled with pearl-wine, and the pointer
+     (a finger, on a phone) wipes it away with a soft brush; it slowly closes again.
+     On first look a stroke wipes itself across, so nobody has to guess. */
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hx-fill]');
+  const hero = canvas?.closest<HTMLElement>('.hx');
+  const brush = document.querySelector<HTMLElement>('[data-hx-brush]');
+  const hint = document.querySelector<HTMLElement>('[data-hx-hint]');
+  if (canvas && hero) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      canvas.remove();
+      brush?.remove();
+      hint?.remove();
+    } else {
+      const ctx = canvas.getContext('2d', { willReadFrequently: false })!;
+      const glaze = document.createElement('canvas');
+      let W = 0;
+      let H = 0;
+      let k = 1;
+      let radius = 80;
+      const paint = () => {
+        const g = glaze.getContext('2d')!;
+        const a = g.createLinearGradient(0, 0, W, H);
+        a.addColorStop(0, '#3a1822');
+        a.addColorStop(0.45, '#6e2f3d');
+        a.addColorStop(0.8, '#9a4a58');
+        a.addColorStop(1, '#4a2029');
+        g.fillStyle = a;
+        g.fillRect(0, 0, W, H);
+        const r1 = g.createRadialGradient(W * 0.25, H * 0.2, 0, W * 0.25, H * 0.2, W * 0.6);
+        r1.addColorStop(0, 'rgba(230,166,171,0.45)');
+        r1.addColorStop(1, 'rgba(230,166,171,0)');
+        g.fillStyle = r1;
+        g.fillRect(0, 0, W, H);
+        const r2 = g.createRadialGradient(W * 0.85, H * 0.85, 0, W * 0.85, H * 0.85, W * 0.5);
+        r2.addColorStop(0, 'rgba(230,211,174,0.35)');
+        r2.addColorStop(1, 'rgba(230,211,174,0)');
+        g.fillStyle = r2;
+        g.fillRect(0, 0, W, H);
+        // a fine glitter, so it reads as a surface and not as a flat colour
+        for (let i = 0; i < Math.round((W * H) / 2600); i++) {
+          g.fillStyle = `rgba(255,236,226,${(Math.random() * 0.35).toFixed(2)})`;
+          const s = Math.random() * 1.6 * k;
+          g.fillRect(Math.random() * W, Math.random() * H, s, s);
+        }
+      };
+      const fit = () => {
+        k = Math.min(devicePixelRatio || 1, 2);
+        W = Math.round(hero.clientWidth * k);
+        H = Math.round(hero.clientHeight * k);
+        canvas.width = glaze.width = W;
+        canvas.height = glaze.height = H;
+        radius = Math.max(60, Math.min(120, hero.clientWidth * 0.08)) * k;
+        paint();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(glaze, 0, 0);
+      };
+      fit();
+      let wide = hero.clientWidth;
+      addEventListener('resize', () => {
+        if (hero.clientWidth !== wide) {
+          wide = hero.clientWidth;
+          fit();
+        }
+      });
+
+      let last: [number, number] | null = null;
+      let wiped = false;
+      const wipe = (x: number, y: number, real = true) => {
+        const box = hero.getBoundingClientRect();
+        const px = (x - box.left) * k;
+        const py = (y - box.top) * k;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 1;
+        const dot = (cx: number, cy: number) => {
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+          g.addColorStop(0, 'rgba(0,0,0,1)');
+          g.addColorStop(0.55, 'rgba(0,0,0,0.9)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, 6.2832);
+          ctx.fill();
+        };
+        if (last) {
+          const dx = px - last[0];
+          const dy = py - last[1];
+          const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (radius * 0.35)));
+          for (let i = 1; i <= n; i++) dot(last[0] + (dx * i) / n, last[1] + (dy * i) / n);
+        } else dot(px, py);
+        last = [px, py];
+        if (real && !wiped) {
+          wiped = true;
+          hint?.classList.add('is-gone');
+        }
+      };
+
+      let inView = true;
+      new IntersectionObserver((e) => (inView = e[0].isIntersecting)).observe(hero);
+
+      hero.addEventListener('pointermove', (e) => {
+        if (brush) {
+          const box = hero.getBoundingClientRect();
+          brush.style.transform = `translate(${e.clientX - box.left}px, ${e.clientY - box.top}px)`;
+          brush.classList.add('is-on');
+        }
+        wipe(e.clientX, e.clientY);
+      });
+      hero.addEventListener('pointerleave', () => {
+        last = null;
+        brush?.classList.remove('is-on');
+      });
+      hero.addEventListener('pointerdown', (e) => {
+        last = null;
+        wipe(e.clientX, e.clientY);
+      });
+
+      // the glaze closes again, slowly
+      let frame = 0;
+      const heal = () => {
+        frame++;
+        if (inView && frame % 4 === 0) {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = 0.02;
+          ctx.drawImage(glaze, 0, 0);
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(heal);
+      };
+      requestAnimationFrame(heal);
+
+      // the first look: a stroke wipes itself across, after the eye has opened
+      const lid = document.documentElement.classList.contains('lid-on');
+      setTimeout(() => {
+        if (wiped) return;
+        const box = hero.getBoundingClientRect();
+        const t0 = performance.now();
+        const run = (now: number) => {
+          const u = Math.min(1, (now - t0) / 2200);
+          const x = box.left + box.width * (0.12 + 0.76 * u);
+          const y = box.top + box.height * (0.5 + 0.22 * Math.sin(u * Math.PI * 2.2));
+          last = u === 0 ? null : last;
+          wipe(x, y, false);
+          if (u < 1 && !wiped) requestAnimationFrame(run);
+          else last = null;
+        };
+        requestAnimationFrame(run);
+      }, lid ? 3000 : 900);
+    }
+  }
+</script>
+
