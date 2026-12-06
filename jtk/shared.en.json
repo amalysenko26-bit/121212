@@ -3,8 +3,7 @@
   "blocks": [
     {
       "_key": "contacts",
-      "city": "Rustavi",
-      "street": "Megobroba Avenue, 1"
+      "city": "Rustavi"
     },
     {
       "_key": "header",

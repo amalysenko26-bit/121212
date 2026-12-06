@@ -3,8 +3,7 @@
   "blocks": [
     {
       "_key": "contacts",
-      "city": "რუსთავი",
-      "street": "მეგობრობის გამზირი, 1"
+      "city": "რუსთავი"
     },
     {
       "_key": "header",
