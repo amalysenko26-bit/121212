@@ -24,6 +24,7 @@ import { copyFor } from '../copy';
 import { localeOf } from '../lib/locale';
 import { linkTo } from '../lib/under';
 import LeadForm from './LeadForm.astro';
+import EyeStudio from './EyeStudio.astro';
 import { SECTIONS } from '../lib/sections';
 import design from '../../jtk/design.json';
 
@@ -95,7 +96,9 @@ const contactAt = withForm !== -1 ? withForm : PAGE.blocks.length - 1;
     const Section = SECTIONS[type];
     if (Section !== undefined) {
       const first = PAGE.blocks.findIndex((one) => one.type === type) === at;
-      return <Section block={block} page={PAGE} locale={locale} first={first} contact={at === contactAt} />;
+      const drawn = <Section block={block} page={PAGE} locale={locale} first={first} contact={at === contactAt} />;
+      // The eye studio stands directly under its heading on the home page.
+      return type === 'intro' ? <>{drawn}<div id="effects"><EyeStudio locale={locale} /></div></> : drawn;
     }
 
     // A block that carries the form does not also render its own heading and

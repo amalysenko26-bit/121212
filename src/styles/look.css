@@ -679,3 +679,45 @@ html summary {
 @media (prefers-reduced-motion: reduce) {
   .s::before, .s::after, .s > .s__in::before, .s > .s__in::after { animation: none; }
 }
+
+/* ── The strip at the top: a filled pill of wine and rose with a gold hairline and a slow sheen ── */
+html .bar .bar__in {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(100deg, rgb(52 20 30 / 0.94), rgb(128 54 70 / 0.9) 48%, rgb(78 32 44 / 0.94)) !important;
+  box-shadow:
+    0 0 0 1px rgb(230 211 174 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 18px 40px -20px rgb(20 6 12 / 0.75) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
+  backdrop-filter: blur(16px) saturate(1.3) !important;
+}
+html .bar .bar__in::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  inline-size: 35%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.2), transparent);
+  transform: skewX(-18deg);
+  animation: bar-sheen 7s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes bar-sheen {
+  0%, 55% { inset-inline-start: -40%; }
+  100% { inset-inline-start: 130%; }
+}
+html .bar .bar__mark { color: #fff; }
+html .bar .bar__nav a { color: rgb(255 236 232 / 0.82); }
+html .bar .bar__nav a:hover,
+html .bar .bar__nav a[aria-current='page'] { color: #fff; }
+html .bar .bar__lang { background: rgb(255 255 255 / 0.12); }
+html .bar .bar__lang a { color: rgb(255 236 232 / 0.85); }
+html .bar .bar__lang a[aria-current] { background: #fff; color: #3a1822; }
+html .bar .bar__toggle { background: rgb(255 255 255 / 0.16); color: #fff; }
+@media (max-width: 860px) {
+  html .bar .bar__nav a { color: #fff; border-block-start-color: rgb(255 255 255 / 0.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .bar .bar__in::after { animation: none; display: none; }
+}
