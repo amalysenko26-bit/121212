@@ -2,6 +2,11 @@
   "contract": 3,
   "generator": "@jtakeit/astro@0.24.0",
   "locale": "ru",
+  "locales": [
+    "uk",
+    "ka",
+    "en"
+  ],
   "blocks": [
     {
       "type": "text",

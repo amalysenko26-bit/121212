@@ -45,6 +45,7 @@ const WORDS: Record<string, { open: string; close: string; previous: string; nex
   pl: { open: 'Otwórz zdjęcie', close: 'Zamknij', previous: 'Poprzednie zdjęcie', next: 'Następne zdjęcie', of: 'z' },
   uk: { open: 'Відкрити фото', close: 'Закрити', previous: 'Попереднє фото', next: 'Наступне фото', of: 'з' },
   ru: { open: 'Открыть фото', close: 'Закрыть', previous: 'Предыдущее фото', next: 'Следующее фото', of: 'из' },
+  ka: { open: 'ფოტოს გახსნა', close: 'დახურვა', previous: 'წინა ფოტო', next: 'შემდეგი ფოტო', of: '/' },
 };
 const lang = String(locale).toLowerCase().split('-')[0];
 const w = WORDS[lang] ?? WORDS.en;

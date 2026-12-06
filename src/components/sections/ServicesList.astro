@@ -44,15 +44,22 @@ const shown = limit > 0 ? all.slice(0, limit) : all;
    first, then brows — and the first three lash services stand as tall cards, the
    rest as menu lines under them. Nothing here is a second copy of a price: every
    figure is its entry's. */
+const SAYS: Record<string, { lashes: [string, string]; brows: [string, string]; other: string }> = {
+  ru: { lashes: ['Ресницы', 'Наращивание, снятие, доплаты'], brows: ['Брови', 'Коррекция, окрашивание, ламинирование, комплексы'], other: 'Ещё' },
+  uk: { lashes: ['Вії', 'Нарощування, зняття, доплати'], brows: ['Брови', 'Корекція, фарбування, ламінування, комплекси'], other: 'Ще' },
+  ka: { lashes: ['წამწამები', 'დაგრძელება, მოხსნა, დანამატები'], brows: ['წარბები', 'კორექცია, შეღებვა, ლამინირება, კომპლექსები'], other: 'სხვა' },
+  en: { lashes: ['Lashes', 'Extensions, removal, extras'], brows: ['Brows', 'Shaping, tinting, lamination, combos'], other: 'More' },
+};
+const say = SAYS[langOf(locale).slice(0, 2)] ?? SAYS.ru;
 const GROUPS = [
-  { key: 'lashes', label: 'Ресницы', note: 'Наращивание, снятие, доплаты' },
-  { key: 'brows', label: 'Брови', note: 'Коррекция, окрашивание, ламинирование, комплексы' },
+  { key: 'lashes', label: say.lashes[0], note: say.lashes[1] },
+  { key: 'brows', label: say.brows[0], note: say.brows[1] },
 ];
 const groupOf = (slug: string): string => (slug.startsWith('lashes') ? 'lashes' : slug.startsWith('brows') ? 'brows' : 'other');
 const slugOf = (entry: (typeof all)[number]): string => rowId(entry).replace(/^services-/, '');
 const board = [
   ...GROUPS.map((g) => ({ ...g, items: shown.filter((e) => groupOf(slugOf(e)) === g.key) })),
-  { key: 'other', label: 'Ещё', note: '', items: shown.filter((e) => groupOf(slugOf(e)) === 'other') },
+  { key: 'other', label: say.other, note: '', items: shown.filter((e) => groupOf(slugOf(e)) === 'other') },
 ].filter((g) => g.items.length > 0);
 const FEATURED = 3;
 const cur = (money: string): string => money.replace(/[\d\s.,\u00a0]/g, '');

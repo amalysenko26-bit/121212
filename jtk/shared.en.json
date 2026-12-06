@@ -1,0 +1,40 @@
+{
+  "locale": "en",
+  "blocks": [
+    {
+      "_key": "contacts",
+      "city": "Rustavi",
+      "street": "Megobroba Avenue, 1"
+    },
+    {
+      "_key": "header",
+      "nav": [
+        {
+          "_key": "nav-services",
+          "label": "Services & prices"
+        },
+        {
+          "_key": "nav-effects",
+          "label": "Effects"
+        },
+        {
+          "_key": "nav-gallery",
+          "label": "Gallery"
+        },
+        {
+          "_key": "nav-contacts",
+          "label": "Contacts"
+        }
+      ],
+      "cta_label": "Book now"
+    },
+    {
+      "_key": "hours",
+      "note": "We agree the visit time when you book."
+    },
+    {
+      "_key": "footer",
+      "tagline": "Lashes and brows in Rustavi."
+    }
+  ]
+}

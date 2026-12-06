@@ -1,0 +1,40 @@
+{
+  "locale": "ka",
+  "blocks": [
+    {
+      "_key": "contacts",
+      "city": "რუსთავი",
+      "street": "მეგობრობის გამზირი, 1"
+    },
+    {
+      "_key": "header",
+      "nav": [
+        {
+          "_key": "nav-services",
+          "label": "მომსახურება და ფასები"
+        },
+        {
+          "_key": "nav-effects",
+          "label": "ეფექტები"
+        },
+        {
+          "_key": "nav-gallery",
+          "label": "გალერეა"
+        },
+        {
+          "_key": "nav-contacts",
+          "label": "კონტაქტი"
+        }
+      ],
+      "cta_label": "ჩაწერა"
+    },
+    {
+      "_key": "hours",
+      "note": "ვიზიტის დროს ჩაწერისას შევათანხმებთ."
+    },
+    {
+      "_key": "footer",
+      "tagline": "წამწამები და წარბები რუსთავში."
+    }
+  ]
+}

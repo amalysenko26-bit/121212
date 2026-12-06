@@ -1,0 +1,40 @@
+{
+  "locale": "uk",
+  "blocks": [
+    {
+      "_key": "contacts",
+      "city": "Руставі",
+      "street": "Авеню Мегоброба, 1"
+    },
+    {
+      "_key": "header",
+      "nav": [
+        {
+          "_key": "nav-services",
+          "label": "Послуги та ціни"
+        },
+        {
+          "_key": "nav-effects",
+          "label": "Ефекти"
+        },
+        {
+          "_key": "nav-gallery",
+          "label": "Галерея"
+        },
+        {
+          "_key": "nav-contacts",
+          "label": "Контакти"
+        }
+      ],
+      "cta_label": "Записатися"
+    },
+    {
+      "_key": "hours",
+      "note": "Час візиту узгодимо під час запису."
+    },
+    {
+      "_key": "footer",
+      "tagline": "Вії та брови в Руставі."
+    }
+  ]
+}

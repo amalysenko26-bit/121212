@@ -1,0 +1,15 @@
+{
+  "of": "01a24bc5-ff60-7357-b8cb-31ae43104d3d",
+  "locale": "en",
+  "name": "About the studio",
+  "seo": {
+    "title": "About the studio"
+  },
+  "blocks": [
+    {
+      "_key": "impr0001",
+      "title": "About the studio",
+      "body": "_romanovna.beauty_ — lash extensions and brows in Rustavi, Georgia. You can reach us through the form on the Contacts page and on Instagram."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "of": "01a24bc5-ff5f-7a5f-b7ab-15d8289422fe",
+  "locale": "en",
+  "name": "Home",
+  "seo": {
+    "description": "Lash extensions (classic, 2D, 3D), brow shaping, tinting and lamination in Rustavi. Prices in the price list, booking through the form.",
+    "title": "Lash extensions and brows in Rustavi — _romanovna.beauty_"
+  },
+  "blocks": [
+    {
+      "_key": "hero0001",
+      "cta_label": "Book now",
+      "eyebrow": "Lashes & brows · Rustavi",
+      "image": {
+        "alt": "3D lash extensions, fox-eye effect"
+      },
+      "lead": "Lash extensions — classic, 2D and 3D. Brow shaping, tinting and lamination. Prices are in the price list; book through the form.",
+      "more_label": "Services & prices",
+      "title": "Lashes and brows in Rustavi"
+    },
+    {
+      "_key": "valu0001",
+      "eyebrow": "In short",
+      "items": [
+        {
+          "_key": "valu0101",
+          "text": "Extensions, correction, tinting and lamination — all can be done in one visit.",
+          "title": "Lashes and brows in one place"
+        },
+        {
+          "_key": "valu0102",
+          "text": "All prices are on the services page. Extras are named up front, for example +5 GEL for an L or M curl or coloured lashes.",
+          "title": "No surprise prices"
+        },
+        {
+          "_key": "valu0103",
+          "text": "A lash correction costs 70% of the price of the extensions.",
+          "title": "Correction costs less"
+        }
+      ],
+      "title": "Simple and clear."
+    },
+    {
+      "_key": "serv0001",
+      "eyebrow": "Services & prices",
+      "lead": "Lash extensions are the most popular. The full price list, brows included, is on a separate page.",
+      "more_label": "All services & prices",
+      "title": "What we do and what it costs."
+    },
+    {
+      "_key": "gall0001",
+      "eyebrow": "Work",
+      "images": [
+        {
+          "_key": "gall0101",
+          "alt": "Lash extensions and shaped brows, close-up"
+        },
+        {
+          "_key": "gall0102",
+          "alt": "Volume lash extensions and brows, close-up"
+        },
+        {
+          "_key": "gall0103",
+          "alt": "Shaped brows and eyes, close-up"
+        },
+        {
+          "_key": "gall0105",
+          "alt": "2D lash extensions, C curl"
+        }
+      ],
+      "title": "This is what the result looks like."
+    },
+    {
+      "_key": "ques0001",
+      "items": [
+        {
+          "_key": "ques0101",
+          "answer": "Classic takes about 1.5–2 hours, 2D about 2–2.3 hours, 3D about 2–2.5 hours.",
+          "question": "How long do extensions take?"
+        },
+        {
+          "_key": "ques0102",
+          "answer": "70% of the price of the extensions.",
+          "question": "How much does a lash correction cost?"
+        },
+        {
+          "_key": "ques0103",
+          "answer": "Yes. Removing our own work without new extensions costs 10 GEL; removing another salon’s work costs 15 GEL.",
+          "question": "Can extensions be removed?"
+        },
+        {
+          "_key": "ques0104",
+          "answer": "They differ in volume. Classic is the lightest option; 2D and 3D make the eyes more expressive. We’ll help you choose when you book.",
+          "question": "What is the difference between classic, 2D and 3D?"
+        },
+        {
+          "_key": "ques0105",
+          "answer": "Leave a request in the form at the bottom of the page: your name, how to reach you and what you’re interested in. We’ll get back to you.",
+          "question": "How do I book?"
+        }
+      ],
+      "title": "Questions and answers."
+    },
+    {
+      "_key": "ctab0001",
+      "contact_label": "Phone or Instagram",
+      "cta_label": "Send request",
+      "lead": "Tell us what you’d like — extensions, brows or both. We’ll contact you and find a time.",
+      "message_label": "Wishes and a convenient time",
+      "name_label": "Name",
+      "title": "Book a visit.",
+      "topic_label": "Which service are you interested in"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "of": "01b30000-0000-7000-8000-00000000c003",
+  "locale": "en",
+  "name": "Lash effects",
+  "seo": {
+    "title": "Extension effects: classic, 2D, 3D, 4D — Rustavi",
+    "description": "See in the drawing how classic, 2D, 3D and 4D differ: how the density and volume of the lashes change."
+  },
+  "blocks": [
+    {
+      "_key": "intr0501",
+      "eyebrow": "Effects",
+      "title": "Which lash volume to choose",
+      "lead": "Flip through the effects and watch the look change: from light classic to maximum volume."
+    }
+  ]
+}

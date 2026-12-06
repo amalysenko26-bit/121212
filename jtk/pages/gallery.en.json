@@ -1,0 +1,82 @@
+{
+  "of": "01b30000-0000-7000-8000-00000000c002",
+  "locale": "en",
+  "name": "Gallery",
+  "seo": {
+    "title": "Gallery of work — lashes and brows, Rustavi",
+    "description": "Work by _romanovna.beauty_: lash extensions and brow shaping in Rustavi."
+  },
+  "blocks": [
+    {
+      "_key": "intr0401",
+      "eyebrow": "Gallery",
+      "title": "Our work",
+      "lead": "Lashes and brows: this is what the result looks like."
+    },
+    {
+      "_key": "gall0401",
+      "images": [
+        {
+          "_key": "gall0411",
+          "alt": "Lash extensions and shaped brows, close-up"
+        },
+        {
+          "_key": "gall0412",
+          "alt": "Volume lash extensions and brows, close-up"
+        },
+        {
+          "_key": "gall0413",
+          "alt": "Shaped brows and eyes, close-up"
+        },
+        {
+          "_key": "gall0414",
+          "alt": "Model with lash extensions and makeup"
+        },
+        {
+          "_key": "gall0415",
+          "alt": "Lashes before and after extensions"
+        },
+        {
+          "_key": "gall0416",
+          "alt": "2D lash extensions, C curl"
+        },
+        {
+          "_key": "gall0417",
+          "alt": "3D lash extensions, fox-eye effect"
+        },
+        {
+          "_key": "gall0418",
+          "alt": "Shaped brows after correction"
+        },
+        {
+          "_key": "gall0419",
+          "alt": "Lash extension result, the master’s work"
+        },
+        {
+          "_key": "gall0420",
+          "alt": "Lash extension result, close-up"
+        },
+        {
+          "_key": "gall0421",
+          "alt": "Lash extensions, side view"
+        },
+        {
+          "_key": "gall0422",
+          "alt": "The master’s work: lashes and eyes"
+        },
+        {
+          "_key": "gall0423",
+          "alt": "Lash extensions, finished work"
+        },
+        {
+          "_key": "gall0424",
+          "alt": "Lash extensions, close-up"
+        },
+        {
+          "_key": "gall0425",
+          "alt": "Transformation: lashes after extensions"
+        }
+      ]
+    }
+  ]
+}

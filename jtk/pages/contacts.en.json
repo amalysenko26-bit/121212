@@ -1,0 +1,17 @@
+{
+  "of": "01b30000-0000-7000-8000-00000000c001",
+  "locale": "en",
+  "name": "Contacts",
+  "seo": {
+    "title": "Contacts and booking — _romanovna.beauty_, Rustavi",
+    "description": "Book lash extensions and brow services in Rustavi: request form and Instagram _romanovna.beauty_."
+  },
+  "blocks": [
+    {
+      "_key": "intr0301",
+      "eyebrow": "Contacts",
+      "title": "Booking and contacts",
+      "lead": "Leave a request and we’ll get in touch. Or message us on Instagram."
+    }
+  ]
+}

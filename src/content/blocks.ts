@@ -1102,7 +1102,7 @@ export const LOCALE = 'ru';
  * `jtk create --locales en` and `npx @jtakeit/astro copy en` write them in the
  * kit's words. docs/languages.md says the rest.
  */
-export const LOCALES: string[] = [];
+export const LOCALES: string[] = ['uk', 'ka', 'en'];
 
 /** The page's own SEO. Every site has these two, whatever else it has. */
 export const PAGE_SEO: Field[] = [

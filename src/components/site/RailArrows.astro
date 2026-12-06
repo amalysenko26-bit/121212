@@ -22,6 +22,7 @@ const WORDS: Record<string, [string, string]> = {
   pl: ['Wstecz', 'Dalej'],
   uk: ['Назад', 'Далі'],
   ru: ['Назад', 'Дальше'],
+  ka: ['უკან', 'წინ'],
 };
 const lang = langOf(locale).slice(0, 2);
 const [back, more] = WORDS[lang] ?? WORDS.en;

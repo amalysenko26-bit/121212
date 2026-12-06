@@ -10,56 +10,65 @@ interface Props {
   locale?: string;
 }
 
-const effects = [
-  {
-    key: 'none',
-    label: 'Свои ресницы',
-    title: 'Без наращивания',
-    text: 'Так выглядит взгляд до процедуры: свои ресницы, без объёма и удлинения.',
-    volume: 0,
+const { locale = '' } = Astro.props;
+const lang = (locale || 'ru').toLowerCase().split('-')[0];
+
+type Words = { label: string; title: string; text: string };
+const COMMON: Record<string, { ui: { prev: string; next: string; tabs: string; density: string; book: string; prices: string; note: string; alt: string }; fx: Words[] }> = {
+  ru: {
+    ui: { prev: 'Предыдущий эффект', next: 'Следующий эффект', tabs: 'Эффект наращивания', density: 'Густота', book: 'Записаться', prices: 'Цены на наращивание', note: 'Это иллюстрация. Как лягут ресницы на вас, зависит от формы глаз и ваших ресниц — мастер подберёт эффект при записи.', alt: 'Иллюстрация глаза: ресницы меняются в зависимости от выбранного эффекта' },
+    fx: [
+      { label: 'Свои ресницы', title: 'Без наращивания', text: 'Так выглядит взгляд до процедуры: свои ресницы, без объёма и удлинения.' },
+      { label: 'Классика', title: 'Классика', text: 'Одна наращённая ресничка на одну свою. Самый лёгкий и естественный вариант: ресницы длиннее и аккуратнее, без явной пышности.' },
+      { label: '2D', title: '2D', text: 'На каждую свою ресничку — две тонкие. Взгляд заметно гуще, но остаётся мягким и лёгким.' },
+      { label: '3D', title: '3D', text: 'Из трёх тонких ресничек собирается веер. Пышный, выразительный взгляд, который видно сразу.' },
+      { label: '4D', title: '4D', text: 'Густой веер из четырёх тончайших ресничек: очень плотный, выразительный взгляд. Подойдёт ли он вам и сколько это стоит — подскажем при записи.' },
+      { label: '5D', title: '5D — максимальный объём', text: 'Самый густой и яркий эффект: веер из пяти и более тончайших ресничек на каждую свою. Подойдёт ли он вам и сколько это стоит — подскажем при записи.' },
+    ],
   },
-  {
-    key: 'classic',
-    label: 'Классика',
-    title: 'Классика',
-    text: 'Одна наращённая ресничка на одну свою. Самый лёгкий и естественный вариант: ресницы длиннее и аккуратнее, без явной пышности.',
-    volume: 1,
+  uk: {
+    ui: { prev: 'Попередній ефект', next: 'Наступний ефект', tabs: 'Ефект нарощування', density: 'Густота', book: 'Записатися', prices: 'Ціни на нарощування', note: 'Це ілюстрація. Як ляжуть вії на вас, залежить від форми очей і ваших вій — майстер підбере ефект під час запису.', alt: 'Ілюстрація ока: вії змінюються залежно від обраного ефекту' },
+    fx: [
+      { label: 'Свої вії', title: 'Без нарощування', text: 'Так виглядає погляд до процедури: свої вії, без об’єму та подовження.' },
+      { label: 'Класика', title: 'Класика', text: 'Одна нарощена вія на одну свою. Найлегший і найприродніший варіант: вії довші та акуратніші, без помітної пишності.' },
+      { label: '2D', title: '2D', text: 'На кожну свою війку — дві тонкі. Погляд помітно густіший, але лишається м’яким і легким.' },
+      { label: '3D', title: '3D', text: 'Із трьох тонких війок збирається віяло. Пишний, виразний погляд, який видно одразу.' },
+      { label: '4D', title: '4D', text: 'Густе віяло з чотирьох найтонших війок: дуже щільний, виразний погляд. Чи підійде він вам і скільки це коштує — підкажемо під час запису.' },
+      { label: '5D', title: '5D — максимальний об’єм', text: 'Найгустіший і найяскравіший ефект: віяло з п’яти й більше найтонших війок на кожну свою. Чи підійде він вам і скільки це коштує — підкажемо під час запису.' },
+    ],
   },
-  {
-    key: 'd2',
-    label: '2D',
-    title: '2D',
-    text: 'На каждую свою ресничку — две тонкие. Взгляд заметно гуще, но остаётся мягким и лёгким.',
-    volume: 2,
+  ka: {
+    ui: { prev: 'წინა ეფექტი', next: 'შემდეგი ეფექტი', tabs: 'დაგრძელების ეფექტი', density: 'სიხშირე', book: 'ჩაწერა', prices: 'დაგრძელების ფასები', note: 'ეს ილუსტრაციაა. როგორ დაგიდგებათ წამწამები, დამოკიდებულია თვალის ფორმასა და თქვენს წამწამებზე — ოსტატი ეფექტს ჩაწერისას შეგირჩევთ.', alt: 'თვალის ილუსტრაცია: წამწამები იცვლება არჩეული ეფექტის მიხედვით' },
+    fx: [
+      { label: 'საკუთარი წამწამები', title: 'დაგრძელების გარეშე', text: 'ასე გამოიყურება მზერა პროცედურამდე: საკუთარი წამწამები, მოცულობისა და დაგრძელების გარეშე.' },
+      { label: 'კლასიკა', title: 'კლასიკა', text: 'ერთი დაგრძელებული წამწამი ერთ საკუთარზე. ყველაზე მსუბუქი და ბუნებრივი ვარიანტი: წამწამები უფრო გრძელი და მოწესრიგებულია, თვალსაჩინო სიმკვრივის გარეშე.' },
+      { label: '2D', title: '2D', text: 'თითოეულ საკუთარ წამწამზე — ორი თხელი. მზერა შესამჩნევად უფრო სქელია, მაგრამ რბილი და მსუბუქი რჩება.' },
+      { label: '3D', title: '3D', text: 'სამი თხელი წამწამისგან იკრიბება მარაო. შთამბეჭდავი, გამომხატველი მზერა, რომელიც მაშინვე ჩანს.' },
+      { label: '4D', title: '4D', text: 'ოთხი უთხელესი წამწამისგან შემდგარი სქელი მარაო: ძალიან მკვრივი, გამომხატველი მზერა. გაგიხდებათ თუ არა და რა ღირს — ჩაწერისას გეტყვით.' },
+      { label: '5D', title: '5D — მაქსიმალური მოცულობა', text: 'ყველაზე სქელი და ნათელი ეფექტი: ხუთი და მეტი უთხელესი წამწამისგან შემდგარი მარაო თითოეულ საკუთარზე. გაგიხდებათ თუ არა და რა ღირს — ჩაწერისას გეტყვით.' },
+    ],
   },
-  {
-    key: 'd3',
-    label: '3D',
-    title: '3D',
-    text: 'Из трёх тонких ресничек собирается веер. Пышный, выразительный взгляд, который видно сразу.',
-    volume: 3,
+  en: {
+    ui: { prev: 'Previous effect', next: 'Next effect', tabs: 'Extension effect', density: 'Density', book: 'Book now', prices: 'Extension prices', note: 'This is an illustration. How the lashes will sit on you depends on your eye shape and your own lashes — the master will choose the effect when you book.', alt: 'Illustration of an eye: the lashes change with the chosen effect' },
+    fx: [
+      { label: 'Natural lashes', title: 'Without extensions', text: 'This is how the eyes look before the procedure: your own lashes, with no volume or length added.' },
+      { label: 'Classic', title: 'Classic', text: 'One extension on each natural lash. The lightest, most natural option: lashes are longer and neater, without obvious fullness.' },
+      { label: '2D', title: '2D', text: 'Two fine lashes on each of your own. The look is clearly fuller but stays soft and light.' },
+      { label: '3D', title: '3D', text: 'A fan is built from three fine lashes. A full, expressive look you notice at once.' },
+      { label: '4D', title: '4D', text: 'A dense fan of four of the finest lashes: a very full, expressive look. Whether it suits you and what it costs — we will tell you when you book.' },
+      { label: '5D', title: '5D — maximum volume', text: 'The fullest, brightest effect: a fan of five or more of the finest lashes on each of your own. Whether it suits you and what it costs — we will tell you when you book.' },
+    ],
   },
-  {
-    key: 'd4',
-    label: '4D',
-    title: '4D',
-    text: 'Густой веер из четырёх тончайших ресничек: очень плотный, выразительный взгляд. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
-    volume: 4,
-  },
-  {
-    key: 'd5',
-    label: '5D',
-    title: '5D — максимальный объём',
-    text: 'Самый густой и яркий эффект: веер из пяти и более тончайших ресничек на каждую свою. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
-    volume: 5,
-  },
-];
+};
+const D = COMMON[lang] ?? COMMON.ru;
+const effects = D.fx.map((w, i) => ({ key: ['none', 'classic', 'd2', 'd3', 'd4', 'd5'][i], ...w, volume: i }));
+const to = (path: string): string => (locale ? `/${locale.toLowerCase()}${path}` : path);
 ---
 
 <section class="s eye" data-eye>
   <div class="s__in eye__in">
     <div class="eye__stage" data-eye-stage>
-      <svg class="eye__svg" viewBox="0 0 640 340" role="img" aria-label="Иллюстрация глаза: ресницы меняются в зависимости от выбранного эффекта" preserveAspectRatio="xMidYMid meet">
+      <svg class="eye__svg" viewBox="0 0 640 340" role="img" aria-label={D.ui.alt} preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialGradient id="eye-skin" cx="50%" cy="48%" r="75%">
             <stop offset="0" stop-color="#f4d6c7"></stop>
@@ -149,16 +158,16 @@ const effects = [
         <path d="M94 216 C190 68 410 38 552 176" fill="none" stroke="#120908" stroke-width="4.6" stroke-linecap="round"></path>
       </svg>
 
-      <button class="eye__step eye__step--prev" type="button" aria-label="Предыдущий эффект" data-eye-prev>
+      <button class="eye__step eye__step--prev" type="button" aria-label={D.ui.prev} data-eye-prev>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
-      <button class="eye__step eye__step--next" type="button" aria-label="Следующий эффект" data-eye-next>
+      <button class="eye__step eye__step--next" type="button" aria-label={D.ui.next} data-eye-next>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </button>
     </div>
 
     <div class="eye__panel">
-      <div class="eye__tabs" role="tablist" aria-label="Эффект наращивания">
+      <div class="eye__tabs" role="tablist" aria-label={D.ui.tabs}>
         {effects.map((e, at) => (
           <button class="eye__tab" type="button" role="tab" id={`eye-tab-${e.key}`} aria-selected={at === 0 ? 'true' : 'false'} tabindex={at === 0 ? 0 : -1} data-eye-tab={e.key}>
             {e.label}
@@ -172,17 +181,17 @@ const effects = [
       </div>
 
       <div class="eye__meter" aria-hidden="true">
-        <span class="eye__meter-label">Густота</span>
+        <span class="eye__meter-label">{D.ui.density}</span>
         <span class="eye__dots" data-eye-dots>
           {[1, 2, 3, 4, 5].map((n) => <i class="eye__dot"></i>)}
         </span>
       </div>
 
       <div class="eye__actions">
-        <a class="eye__link" href="/contacts#contact">Записаться</a>
-        <a class="eye__link eye__link--quiet" href="/services">Цены на наращивание</a>
+        <a class="eye__link" href={to('/contacts#contact')}>{D.ui.book}</a>
+        <a class="eye__link eye__link--quiet" href={to('/services')}>{D.ui.prices}</a>
       </div>
-      <p class="eye__note">Это иллюстрация. Как лягут ресницы на вас, зависит от формы глаз и ваших ресниц — мастер подберёт эффект при записи.</p>
+      <p class="eye__note">{D.ui.note}</p>
     </div>
   </div>
 

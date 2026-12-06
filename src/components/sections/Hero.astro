@@ -31,10 +31,6 @@ const clipDir = join(process.cwd(), 'public', 'video');
 const clips: string[] = existsSync(clipDir)
   ? readdirSync(clipDir).filter((f) => /^hero[^/]*\.mp4$/i.test(f)).sort()
   : [];
-/* Until there is footage, the backdrop is a slow turn of the master's own work. */
-const SITE_MEDIA = 'media/e8ce910b-54ad-4c0d-9c19-804256f99a9a/';
-const BACKDROP = ['2a8d99cef4f1c627', '574b0541889039be', '7264b96b46311588', '1cd4493b6568a2db', 'c7ca22d9572bde27'].map((k) => `${SITE_MEDIA}${k}.jpg`);
-const backdrop = clips.length === 0;
 const poster = existsSync(join(clipDir, 'hero-poster.jpg')) ? '/video/hero-poster.jpg' : undefined;
 
 interface Props {
@@ -61,12 +57,6 @@ const last = words.slice(words.length - tail).join(' ');
   {
     (
       <div class="hx__bg" aria-hidden="true" data-hx-bg>
-        {backdrop &&
-          BACKDROP.map((name, i) => (
-            <div class:list={['hx__vid', 'hx__slide', i === 0 && 'is-on']} data-slide>
-              <Shot name={name} alt="" decorative ratio="16 / 9" focus="50% 42%" width={1600} sizes="100vw" eager={i === 0} class="hx__slideshot" />
-            </div>
-          ))}
         {clips.map((f, i) => (
           <video class:list={['hx__vid', i === 0 && 'is-on']} src={`/video/${f}`} poster={poster} muted playsinline preload={i === 0 ? 'auto' : 'metadata'} loop={clips.length === 1} tabindex="-1" disablepictureinpicture disableremoteplayback />
         ))}
