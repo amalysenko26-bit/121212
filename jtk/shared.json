@@ -33,9 +33,9 @@
           "link": "/services"
         },
         {
-          "_key": "nav-gallery",
-          "label": "Галерея",
-          "link": "/gallery"
+          "_key": "nav-reviews",
+          "label": "Отзывы",
+          "link": "/#reviews"
         },
         {
           "_key": "nav-contacts",

@@ -14,8 +14,8 @@
           "label": "მომსახურება და ფასები"
         },
         {
-          "_key": "nav-gallery",
-          "label": "გალერეა"
+          "_key": "nav-reviews",
+          "label": "შეფასებები"
         },
         {
           "_key": "nav-contacts",
@@ -52,11 +52,6 @@
       "at": "2026-12-06T20:30:02Z",
       "by": "agent",
       "from": "4c968bbb"
-    },
-    "blocks[header].nav[nav-gallery].label": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "f383610c"
     },
     "blocks[header].nav[nav-services].label": {
       "at": "2026-12-06T20:30:02Z",

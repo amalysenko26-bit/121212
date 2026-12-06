@@ -469,7 +469,7 @@ export const BLOCKS: Block[] = [
         key: 'items',
         label: 'Quotations',
         kind: 'list',
-        max: 6,
+        max: 10,
         of: [
           { key: 'quote', label: 'What they said', kind: 'textarea', required: true, max: 400, client_editable: true },
           { key: 'name', label: 'Who', kind: 'text', required: true, max: 60, client_editable: true },

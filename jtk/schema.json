@@ -491,7 +491,7 @@
           "key": "eyebrow",
           "label": "Line above the heading",
           "kind": "text",
-          "max": 60,
+          "max": 100,
           "client_editable": true
         },
         {

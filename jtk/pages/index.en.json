@@ -54,27 +54,53 @@
       "title": "What we do and what it costs."
     },
     {
-      "_key": "gall0001",
-      "eyebrow": "Work",
-      "images": [
+      "_key": "revw0001",
+      "eyebrow": "Reviews",
+      "title": "What clients say",
+      "items": [
         {
-          "_key": "gall0101",
-          "alt": "Lash extensions and shaped brows, close-up"
+          "_key": "rev0101",
+          "quote": "Lera, thank you again for my brows — I can't stop looking at them, I love them. You're amazing!",
+          "name": "Client",
+          "detail": "Brows"
         },
         {
-          "_key": "gall0102",
-          "alt": "Volume lash extensions and brows, close-up"
+          "_key": "rev0201",
+          "quote": "I loved it at your place too — I'm delighted, I love your work and my brows turned out super beautiful. Thank you so much! And you're simply charming.",
+          "name": "Client",
+          "detail": "Brows"
         },
         {
-          "_key": "gall0103",
-          "alt": "Shaped brows and eyes, close-up"
+          "_key": "rev0301",
+          "quote": "I want to say a huge thank you for the wonderful work! Your hands are pure magic! My brows are perfectly even, the shape is simply great, and the result beat every expectation. The atmosphere in the studio is very cosy — I felt comfortable and relaxed. I recommend it to anyone who wants a quality, neat result!",
+          "name": "Client",
+          "detail": "Brows"
         },
         {
-          "_key": "gall0105",
-          "alt": "2D lash extensions, C curl"
+          "_key": "rev0401",
+          "quote": "I had my brows done and I'm happy with the result! The shape is neat, everything is clean, and you're very polite and pleasant. Thank you for the beauty!",
+          "name": "Client",
+          "detail": "Brows"
+        },
+        {
+          "_key": "rev0501",
+          "quote": "Huge thanks to Lera! The process was comfortable and the result beat every expectation. The brows look natural and well-groomed. I'm already planning to come again.",
+          "name": "Client",
+          "detail": "Brows"
+        },
+        {
+          "_key": "rev0601",
+          "quote": "Lera, hi! I came to work and everyone was stunned — they said how beautiful it looks. I've already given your Instagram to three girls. Thank you, it looks lovely. I look at myself and can't stop admiring.",
+          "name": "Client",
+          "detail": "Client review"
+        },
+        {
+          "_key": "rev0701",
+          "quote": "I can't stop admiring my lashes! Everyone says they're beautiful. Thank you so much for the beauty!",
+          "name": "Client",
+          "detail": "Lashes"
         }
-      ],
-      "title": "This is what the result looks like."
+      ]
     },
     {
       "_key": "ques0001",
@@ -153,36 +179,6 @@
       "at": "2026-12-06T20:30:02Z",
       "by": "agent",
       "from": "ca988a12"
-    },
-    "blocks[gall0001].eyebrow": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "cd885da6"
-    },
-    "blocks[gall0001].images[gall0101].alt": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "558678ce"
-    },
-    "blocks[gall0001].images[gall0102].alt": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "955d2140"
-    },
-    "blocks[gall0001].images[gall0103].alt": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "506f9747"
-    },
-    "blocks[gall0001].images[gall0105].alt": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "4ce39227"
-    },
-    "blocks[gall0001].title": {
-      "at": "2026-12-06T20:30:02Z",
-      "by": "agent",
-      "from": "c421f4cd"
     },
     "blocks[hero0001].cta_label": {
       "at": "2026-12-06T20:30:02Z",
