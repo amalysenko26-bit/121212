@@ -33,11 +33,6 @@
           "link": "/services"
         },
         {
-          "_key": "nav-effects",
-          "label": "Эффекты",
-          "link": "/#effects"
-        },
-        {
           "_key": "nav-gallery",
           "label": "Галерея",
           "link": "/gallery"
