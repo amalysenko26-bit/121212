@@ -56,51 +56,51 @@
     {
       "_key": "revw0001",
       "eyebrow": "Reviews",
-      "title": "What clients say",
       "items": [
         {
           "_key": "rev0101",
-          "quote": "Lera, thank you again for my brows — I can't stop looking at them, I love them. You're amazing!",
+          "detail": "Brows",
           "name": "Client",
-          "detail": "Brows"
+          "quote": "Lera, thank you again for my brows — I can't stop looking at them, I love them. You're amazing!"
         },
         {
           "_key": "rev0201",
-          "quote": "I loved it at your place too — I'm delighted, I love your work and my brows turned out super beautiful. Thank you so much! And you're simply charming.",
+          "detail": "Brows",
           "name": "Client",
-          "detail": "Brows"
+          "quote": "I loved it at your place too — I'm delighted, I love your work and my brows turned out super beautiful. Thank you so much! And you're simply charming."
         },
         {
           "_key": "rev0301",
-          "quote": "I want to say a huge thank you for the wonderful work! Your hands are pure magic! My brows are perfectly even, the shape is simply great, and the result beat every expectation. The atmosphere in the studio is very cosy — I felt comfortable and relaxed. I recommend it to anyone who wants a quality, neat result!",
+          "detail": "Brows",
           "name": "Client",
-          "detail": "Brows"
+          "quote": "I want to say a huge thank you for the wonderful work! Your hands are pure magic! My brows are perfectly even, the shape is simply great, and the result beat every expectation. The atmosphere in the studio is very cosy — I felt comfortable and relaxed. I recommend it to anyone who wants a quality, neat result!"
         },
         {
           "_key": "rev0401",
-          "quote": "I had my brows done and I'm happy with the result! The shape is neat, everything is clean, and you're very polite and pleasant. Thank you for the beauty!",
+          "detail": "Brows",
           "name": "Client",
-          "detail": "Brows"
+          "quote": "I had my brows done and I'm happy with the result! The shape is neat, everything is clean, and you're very polite and pleasant. Thank you for the beauty!"
         },
         {
           "_key": "rev0501",
-          "quote": "Huge thanks to Lera! The process was comfortable and the result beat every expectation. The brows look natural and well-groomed. I'm already planning to come again.",
+          "detail": "Brows",
           "name": "Client",
-          "detail": "Brows"
+          "quote": "Huge thanks to Lera! The process was comfortable and the result beat every expectation. The brows look natural and well-groomed. I'm already planning to come again."
         },
         {
           "_key": "rev0601",
-          "quote": "Lera, hi! I came to work and everyone was stunned — they said how beautiful it looks. I've already given your Instagram to three girls. Thank you, it looks lovely. I look at myself and can't stop admiring.",
+          "detail": "Client review",
           "name": "Client",
-          "detail": "Client review"
+          "quote": "Lera, hi! I came to work and everyone was stunned — they said how beautiful it looks. I've already given your Instagram to three girls. Thank you, it looks lovely. I look at myself and can't stop admiring."
         },
         {
           "_key": "rev0701",
-          "quote": "I can't stop admiring my lashes! Everyone says they're beautiful. Thank you so much for the beauty!",
+          "detail": "Lashes",
           "name": "Client",
-          "detail": "Lashes"
+          "quote": "I can't stop admiring my lashes! Everyone says they're beautiful. Thank you so much for the beauty!"
         }
-      ]
+      ],
+      "title": "What clients say"
     },
     {
       "_key": "ques0001",
@@ -279,6 +279,121 @@
       "at": "2026-12-06T20:30:02Z",
       "by": "agent",
       "from": "01a74196"
+    },
+    "blocks[revw0001].eyebrow": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "a410fcd2"
+    },
+    "blocks[revw0001].items[rev0101].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "72b4807c"
+    },
+    "blocks[revw0001].items[rev0101].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0101].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "770333d4"
+    },
+    "blocks[revw0001].items[rev0201].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "72b4807c"
+    },
+    "blocks[revw0001].items[rev0201].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0201].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "506faa39"
+    },
+    "blocks[revw0001].items[rev0301].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "72b4807c"
+    },
+    "blocks[revw0001].items[rev0301].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0301].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "e9609d88"
+    },
+    "blocks[revw0001].items[rev0401].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "72b4807c"
+    },
+    "blocks[revw0001].items[rev0401].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0401].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "a37b1521"
+    },
+    "blocks[revw0001].items[rev0501].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "72b4807c"
+    },
+    "blocks[revw0001].items[rev0501].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0501].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "17bef1d3"
+    },
+    "blocks[revw0001].items[rev0601].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "5e4f66a0"
+    },
+    "blocks[revw0001].items[rev0601].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0601].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "124d43e3"
+    },
+    "blocks[revw0001].items[rev0701].detail": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "23ef118e"
+    },
+    "blocks[revw0001].items[rev0701].name": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "3e49e3f7"
+    },
+    "blocks[revw0001].items[rev0701].quote": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "c547c0d0"
+    },
+    "blocks[revw0001].title": {
+      "at": "2026-12-06T21:20:13Z",
+      "by": "agent",
+      "from": "1bee83ae"
     },
     "blocks[serv0001].eyebrow": {
       "at": "2026-12-06T20:30:02Z",
