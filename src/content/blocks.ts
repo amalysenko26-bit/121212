@@ -1047,7 +1047,7 @@ export const BLOG_COLLECTION: Collection = {
  * — the zone, the hours, the horizon, each row of a list with its `_key` — and
  * `jtk schema` seeds an empty one when it is missing. Fill in `settings`.
  */
-export const MODULES: Modules = {};
+export const MODULES: Modules = { bookings: { services: 'services', resources: 'team' } };
 
 /**
  * Where the platform says what it does with what this site's form collects.

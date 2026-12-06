@@ -1,1 +1,15 @@
-{"id":"01b30000-0000-7000-8000-000000000006","collection":"services","slug":"lashes-remove-other","rank":"b06","visible":true,"fields":{"title":"Снятие чужой работы","about":"Снимаем ресницы, наращённые в другом месте.","costs":{"minor":1500}}}
+{
+  "id": "01b30000-0000-7000-8000-000000000006",
+  "collection": "services",
+  "slug": "lashes-remove-other",
+  "rank": "b06",
+  "visible": true,
+  "fields": {
+    "title": "Снятие чужой работы",
+    "about": "Снимаем ресницы, наращённые в другом месте.",
+    "costs": {
+      "minor": 1500
+    },
+    "takes": 40
+  }
+}

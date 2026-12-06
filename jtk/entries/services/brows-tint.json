@@ -1,1 +1,14 @@
-{"id":"01b30000-0000-7000-8000-000000000009","collection":"services","slug":"brows-tint","rank":"b09","visible":true,"fields":{"title":"Окрашивание бровей","costs":{"minor":2000}}}
+{
+  "id": "01b30000-0000-7000-8000-000000000009",
+  "collection": "services",
+  "slug": "brows-tint",
+  "rank": "b09",
+  "visible": true,
+  "fields": {
+    "title": "Окрашивание бровей",
+    "costs": {
+      "minor": 2000
+    },
+    "takes": 30
+  }
+}

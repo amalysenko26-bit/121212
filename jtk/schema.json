@@ -1143,5 +1143,11 @@
       "order": "manual"
     }
   ],
-  "render": "live"
+  "render": "live",
+  "modules": {
+    "bookings": {
+      "services": "services",
+      "resources": "team"
+    }
+  }
 }

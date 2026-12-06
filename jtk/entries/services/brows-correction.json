@@ -1,1 +1,15 @@
-{"id":"01b30000-0000-7000-8000-000000000008","collection":"services","slug":"brows-correction","rank":"b08","visible":true,"fields":{"title":"Коррекция бровей","about":"Пинцетом или воском.","costs":{"minor":2000}}}
+{
+  "id": "01b30000-0000-7000-8000-000000000008",
+  "collection": "services",
+  "slug": "brows-correction",
+  "rank": "b08",
+  "visible": true,
+  "fields": {
+    "title": "Коррекция бровей",
+    "about": "Пинцетом или воском.",
+    "costs": {
+      "minor": 2000
+    },
+    "takes": 30
+  }
+}

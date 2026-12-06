@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "settings": {
+    "zone": "Asia/Tbilisi",
+    "kind": "salon",
+    "scale": "hourly",
+    "slot_every": 30,
+    "buffer": 10,
+    "lead": 120,
+    "horizon": 60,
+    "confirm": "by_hand",
+    "cancel_until": 720,
+    "payment": "no",
+    "combine": true,
+    "page": "/services",
+    "hours": [
+      {
+        "_key": "mon",
+        "day": "monday",
+        "opens": 600,
+        "closes": 1140
+      },
+      {
+        "_key": "tue",
+        "day": "tuesday",
+        "opens": 600,
+        "closes": 1140
+      },
+      {
+        "_key": "wed",
+        "day": "wednesday",
+        "opens": 600,
+        "closes": 1140
+      },
+      {
+        "_key": "thu",
+        "day": "thursday",
+        "opens": 600,
+        "closes": 1140
+      },
+      {
+        "_key": "fri",
+        "day": "friday",
+        "opens": 600,
+        "closes": 1140
+      },
+      {
+        "_key": "sat",
+        "day": "saturday",
+        "opens": 600,
+        "closes": 1140
+      }
+    ]
+  }
+}

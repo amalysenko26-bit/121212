@@ -1,1 +1,12 @@
-{"id":"01b30000-0000-7000-8000-000000000005","collection":"services","slug":"lashes-correction","rank":"b05","visible":true,"fields":{"title":"Коррекция наращивания","about":"Стоимость коррекции — 70% от цены наращивания."}}
+{
+  "id": "01b30000-0000-7000-8000-000000000005",
+  "collection": "services",
+  "slug": "lashes-correction",
+  "rank": "b05",
+  "visible": true,
+  "fields": {
+    "title": "Коррекция наращивания",
+    "about": "Стоимость коррекции — 70% от цены наращивания.",
+    "takes": 90
+  }
+}
