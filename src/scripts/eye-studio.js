@@ -112,134 +112,83 @@ function natural() {
   return list;
 }
 
-/* What makes it an eye: fibres and crypts in the iris, veins in the white,
-   small lashes under the eye. Drawn once, seeded, the same every time. */
-function decorate(root) {
-  const r = rand(77);
-  const fib = root.querySelector('[data-eye-fibres]');
-  if (fib) {
-    const out = ['', '', '', ''];
-    for (let i = 0; i < 520; i++) {
-      const ang = r() * Math.PI * 2;
-      const r0 = 60 + r() * 8;
-      const r1 = 96 + r() * 86;
-      const wob = (r() - 0.5) * 0.07;
-      const x0 = Math.cos(ang) * r0, y0 = Math.sin(ang) * r0;
-      const x1 = Math.cos(ang + wob) * r1, y1 = Math.sin(ang + wob) * r1;
-      const m = r1 > 150 ? 2 : r() < 0.5 ? 0 : r() < 0.6 ? 3 : 1;
-      out[m] += blade(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, x1, y1, 1.4 + r() * 2.8);
-    }
-    ['f1', 'f2', 'f3', 'f4'].forEach((k, i) => fib.querySelector('[data-' + k + ']')?.setAttribute('d', out[i]));
-  }
-  const cr = root.querySelector('[data-eye-crypts]');
-  if (cr) {
-    let d = '';
-    for (let i = 0; i < 46; i++) {
-      const ang = r() * Math.PI * 2, rad = 112 + r() * 56;
-      const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
-      const l = 12 + r() * 20;
-      d += blade(x, y, x + Math.cos(ang) * l * 0.5, y + Math.sin(ang) * l * 0.5, x + Math.cos(ang) * l, y + Math.sin(ang) * l, 7 + r() * 9);
-    }
-    cr.innerHTML = '<path d="' + d + '"></path>';
-  }
-  const vn = root.querySelector('[data-eye-veins]');
-  if (vn) {
-    let d = '';
-    for (let i = 0; i < 16; i++) {
-      const left = i % 2 === 0;
-      const sx = left ? 170 + r() * 50 : 1030 - r() * 40;
-      const sy = (left ? 420 : 370) + (r() - 0.5) * 120;
-      const ex = left ? 330 + r() * 160 : 880 - r() * 150;
-      const ey = sy + (r() - 0.5) * 120;
-      d += 'M' + sx.toFixed(0) + ' ' + sy.toFixed(0) +
-        'C' + ((sx + ex) / 2 + (r() - 0.5) * 40).toFixed(0) + ' ' + (sy + (r() - 0.5) * 50).toFixed(0) + ' ' +
-        ((sx + ex) / 2 + (r() - 0.5) * 40).toFixed(0) + ' ' + (ey + (r() - 0.5) * 50).toFixed(0) + ' ' + ex.toFixed(0) + ' ' + ey.toFixed(0);
-      vn.setAttribute('stroke-width', '1.3');
-    }
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d);
-    vn.appendChild(p);
-  }
-  const low = root.querySelector('[data-eye-lower]');
-  if (low) {
-    let d = '';
-    const P = [[1060, 360], [900, 590], [340, 640], [150, 410]];
-    for (let i = 0; i < 26; i++) {
-      const t = 0.1 + (i / 25) * 0.8, u = 1 - t;
-      const x = u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0];
-      const y = u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1];
-      const len = 20 + 22 * Math.sin(Math.PI * t) + r() * 8;
-      const ang = Math.PI / 2 + (t - 0.55) * 0.9 + (r() - 0.5) * 0.25;
-      const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len;
-      d += blade(x, y, x + (x1 - x) * 0.5, y + (y1 - y) * 0.5 + 2, x1, y1, 3.2);
-    }
-    low.setAttribute('d', d);
-  }
-}
+const NS = 'http://www.w3.org/2000/svg';
 
 export function mount(root) {
-  const lashes = root.querySelector('[data-eye-lashes]');
-  const shade = root.querySelector('[data-eye-shade]');
+  const fx = root.querySelector('[data-eye-fx]');
   const base = root.querySelector('[data-eye-natural]');
-  if (!lashes) return;
-  if (base) base.setAttribute('d', pathOf(natural(), 1, 4.2));
-  decorate(root);
+  const rv = root.querySelector('[data-eye-rv]');
+  if (!fx) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (base) base.setAttribute('d', pathOf(natural(), 1, 4.2));
+
+  /* Each effect is built once, as two still paths (a soft shade and the lashes) in
+     its own group. Switching only fades one group and sweeps another in from the
+     inner corner — nothing is redrawn while it plays, so it stays smooth. */
+  const groups = {};
+  function group(name) {
+    if (groups[name]) return groups[name];
+    const e = EFFECTS[name];
+    const d = pathOf(strokes(name), 1, e.width);
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('opacity', '0');
+    const sh = document.createElementNS(NS, 'path');
+    sh.setAttribute('d', d);
+    sh.setAttribute('fill', '#1e100c');
+    sh.setAttribute('opacity', '0.22');
+    sh.setAttribute('transform', 'translate(3 7)');
+    const la = document.createElementNS(NS, 'path');
+    la.setAttribute('d', d);
+    la.setAttribute('fill', '#0f0806');
+    g.appendChild(sh);
+    g.appendChild(la);
+    fx.appendChild(g);
+    return (groups[name] = g);
+  }
 
   let current = 'none';
-  let list = strokes(current);
   let frame = 0;
-  const cache = {};
-  const get = (n) => (cache[n] = cache[n] || strokes(n));
-
-  let wNow = EFFECTS.classic.width;
-  const draw = (l, g) => {
-    const d = pathOf(l, g, wNow);
-    lashes.setAttribute('d', d);
-    if (shade) shade.setAttribute('d', d);
-  };
   const ease = (x) => 1 - Math.pow(1 - x, 3);
-
-  function setWidth(name) {
-    if (EFFECTS[name].width) wNow = EFFECTS[name].width;
-  }
 
   function go(name) {
     if (name === current) return Promise.resolve();
-    const from = list;
-    const to = get(name);
+    const from = groups[current];
+    const to = name === 'none' ? null : group(name);
     cancelAnimationFrame(frame);
     current = name;
-    list = to;
-    if (reduce) {
-      setWidth(name);
-      draw(to, 1);
+    Object.keys(groups).forEach((k) => {
+      if (groups[k] !== from && groups[k] !== to) groups[k].setAttribute('opacity', '0');
+    });
+    if (reduce || !rv) {
+      if (from) from.setAttribute('opacity', '0');
+      if (to) {
+        to.removeAttribute('clip-path');
+        to.setAttribute('opacity', '1');
+      }
       return Promise.resolve();
     }
     return new Promise((done) => {
       const t0 = performance.now();
-      const out = 260, grow = 900;
-      let swapped = false;
+      const T = 900;
+      if (to) {
+        to.setAttribute('clip-path', 'url(#e-rv)');
+        to.setAttribute('opacity', '1');
+        rv.setAttribute('width', '0');
+      }
       const tick = (now) => {
-        const dt = now - t0;
-        if (dt < out) {
-          draw(from, 1 - ease(dt / out));
-        } else {
-          if (!swapped) {
-            swapped = true;
-            setWidth(name);
-          }
-          const g = Math.min(1, (dt - out) / grow);
-          draw(to, ease(g));
-          if (g >= 1) return done();
+        const k = Math.max(0, Math.min(1, (now - t0) / T));
+        if (from) from.setAttribute('opacity', String(1 - ease(Math.min(1, k * 2))));
+        if (to) rv.setAttribute('width', String((ease(k) * 1240).toFixed(1)));
+        if (k >= 1) {
+          if (to) to.removeAttribute('clip-path');
+          if (from) from.setAttribute('opacity', '0');
+          return done();
         }
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     });
   }
-
-  setWidth('classic');
 
   /* The gaze: the iris and pupil slide toward the pointer, a touch ahead of the
      highlight, so the eye turns rather than the picture shifting. */
@@ -268,5 +217,9 @@ export function mount(root) {
     tp = on ? 0.82 : 1;
     if (!raf2) raf2 = requestAnimationFrame(loop);
   };
+  /* Build the lashes ahead of the first tap, while the browser is idle. */
+  const warm = () => ['classic', 'd2', 'd3', 'd4', 'd5'].forEach(group);
+  if ('requestIdleCallback' in window) requestIdleCallback(warm);
+  else setTimeout(warm, 600);
   return { go, effects: Object.keys(EFFECTS), look, focus };
 }

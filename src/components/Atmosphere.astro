@@ -7,9 +7,37 @@
 ---
 
 <script is:inline>
+  /* Changing language: a rose curtain sweeps over the page, the new page opens from under it. */
+  (function () {
+    var root = document.documentElement;
+    try {
+      var code = sessionStorage.getItem('lc');
+      if (code) {
+        sessionStorage.removeItem('lc');
+        root.setAttribute('data-lc', code);
+        root.classList.add('lc-in');
+        setTimeout(function () { root.classList.remove('lc-in'); root.removeAttribute('data-lc'); }, 1700);
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.languages a[hreflang]') : null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.getAttribute('aria-current') === 'true') return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      var go = a.href;
+      var c = (a.textContent || '').trim();
+      try { sessionStorage.setItem('lc', c); } catch (x) {}
+      root.setAttribute('data-lc', c);
+      root.classList.add('lc-out');
+      setTimeout(function () { location.href = go; }, 640);
+    });
+  })();
+</script>
+<script is:inline>
   /* The lid plays on the first page of a visit, and on the home page every time. */
   (function () {
     try {
+      if (document.documentElement.classList.contains('lc-in')) return;
       var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var home = /^\/(?:[a-z]{2}\/)?$/.test(location.pathname.replace(/index\.html$/, ''));
       var seen = sessionStorage.getItem('lid') === '1';
@@ -118,6 +146,72 @@
 <canvas class="snow" aria-hidden="true"></canvas>
 
 <style is:global>
+  /* ── the language curtain ── */
+  html.lc-out::before,
+  html.lc-in::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    pointer-events: none;
+    background: linear-gradient(100deg, #2b0f18 0%, #5b2231 38%, #a24a5c 72%, #dba3ab 100%);
+    box-shadow: inset -5px 0 0 rgb(230 211 174 / 0.75);
+  }
+  html.lc-out::after,
+  html.lc-in::after {
+    content: attr(data-lc);
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    font-family: var(--font-display, serif);
+    font-size: clamp(4rem, 18vw, 11rem);
+    letter-spacing: 0.04em;
+    color: rgb(255 241 232);
+    text-shadow: 0 6px 40px rgb(20 6 12 / 0.5);
+  }
+  html.lc-out::before {
+    animation: lc-cover 0.62s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  html.lc-out::after {
+    animation: lc-code-in 0.4s ease 0.26s both;
+  }
+  html.lc-in::before {
+    animation: lc-reveal 0.95s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
+  }
+  html.lc-in::after {
+    animation: lc-code-out 0.55s ease 0.1s both;
+  }
+  html.lc-in .hx__in,
+  html.lc-in .s {
+    animation: lc-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s both;
+  }
+  @keyframes lc-cover {
+    from { transform: translateX(-101%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes lc-reveal {
+    from { transform: translateX(0); }
+    to { transform: translateX(101%); }
+  }
+  @keyframes lc-code-in {
+    from { opacity: 0; transform: translateY(0.18em) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lc-code-out {
+    to { opacity: 0; transform: translateY(-0.12em) scale(1.04); }
+  }
+  @keyframes lc-rise {
+    from { opacity: 0; transform: translateY(1.4rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.lc-in::before, html.lc-in::after { display: none; }
+    html.lc-in .hx__in, html.lc-in .s { animation: none; }
+  }
+
   /* ── the eye opening ── */
   .lid {
     display: none;
