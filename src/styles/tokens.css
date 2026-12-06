@@ -97,10 +97,10 @@
 
 html:root {
   /* ── colour: Brumy's «snow» ──────────────────────────────────────────── */
-  --paper: #faf5ef;
-  --paper-lift: #fffdf9;
-  --paper-deep: #f1e7dc;
-  --ink: #2a201d;
+  --paper: #fbf5ef;
+  --paper-lift: #fffcf9;
+  --paper-deep: #f5e3dd;
+  --ink: #2b1b1f;
   /*
    * The quiet ink is the ink quietened towards the paper — two thirds of it, as
    * global.css does — and not a grey of its own: a fixed grey is 5.9:1 on this
@@ -110,10 +110,10 @@ html:root {
    * on any.
    */
   --ink-quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
-  --line: #e6d9cb;
-  --accent: #b3685d;
+  --line: #ead7cc;
+  --accent: #b5656f;
   /* The accent as words on paper: a step deeper, 5:1 and more (WCAG 1.4.3). */
-  --accent-deep: #8f4a41;
+  --accent-deep: #8a3f4c;
   /*
    * And as words on any paper: the accent a step towards the ink — global.css
    * takes 70% of the accent, this palette 80%, so that it is the red it had —
@@ -122,15 +122,22 @@ html:root {
    * Four fifths of the accent is above 4.5:1 on this paper and its deeper grey.
    */
   --accent-ink: color-mix(in srgb, var(--accent) 80%, var(--ink));
-  --accent-hot: #d99a8c;
+  --accent-hot: #e3a6ab;
   /* Words on the accent: Layout.astro chooses by its lightness; this is the default. */
   --on-accent: #ffffff;
   /* Words on the deep accent, where a control is filled with it: 5.4:1. */
   --on-accent-deep: #ffffff;
   /* The accent as channels, for a glow at a given strength: rgb(var(--glow) / .06). */
-  --glow: 179 104 93;
+  --glow: 181 101 111;
   /* A state that is fine: «open now». */
   --ok: #2f8f4e;
+  /* champagne gold: hairlines and ornaments */
+  --gold: #b8935a;
+  --gold-soft: #e6d3ae;
+  /* the night colour: aubergine, for the footer */
+  --night: #2a1519;
+  --reveal-float: 3rem;
+  --reveal-dur: 0.95s;
   /* Whether anything glows: 0 on paper, where a glow reads as a printing fault. */
   --bloom: 0;
 

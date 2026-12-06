@@ -31,9 +31,9 @@ html body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(52rem 34rem at 12% 8%, rgb(var(--glow) / 0.07), transparent 68%),
-    radial-gradient(44rem 30rem at 88% 40%, rgb(17 17 16 / 0.04), transparent 70%),
-    radial-gradient(56rem 36rem at 28% 92%, rgb(var(--glow) / 0.055), transparent 70%);
+    radial-gradient(52rem 34rem at 12% 8%, rgb(var(--glow) / 0.16), transparent 68%),
+    radial-gradient(44rem 30rem at 90% 38%, rgb(184 147 90 / 0.13), transparent 70%),
+    radial-gradient(56rem 36rem at 28% 92%, rgb(var(--glow) / 0.12), transparent 70%);
   pointer-events: none;
 }
 
@@ -347,8 +347,7 @@ html .entry dd {
   content: '';
   inline-size: 2rem;
   block-size: 1px;
-  background: currentColor;
-  opacity: 0.7;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
 }
 
 /* Every other band rests on a deeper paper, so the page breathes in turns. */
@@ -387,4 +386,73 @@ html h1 em {
 
 html ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+
+/* ── colour: rose, champagne gold and aubergine ───────────────────────────── */
+
+/* The first screen: a rose bloom behind the photograph, a gold one at the foot. */
+html .hx {
+  background:
+    radial-gradient(46rem 34rem at 82% 22%, rgb(var(--glow) / 0.22), transparent 70%),
+    radial-gradient(38rem 24rem at 8% 96%, rgb(184 147 90 / 0.18), transparent 70%);
+}
+
+/* The bands: blush with a gold hairline above and below. */
+.s.values,
+.s.faq,
+.s.quotes {
+  background: linear-gradient(165deg, #f8e6e0 0%, var(--paper-deep) 55%, #f3dfd6 100%);
+  box-shadow: inset 0 1px 0 rgb(184 147 90 / 0.35), inset 0 -1px 0 rgb(184 147 90 / 0.35);
+}
+
+/* The enquiry: a bed of rose at one corner, fading to paper. */
+.s.reach {
+  background: radial-gradient(60rem 36rem at 12% 20%, rgb(var(--glow) / 0.16), transparent 70%);
+}
+
+/* Titles carry a little of the deep rose in their italic, numerals and prices in gold-rose. */
+.s.values .values__row::before {
+  color: var(--gold);
+}
+.s.ledger .ledger__price {
+  color: var(--accent-deep);
+}
+
+/* The footer: the night colour, cream words, a gold hairline on top. */
+html .foot {
+  --ink: #f6ebe4;
+  --ink-quiet: rgb(246 235 228 / 0.68);
+  --line: rgb(246 235 228 / 0.16);
+  --paper: var(--night);
+  --accent-ink: var(--gold-soft);
+  --accent-deep: var(--gold-soft);
+  background:
+    radial-gradient(40rem 22rem at 85% 0%, rgb(var(--glow) / 0.28), transparent 70%),
+    var(--night);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--gold);
+}
+
+/* Pictures: a fine champagne edge. */
+.s.pictures .shot__frame {
+  outline: 1px solid rgb(184 147 90 / 0.4);
+  outline-offset: -1px;
+}
+
+/* ── the entrance, both ways ─────────────────────────────────────────────── */
+
+/* A block that has left starts again hidden, so it plays each time it is reached. */
+html.js [data-reveal='float'].is-armed {
+  opacity: 0;
+}
+/* Coming back from above (scrolling up): it settles downward instead of upward. */
+html.js [data-reveal='float'].is-armed.is-above {
+  transform: translateY(calc(var(--reveal-float, 3rem) * -1)) scale(0.985);
+}
+html.js [data-reveal='stagger']:not(.is-in).is-above > * {
+  transform: translateY(calc(var(--reveal-dist) * -1));
+}
+html.js [data-reveal='stagger']:not(.is-in) > * {
+  transition-delay: 0s;
 }

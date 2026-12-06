@@ -509,14 +509,22 @@ const businessSchema = {
               const first = !seen.has(entry.target);
               seen.add(entry.target);
               if (!entry.isIntersecting) {
-                if (first && !still && (entry.target as HTMLElement).dataset.reveal === 'float' && entry.boundingClientRect.top > 0) {
+                /* Out of sight: put the block back at its start, so it plays
+                   again when it returns. Left through the top (scrolled down
+                   past it) it will come back from above; through the bottom,
+                   from below. */
+                if (!still && !first) {
+                  entry.target.classList.remove('is-in');
+                  entry.target.classList.add('is-armed');
+                  entry.target.classList.toggle('is-above', entry.boundingClientRect.top < 0);
+                } else if (first && !still && (entry.target as HTMLElement).dataset.reveal === 'float' && entry.boundingClientRect.top > 0) {
                   entry.target.classList.add('is-armed');
                 }
                 continue;
               }
               order(entry.target as HTMLElement);
+              entry.target.classList.remove('is-above');
               entry.target.classList.add('is-in');
-              io.unobserve(entry.target);
             }
           },
           /* Slightly inside the fold, so a block animates as it is arrived at
