@@ -31,7 +31,7 @@ const items = block.rows('items');
                 <span {...{ ...row.at('question'), ...row.lang('question') }}>{row.text('question')}</span>
                 <span class="faq__sign" aria-hidden="true" />
               </summary>
-              <p class="faq__answer" {...{ ...row.at('answer'), ...row.lang('answer') }}>{row.text('answer')}</p>
+              <div class="faq__body"><p class="faq__answer" {...{ ...row.at('answer'), ...row.lang('answer') }}>{row.text('answer')}</p></div>
             </details>
           ))}
         </div>
@@ -106,6 +106,19 @@ const items = block.rows('items');
     rotate: 0deg;
   }
 
+  .faq__body {
+    overflow: hidden;
+  }
+  .faq__one.is-closing .faq__sign::after {
+    rotate: 90deg;
+  }
+  .faq__one summary {
+    transition: color 0.4s ease;
+  }
+  .faq__one summary:hover {
+    color: var(--accent-deep);
+  }
+
   .faq__answer {
     margin: 0;
     padding-block-end: 1.5rem;
@@ -129,3 +142,53 @@ const items = block.rows('items');
     }
   }
 </style>
+
+<script>
+  /* The answer slides open and slides shut: the <details> is kept (so a search
+     engine and a screen reader still read it), and its body is animated by hand. */
+  const calm = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  document.querySelectorAll<HTMLDetailsElement>('.faq__one').forEach((one) => {
+    const summary = one.querySelector('summary');
+    const body = one.querySelector<HTMLElement>('.faq__body');
+    if (!summary || !body) return;
+    summary.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (one.dataset.busy) return;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (one.open) {
+        if (still) {
+          one.open = false;
+          return;
+        }
+        one.dataset.busy = '1';
+        one.classList.add('is-closing');
+        const from = body.offsetHeight;
+        const run = body.animate(
+          [
+            { height: from + 'px', opacity: 1 },
+            { height: '0px', opacity: 0 },
+          ],
+          { duration: 700, easing: calm },
+        );
+        run.onfinish = () => {
+          one.open = false;
+          one.classList.remove('is-closing');
+          delete one.dataset.busy;
+        };
+      } else {
+        one.open = true;
+        if (still) return;
+        one.dataset.busy = '1';
+        const to = body.offsetHeight;
+        const run = body.animate(
+          [
+            { height: '0px', opacity: 0 },
+            { height: to + 'px', opacity: 1 },
+          ],
+          { duration: 850, easing: calm },
+        );
+        run.onfinish = () => delete one.dataset.busy;
+      }
+    });
+  });
+</script>

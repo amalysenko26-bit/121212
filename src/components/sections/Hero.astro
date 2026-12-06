@@ -22,6 +22,16 @@ import Shot from '../Shot.astro';
 import Button from '../site/Button.astro';
 import { linkTo } from '../../lib/under';
 import { withLocale } from '../../lib/locale';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+/* Background clips: every public/video/hero*.mp4, in name order, played one after
+   another behind the first screen. None there, and the screen is as it was. */
+const clipDir = join(process.cwd(), 'public', 'video');
+const clips: string[] = existsSync(clipDir)
+  ? readdirSync(clipDir).filter((f) => /^hero[^/]*\.mp4$/i.test(f)).sort()
+  : [];
+const poster = existsSync(join(clipDir, 'hero-poster.jpg')) ? '/video/hero-poster.jpg' : undefined;
 
 interface Props {
   block: Block;
@@ -43,7 +53,17 @@ const head = words.slice(0, words.length - tail).join(' ');
 const last = words.slice(words.length - tail).join(' ');
 ---
 
-<section class:list={['hx', !shot.src && 'hx--bare']}>
+<section class:list={['hx', !shot.src && 'hx--bare', clips.length > 0 && 'hx--video']}>
+  {
+    clips.length > 0 && (
+      <div class="hx__bg" aria-hidden="true" data-hx-bg>
+        {clips.map((f, i) => (
+          <video class:list={['hx__vid', i === 0 && 'is-on']} src={`/video/${f}`} poster={poster} muted playsinline preload={i === 0 ? 'auto' : 'metadata'} loop={clips.length === 1} tabindex="-1" disablepictureinpicture disableremoteplayback />
+        ))}
+        <div class="hx__veil" />
+      </div>
+    )
+  }
   <div class="hx__in">
     <div class="hx__words">
       {block.text('eyebrow') && <p class="label hx__eyebrow" {...{ ...block.at('eyebrow'), ...block.lang('eyebrow') }}>{block.text('eyebrow')}</p>}
@@ -89,6 +109,65 @@ const last = words.slice(words.length - tail).join(' ');
 <style>
   .hx {
     padding: clamp(6.5rem, calc(var(--screen) * 0.15), 9rem) var(--gutter) var(--section-y);
+  }
+
+  .hx {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Behind the words: footage that is only there to be looked at — it takes no click. */
+  .hx__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hx__vid {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    pointer-events: none;
+  }
+  .hx__vid.is-on {
+    opacity: 1;
+  }
+  /* A wash of paper so the words stay readable, strongest where they stand and
+     fading into the page at the foot. */
+  .hx__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(251 245 239 / 0) 55%, var(--paper) 100%),
+      linear-gradient(90deg, rgb(251 245 239 / 0.9) 0%, rgb(251 245 239 / 0.62) 45%, rgb(251 245 239 / 0.22) 100%);
+  }
+  @media (max-width: 60rem) {
+    .hx__veil {
+      background:
+        linear-gradient(180deg, rgb(251 245 239 / 0) 60%, var(--paper) 100%),
+        rgb(251 245 239 / 0.74);
+    }
+  }
+  /* With footage behind it the portrait steps aside and the words take the screen. */
+  .hx--video :global(.hx__shot) {
+    display: none;
+  }
+  @media (min-width: 61rem) {
+    .hx--video .hx__in {
+      display: block !important;
+    }
+    .hx--video .hx__words {
+      margin-block-end: var(--space-6) !important;
+    }
+    .hx--video .hx__plate {
+      max-inline-size: 36rem;
+    }
   }
 
   .hx__in {
@@ -258,3 +337,40 @@ const last = words.slice(words.length - tail).join(' ');
     }
   }
 </style>
+
+<script>
+  const bg = document.querySelector<HTMLElement>('[data-hx-bg]');
+  if (bg) {
+    const clips = [...bg.querySelectorAll<HTMLVideoElement>('.hx__vid')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0;
+    let live = true;
+
+    const next = () => {
+      if (clips.length < 2) return;
+      clips[at].classList.remove('is-on');
+      at = (at + 1) % clips.length;
+      const clip = clips[at];
+      clip.currentTime = 0;
+      clip.classList.add('is-on');
+      if (live) clip.play().catch(() => {});
+    };
+    clips.forEach((clip) => clip.addEventListener('ended', next));
+
+    if (!still) {
+      clips[0].play().catch(() => {});
+      /* Not decoded while it is out of sight or the tab is behind. */
+      new IntersectionObserver(([e]) => {
+        live = e.isIntersecting && !document.hidden;
+        const clip = clips[at];
+        if (live) clip.play().catch(() => {});
+        else clip.pause();
+      }).observe(bg);
+      document.addEventListener('visibilitychange', () => {
+        live = !document.hidden;
+        if (live) clips[at].play().catch(() => {});
+        else clips[at].pause();
+      });
+    }
+  }
+</script>

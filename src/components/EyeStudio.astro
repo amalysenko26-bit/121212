@@ -1,0 +1,444 @@
+---
+/**
+ * The eye: an illustration, not a photograph, so a visitor sees what classic,
+ * 2D, 3D and 4D volume mean on one and the same eye. Swiped, tapped or stepped
+ * with the arrows, the lashes grow out again for each effect
+ * (src/scripts/eye-studio.js). Prices are not typed here — they live once, on
+ * the services page, and a link goes there.
+ */
+interface Props {
+  locale?: string;
+}
+
+const effects = [
+  {
+    key: 'none',
+    label: 'Свои ресницы',
+    title: 'Без наращивания',
+    text: 'Так выглядит взгляд до процедуры: свои ресницы, без объёма и удлинения.',
+    volume: 0,
+  },
+  {
+    key: 'classic',
+    label: 'Классика',
+    title: 'Классика',
+    text: 'Одна наращённая ресничка на одну свою. Самый лёгкий и естественный вариант: ресницы длиннее и аккуратнее, без явной пышности.',
+    volume: 1,
+  },
+  {
+    key: 'd2',
+    label: '2D',
+    title: '2D',
+    text: 'На каждую свою ресничку — две тонкие. Взгляд заметно гуще, но остаётся мягким и лёгким.',
+    volume: 2,
+  },
+  {
+    key: 'd3',
+    label: '3D',
+    title: '3D',
+    text: 'Из трёх тонких ресничек собирается веер. Пышный, выразительный взгляд, который видно сразу.',
+    volume: 3,
+  },
+  {
+    key: 'd4',
+    label: '4D',
+    title: '4D — максимальный объём',
+    text: 'Густой веер из нескольких тончайших ресничек: самый яркий и плотный эффект. Подойдёт ли он вам и сколько это стоит — подскажем при записи.',
+    volume: 4,
+  },
+];
+---
+
+<section class="s eye" data-eye>
+  <div class="s__in eye__in">
+    <div class="eye__stage" data-eye-stage>
+      <svg class="eye__svg" viewBox="0 0 640 340" role="img" aria-label="Иллюстрация глаза: ресницы меняются в зависимости от выбранного эффекта" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="eye-iris" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#7a4b2a"></stop>
+            <stop offset="0.55" stop-color="#a8703f"></stop>
+            <stop offset="0.85" stop-color="#5a3520"></stop>
+            <stop offset="1" stop-color="#2e1a10"></stop>
+          </radialGradient>
+          <radialGradient id="eye-skin" cx="50%" cy="45%" r="70%">
+            <stop offset="0" stop-color="#f6dcd0"></stop>
+            <stop offset="1" stop-color="#efc7ba"></stop>
+          </radialGradient>
+          <linearGradient id="eye-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a3f4c" stop-opacity="0.34"></stop>
+            <stop offset="1" stop-color="#8a3f4c" stop-opacity="0"></stop>
+          </linearGradient>
+          <clipPath id="eye-open"><path d="M96 214 C190 70 410 40 548 176 C440 262 220 270 96 214Z"></path></clipPath>
+        </defs>
+
+        <rect width="640" height="340" rx="28" fill="url(#eye-skin)"></rect>
+        <!-- the brow -->
+        <path d="M70 92 C170 18 380 -6 590 82" fill="none" stroke="#6b4a3e" stroke-width="22" stroke-linecap="round" opacity="0.5"></path>
+        <!-- the lid fold -->
+        <path d="M112 196 C196 44 414 14 566 150" fill="none" stroke="#c98d86" stroke-width="3" stroke-linecap="round" opacity="0.65"></path>
+        <path d="M96 214 C190 70 410 40 548 176 L548 170 C410 30 190 60 96 206Z" fill="url(#eye-shade)"></path>
+        <!-- the eye -->
+        <path d="M96 214 C190 70 410 40 548 176 C440 262 220 270 96 214Z" fill="#fffaf6"></path>
+        <g clip-path="url(#eye-open)">
+          <g data-eye-iris>
+            <circle cx="330" cy="170" r="84" fill="url(#eye-iris)"></circle>
+            <circle cx="330" cy="170" r="84" fill="none" stroke="#2e1a10" stroke-width="5" opacity="0.5"></circle>
+            <circle cx="330" cy="170" r="35" fill="#120907"></circle>
+            <circle cx="356" cy="145" r="13" fill="#fff" opacity="0.9"></circle>
+            <circle cx="308" cy="196" r="6" fill="#fff" opacity="0.45"></circle>
+          </g>
+        </g>
+        <path d="M96 214 C220 270 440 262 548 176" fill="none" stroke="#b9807a" stroke-width="2" opacity="0.7"></path>
+        <path data-eye-natural fill="none" stroke="#4a3330" stroke-width="1.3" stroke-linecap="round"></path>
+        <path data-eye-lashes fill="none" stroke="#2b1b1f" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M96 214 C190 70 410 40 548 176" fill="none" stroke="#2b1b1f" stroke-width="3.2" stroke-linecap="round"></path>
+        <circle cx="104" cy="216" r="6" fill="#e9a9a6" opacity="0.9"></circle>
+      </svg>
+
+      <button class="eye__step eye__step--prev" type="button" aria-label="Предыдущий эффект" data-eye-prev>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button class="eye__step eye__step--next" type="button" aria-label="Следующий эффект" data-eye-next>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
+
+    <div class="eye__panel">
+      <div class="eye__tabs" role="tablist" aria-label="Эффект наращивания">
+        {effects.map((e, at) => (
+          <button class="eye__tab" type="button" role="tab" id={`eye-tab-${e.key}`} aria-selected={at === 0 ? 'true' : 'false'} tabindex={at === 0 ? 0 : -1} data-eye-tab={e.key}>
+            {e.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="eye__copy" data-eye-copy aria-live="polite">
+        <h3 class="eye__title" data-eye-title>{effects[0].title}</h3>
+        <p class="eye__text" data-eye-text>{effects[0].text}</p>
+      </div>
+
+      <div class="eye__meter" aria-hidden="true">
+        <span class="eye__meter-label">Густота</span>
+        <span class="eye__dots" data-eye-dots>
+          {[1, 2, 3, 4].map((n) => <i class="eye__dot"></i>)}
+        </span>
+      </div>
+
+      <div class="eye__actions">
+        <a class="eye__link" href="/contacts#contact">Записаться</a>
+        <a class="eye__link eye__link--quiet" href="/services">Цены на наращивание</a>
+      </div>
+      <p class="eye__note">Это иллюстрация. Как лягут ресницы на вас, зависит от формы глаз и ваших ресниц — мастер подберёт эффект при записи.</p>
+    </div>
+  </div>
+
+  <script type="application/json" data-eye-data set:html={JSON.stringify(effects)} />
+</section>
+
+<style>
+  .eye__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .eye__stage {
+    position: relative;
+    touch-action: pan-y;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow:
+      0 40px 70px -44px rgb(var(--glow) / 0.6),
+      0 0 0 1px rgb(184 147 90 / 0.4);
+    cursor: grab;
+    user-select: none;
+  }
+  .eye__stage:active {
+    cursor: grabbing;
+  }
+  .eye__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .eye__svg :global([data-eye-iris]) {
+    transition: transform 0.6s var(--ease-out, ease-out);
+  }
+
+  .eye__step {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.7);
+    background: rgb(255 252 249 / 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+  }
+  .eye__step:hover {
+    background: #fff;
+    transform: scale(1.06);
+  }
+  .eye__step--prev {
+    inset-inline-start: 0.75rem;
+  }
+  .eye__step--next {
+    inset-inline-end: 0.75rem;
+  }
+
+  .eye__panel {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+  }
+
+  .eye__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .eye__tab {
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper-lift);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1, 0.9rem);
+    cursor: pointer;
+    transition:
+      background 0.4s ease,
+      color 0.4s ease,
+      border-color 0.4s ease,
+      transform 0.4s ease;
+  }
+  .eye__tab:hover {
+    border-color: var(--gold);
+  }
+  .eye__tab[aria-selected='true'] {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .eye__copy {
+    min-block-size: 9.5rem;
+    transition:
+      opacity 0.35s ease,
+      translate 0.35s ease;
+  }
+  .eye__copy.is-out {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+  .eye__title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-3, 1.8rem);
+    line-height: 1.1;
+  }
+  .eye__text {
+    margin: 0;
+    max-inline-size: 34rem;
+    color: var(--ink-quiet);
+  }
+
+  .eye__meter {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .eye__meter-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-quiet);
+  }
+  .eye__dots {
+    display: inline-flex;
+    gap: 0.45rem;
+  }
+  .eye__dot {
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: transparent;
+    transition:
+      background 0.6s ease,
+      transform 0.6s ease;
+  }
+  .eye__dot.is-on {
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    transform: scale(1.12);
+  }
+
+  .eye__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .eye__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    background: var(--accent-deep);
+    color: #fff;
+    text-decoration: none;
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .eye__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -16px rgb(var(--glow) / 0.9);
+  }
+  .eye__link--quiet {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .eye__note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-quiet);
+    max-inline-size: 34rem;
+  }
+
+  @media (max-width: 860px) {
+    .eye__in {
+      grid-template-columns: 1fr;
+    }
+    .eye__panel {
+      justify-items: center;
+      text-align: center;
+    }
+    .eye__tabs,
+    .eye__actions {
+      justify-content: center;
+    }
+    .eye__copy {
+      min-block-size: 11rem;
+    }
+    .eye__step {
+      inline-size: 2.4rem;
+      block-size: 2.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eye__copy,
+    .eye__tab,
+    .eye__dot,
+    .eye__link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { mount } from '../scripts/eye-studio.js';
+
+  const root = document.querySelector<HTMLElement>('[data-eye]');
+  if (root) {
+    const api = mount(root);
+    const data = JSON.parse(root.querySelector('[data-eye-data]')?.textContent || '[]') as Array<{ key: string; title: string; text: string; volume: number }>;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-eye-tab]')];
+    const copy = root.querySelector<HTMLElement>('[data-eye-copy]');
+    const title = root.querySelector<HTMLElement>('[data-eye-title]');
+    const text = root.querySelector<HTMLElement>('[data-eye-text]');
+    const dots = [...root.querySelectorAll<HTMLElement>('.eye__dot')];
+    const iris = root.querySelector<SVGGElement>('[data-eye-iris]');
+    const stage = root.querySelector<HTMLElement>('[data-eye-stage]');
+    let at = 0;
+    let busy = false;
+
+    const show = async (to: number) => {
+      const next = (to + data.length) % data.length;
+      if (next === at || !api) return;
+      at = next;
+      const one = data[at];
+      tabs.forEach((tab, i) => {
+        const on = i === at;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('is-on', i < one.volume));
+      copy?.classList.add('is-out');
+      setTimeout(() => {
+        if (title) title.textContent = one.title;
+        if (text) text.textContent = one.text;
+        copy?.classList.remove('is-out');
+      }, 300);
+      busy = true;
+      await api.go(one.key);
+      busy = false;
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+    root.querySelector('[data-eye-prev]')?.addEventListener('click', () => show(at - 1));
+    root.querySelector('[data-eye-next]')?.addEventListener('click', () => show(at + 1));
+    root.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowRight') show(at + 1);
+      if (k === 'ArrowLeft') show(at - 1);
+    });
+
+    /* A swipe on the picture steps the effect. */
+    let x0 = 0;
+    let swiping = false;
+    stage?.addEventListener('pointerdown', (e) => {
+      x0 = e.clientX;
+      swiping = true;
+    });
+    stage?.addEventListener('pointerup', (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+    stage?.addEventListener('pointercancel', () => (swiping = false));
+
+    /* The gaze follows the pointer a little. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && iris) {
+      stage?.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        iris.style.transform = `translate(${(px * 16).toFixed(1)}px, ${(py * 8).toFixed(1)}px)`;
+      });
+      stage?.addEventListener('pointerleave', () => (iris.style.transform = ''));
+    }
+
+    /* On first view the eye shows classic, so the page does not open on a bare one. */
+    const start = () => show(1);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            setTimeout(start, 350);
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(root);
+    } else {
+      start();
+    }
+  }
+</script>

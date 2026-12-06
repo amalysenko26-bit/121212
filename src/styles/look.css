@@ -456,3 +456,108 @@ html.js [data-reveal='stagger']:not(.is-in).is-above > * {
 html.js [data-reveal='stagger']:not(.is-in) > * {
   transition-delay: 0s;
 }
+
+
+/* ── softer, slower motion ───────────────────────────────────────────────── */
+
+:root {
+  --reveal-dur: 1.15s;
+  --soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The block arrives; its words arrive a breath after it, one after another. */
+html.js [data-reveal='float'].is-armed :is(.s__title, .s__lead, .label, .intro__lead) {
+  opacity: 0;
+  translate: 0 1.4rem;
+}
+html.js [data-reveal='float'].is-armed.is-in :is(.s__title, .s__lead, .label, .intro__lead) {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 1.2s var(--soft),
+    translate 1.2s var(--soft);
+}
+html.js [data-reveal='float'].is-armed.is-in .label {
+  transition-delay: 0.05s;
+}
+html.js [data-reveal='float'].is-armed.is-in .s__title {
+  transition-delay: 0.18s;
+}
+html.js [data-reveal='float'].is-armed.is-in :is(.s__lead, .intro__lead) {
+  transition-delay: 0.34s;
+}
+
+/* The block itself on the same soft curve. */
+html.js [data-reveal='float'].is-armed.is-in {
+  transition:
+    opacity 1.3s var(--soft),
+    transform 1.3s var(--soft) !important;
+}
+html.js [data-reveal='stagger'] > * {
+  transition:
+    opacity 1.1s var(--soft),
+    transform 1.1s var(--soft);
+}
+:root {
+  --reveal-step: 110ms;
+}
+
+/* Buttons and links ease rather than snap. */
+html a,
+html button {
+  transition-timing-function: var(--soft);
+}
+
+/* ── every screen: nothing wider than the screen, words that wrap, media that fits ── */
+
+html,
+body {
+  overflow-x: clip;
+}
+img,
+video,
+svg {
+  max-inline-size: 100%;
+}
+html h1,
+html h2,
+html h3,
+html p,
+html li,
+html summary {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (max-width: 60rem) {
+  /* Phones and tablets: the first screen and the section heads sit centred. */
+  html .hx .hx__words,
+  html .hx .hx__plate,
+  html .s__head {
+    text-align: center;
+    justify-items: center;
+  }
+  html .hx .hx__actions {
+    justify-content: center;
+  }
+  html .hx .hx__title {
+    margin-inline: auto;
+  }
+  html .hx .hx__plate {
+    margin-inline: auto;
+  }
+  .label--accent {
+    justify-content: center;
+  }
+}
+@media (max-width: 30rem) {
+  html .hx .hx__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html .hx .hx__actions > * {
+    inline-size: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
