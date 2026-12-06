@@ -17,38 +17,44 @@
       {
         "_key": "mon",
         "day": "monday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
       },
       {
         "_key": "tue",
         "day": "tuesday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
       },
       {
         "_key": "wed",
         "day": "wednesday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
       },
       {
         "_key": "thu",
         "day": "thursday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
       },
       {
         "_key": "fri",
         "day": "friday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
       },
       {
         "_key": "sat",
         "day": "saturday",
-        "opens": 600,
-        "closes": 1140
+        "opens": 540,
+        "closes": 1080
+      },
+      {
+        "_key": "sun",
+        "day": "sunday",
+        "opens": 540,
+        "closes": 1080
       }
     ]
   }
