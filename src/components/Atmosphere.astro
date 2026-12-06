@@ -23,83 +23,95 @@
 
 <div class="lid" aria-hidden="true">
   <div class="lid__dark"></div>
-  <svg class="lid__top" focusable="false"></svg>
-  <svg class="lid__bot" focusable="false"></svg>
+  <svg class="lid__svg" focusable="false"></svg>
 </div>
 <script is:inline>
-  /* The lids are drawn in real pixels for this screen, so nothing is stretched: the
-     curve, the number of lashes and their length all follow the width. */
+  /* The eye: two lids that meet along one curve; the curve parts into an almond, then
+     the lids slide away. Everything is drawn in this screen's own pixels, frame by
+     frame, so nothing is stretched. */
   (function () {
+    var root = document.documentElement;
+    var svg = document.querySelector('.lid__svg');
+    var dark = document.querySelector('.lid__dark');
+    if (!svg || !dark || !root.classList.contains('lid-on')) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var top = document.querySelector('.lid__top');
-    var bot = document.querySelector('.lid__bot');
-    if (!top || !bot) return;
     function el(name, attrs) {
       var n = document.createElementNS(NS, name);
       for (var k in attrs) n.setAttribute(k, attrs[k]);
       return n;
     }
-    var geo;
+    var W, H, y0, xl, xr, sag, A, Ab, nL, Lmax, sw;
     function size() {
-      var W = window.innerWidth, H = window.innerHeight;
-      var Hl = Math.round(H * 0.62);
+      W = window.innerWidth; H = window.innerHeight;
       var wide = W / H > 1;
-      geo = { W: W, H: H, Hl: Hl, wide: wide, edge: Hl * 0.5, sag: Math.max(36, Math.min(W * (wide ? 0.12 : 0.28), Hl * 0.3)) };
-      [top, bot].forEach(function (svg) {
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hl);
-        svg.setAttribute('width', W);
-        svg.setAttribute('height', Hl);
-      });
+      y0 = H * 0.5;
+      xl = W * (wide ? 0.2 : 0.04); xr = W - xl;
+      sag = Math.min(H * 0.07, W * 0.08);
+      A = Math.min(H * 0.3, (xr - xl) * 0.42);
+      Ab = A * 0.7;
+      nL = Math.max(14, Math.round((xr - xl) / (wide ? 22 : 15)));
+      Lmax = Math.max(22, Math.min(64, (xr - xl) * 0.07));
+      sw = W < 600 ? 1.8 : 2.4;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
     }
-    /* k runs 0 → 1: a closed eye's lash line sags like a smile; an open eye's lid arches. */
-    function draw(k) {
-      var W = geo.W, Hl = geo.Hl, edge = geo.edge, wide = geo.wide;
-      var mid = edge + geo.sag * (1 - 2 * k);
-      var cy = edge + (mid - edge) * 2;
-      [top, bot].forEach(function (svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); });
+    var ease = function (u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+    function draw(k, slide, now) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var flutter = k === 0 && now > 150 ? Math.max(0, Math.sin((now - 150) / 90)) * (now < 520 ? 1 : 0) * sag * 0.55 : 0;
+      var topMid = sag + (-A - sag) * k - flutter;
+      var botMid = sag + (Ab - sag) * k;
+      var cyT = y0 + topMid * 2 - 0, cyB = y0 + botMid * 2;
+      // the edge is a quadratic whose middle sits `mid` from the seam: control = 2*mid - end
+      cyT = 2 * (y0 + topMid) - y0; cyB = 2 * (y0 + botMid) - y0;
       var defs = el('defs', {});
       var g = el('linearGradient', { id: 'lidSkin', x1: 0, y1: 0, x2: 0, y2: 1 });
-      [['0', '#1b0b10'], ['0.8', '#2a1519'], ['1', '#4a2430']].forEach(function (st) {
-        g.appendChild(el('stop', { offset: st[0], 'stop-color': st[1] }));
-      });
+      [['0', '#1b0b10'], ['1', '#3b1d27']].forEach(function (st) { g.appendChild(el('stop', { offset: st[0], 'stop-color': st[1] })); });
       defs.appendChild(g);
-      top.appendChild(defs);
-      top.appendChild(el('path', { d: 'M0 -20H' + W + 'V' + edge + 'Q' + W / 2 + ' ' + cy + ' 0 ' + edge + 'Z', fill: 'url(#lidSkin)' }));
-      top.appendChild(el('path', { d: 'M0 ' + edge + 'Q' + W / 2 + ' ' + cy + ' ' + W + ' ' + edge, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.45, 'stroke-width': 1.2 }));
-      var n = Math.max(16, Math.round(W / (wide ? 24 : 15)));
-      var Lmax = Math.max(24, Math.min(70, W * 0.055));
+      svg.appendChild(defs);
+      var tdy = -slide * (y0 + Lmax + 40), bdy = slide * (H - y0 + 40);
+      var top = el('g', { transform: 'translate(0 ' + tdy + ')' });
+      var bot = el('g', { transform: 'translate(0 ' + bdy + ')' });
+      top.appendChild(el('path', { d: 'M-20 -40H' + (W + 20) + 'V' + y0 + 'H' + xr + 'Q' + W / 2 + ' ' + cyT + ' ' + xl + ' ' + y0 + 'H-20Z', fill: 'url(#lidSkin)' }));
+      top.appendChild(el('path', { d: 'M' + xl + ' ' + y0 + 'Q' + W / 2 + ' ' + cyT + ' ' + xr + ' ' + y0, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.5, 'stroke-width': 1.2 }));
+      bot.appendChild(el('path', { d: 'M-20 ' + (H + 40) + 'H' + (W + 20) + 'V' + y0 + 'H' + xr + 'Q' + W / 2 + ' ' + cyB + ' ' + xl + ' ' + y0 + 'H-20Z', fill: 'url(#lidSkin)' }));
+      bot.appendChild(el('path', { d: 'M' + xl + ' ' + y0 + 'Q' + W / 2 + ' ' + cyB + ' ' + xr + ' ' + y0, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.4, 'stroke-width': 1.2 }));
+      // lashes of the upper lid, along its edge: they hang down while closed, lift as the lid arches
       var d = '';
-      for (var i = 0; i < n; i++) {
-        var t = 0.025 + (0.95 * i) / (n - 1);
-        var x = 2 * (1 - t) * t * (W / 2) + t * t * W;
-        var y = (1 - t) * (1 - t) * edge + 2 * (1 - t) * t * cy + t * t * edge;
-        var dx = 2 * (1 - t) * (W / 2) + 2 * t * (W / 2);
-        var dy = 2 * (1 - t) * (cy - edge) + 2 * t * (edge - cy);
+      var span = xr - xl;
+      for (var i = 0; i < nL; i++) {
+        var t = 0.03 + (0.94 * i) / (nL - 1);
+        var x = xl + span * t;
+        var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cyT + t * t * y0;
+        var dx = span, dy = 2 * (1 - t) * (cyT - y0) + 2 * t * (y0 - cyT);
         var l = Math.hypot(dx, dy);
         var nx = -dy / l, ny = dx / l;
         if (ny < 0) { nx = -nx; ny = -ny; }
         var m = 1 - Math.pow(Math.abs(2 * t - 1), 1.6);
-        var L = Lmax * (0.45 + 0.55 * m);
+        var L = Lmax * (0.4 + 0.6 * m);
         var side = (t - 0.5) * 2;
-        var ex = x + nx * L + side * L * 0.5, ey = y + ny * L - L * 0.1;
+        var ex = x + nx * L + side * L * 0.55, ey = y + ny * L - L * 0.12;
         var qx = x + nx * L * 0.55 + side * L * 0.4, qy = y + ny * L * 0.65;
         d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
       }
-      top.appendChild(el('path', { d: d, fill: 'none', stroke: '#120609', 'stroke-width': W < 600 ? 1.8 : 2.4, 'stroke-linecap': 'round' }));
-      var by = Hl - edge, bc = Hl - cy;
-      bot.appendChild(el('path', { d: 'M0 ' + (Hl + 10) + 'H' + W + 'V' + by + 'Q' + W / 2 + ' ' + bc + ' 0 ' + by + 'Z', fill: 'url(#lidSkin)' }));
-      bot.appendChild(el('path', { d: 'M0 ' + by + 'Q' + W / 2 + ' ' + bc + ' ' + W + ' ' + by, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.35, 'stroke-width': 1.2 }));
+      top.appendChild(el('path', { d: d, fill: 'none', stroke: '#120609', 'stroke-width': sw, 'stroke-linecap': 'round' }));
+      svg.appendChild(top);
+      svg.appendChild(bot);
     }
-    var start = performance.now(), k = 0, raf;
+    var start = performance.now(), k = 0, slide = 0;
     function frame(now) {
-      var u = Math.min(1, Math.max(0, (now - start - 900) / 1500));
-      k = u * u * (3 - 2 * u);
-      draw(k);
-      if (now - start < 3000 && document.documentElement.classList.contains('lid-on')) raf = requestAnimationFrame(frame);
+      var t = now - start;
+      k = ease(Math.min(1, Math.max(0, (t - 600) / 1100)));
+      slide = ease(Math.min(1, Math.max(0, (t - 1500) / 1100)));
+      dark.style.opacity = String(Math.max(0, 1 - Math.min(1, Math.max(0, (t - 700) / 1900))));
+      draw(k, slide, t);
+      if (t < 2800 && root.classList.contains('lid-on')) requestAnimationFrame(frame);
+      else root.classList.remove('lid-on');
     }
     size();
-    frame(start);
-    addEventListener('resize', function () { size(); draw(k); });
+    addEventListener('resize', size);
+    requestAnimationFrame(frame);
   })();
 </script>
 
@@ -122,42 +134,12 @@
     position: absolute;
     inset: 0;
     background: radial-gradient(70% 60% at 50% 50%, #3a1c24, #160709 80%);
-    animation: lid-light 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
   }
-  .lid__top,
-  .lid__bot {
+  .lid__svg {
     position: absolute;
-    inset-inline: 0;
+    inset: 0;
     inline-size: 100%;
-    block-size: 62vh;
-    overflow: visible;
-    will-change: transform;
-  }
-  .lid__top {
-    inset-block-start: 0;
-    animation: lid-up 2.7s cubic-bezier(0.55, 0, 0.15, 1) 0.2s both;
-  }
-  .lid__bot {
-    inset-block-end: 0;
-    animation: lid-down 2.7s cubic-bezier(0.55, 0, 0.15, 1) 0.2s both;
-  }
-  @keyframes lid-up {
-    0% { transform: translateY(0); }
-    22% { transform: translateY(-9%); }
-    34% { transform: translateY(-2%); }
-    46% { transform: translateY(-14%); }
-    56% { transform: translateY(-8%); }
-    100% { transform: translateY(-112%); }
-  }
-  @keyframes lid-down {
-    0% { transform: translateY(0); }
-    46% { transform: translateY(3%); }
-    100% { transform: translateY(108%); }
-  }
-  @keyframes lid-light {
-    0% { opacity: 1; }
-    55% { opacity: 0.55; }
-    100% { opacity: 0; }
+    block-size: 100%;
   }
   html.lid-on .hx .hx__title,
   html.lid-on .hx .hx__eyebrow {
