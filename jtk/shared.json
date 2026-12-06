@@ -12,17 +12,36 @@
           "_key": "social-1",
           "label": "Instagram",
           "url": "https://www.instagram.com/_romanovna.beauty_/"
+        },
+        {
+          "_key": "social-2",
+          "label": "WhatsApp",
+          "url": "https://wa.me/995574895576"
         }
-      ]
+      ],
+      "street": "Авеню Мегоброба, 1",
+      "phone": "+995574895576"
     },
     {
       "_key": "header",
       "type": "header",
       "v": 1,
       "nav": [
-        { "_key": "nav-services", "label": "Услуги и цены", "link": "/services" },
-        { "_key": "nav-gallery", "label": "Галерея", "link": "/gallery" },
-        { "_key": "nav-contacts", "label": "Контакты", "link": "/contacts" }
+        {
+          "_key": "nav-services",
+          "label": "Услуги и цены",
+          "link": "/services"
+        },
+        {
+          "_key": "nav-gallery",
+          "label": "Галерея",
+          "link": "/gallery"
+        },
+        {
+          "_key": "nav-contacts",
+          "label": "Контакты",
+          "link": "/contacts"
+        }
       ],
       "cta_label": "Записаться",
       "cta_link": "/contacts#contact"
