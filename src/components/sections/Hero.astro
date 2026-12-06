@@ -374,6 +374,48 @@ const last = words.slice(words.length - tail).join(' ');
     }
   }
 
+  /* ── a phone: fewer things on the first screen — the heading, one line of words, one button ── */
+  @media (max-width: 40rem) {
+    .hx--video .hx__eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-align: center;
+    }
+    .hx--video .hx__title {
+      text-align: center;
+      margin-inline: auto;
+      font-size: clamp(2.3rem, 11vw, 3.2rem);
+    }
+    .hx--video .hx__plate {
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      text-align: center;
+    }
+    .hx--video .hx__lead {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: rgb(255 255 255 / 0.9);
+      text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
+    }
+    .hx--video .hx__actions {
+      justify-content: center;
+    }
+    .hx--video .hx__actions > :global(*:nth-child(2)) {
+      display: none;
+    }
+    .hx--video .hx__veil {
+      background:
+        linear-gradient(180deg, rgb(32 14 20 / 0.72) 0%, rgb(32 14 20 / 0.5) 40%, rgb(32 14 20 / 0.62) 80%, var(--paper) 100%);
+    }
+    .hx__tile {
+      border-inline-end-width: 2px;
+    }
+  }
+
   .hx__in {
     inline-size: var(--shell);
     margin-inline: auto;

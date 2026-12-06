@@ -269,6 +269,38 @@ const cta = header.text('cta_label');
     }
   }
 
+  /* A phone: one calm row — the name, the languages, the menu — and the panel
+     opens below it only when asked for. */
+  @media (max-width: 40rem) {
+    .bar__in {
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+      padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+    }
+    .bar[data-open] .bar__in {
+      flex-wrap: wrap;
+    }
+    .bar__mark {
+      font-size: 0.98rem;
+      min-inline-size: 0;
+      margin-inline-end: auto;
+      white-space: nowrap;
+    }
+    .bar__in :global(.bar__lang) {
+      gap: 0;
+      padding: 0.15rem;
+    }
+    .bar__in :global(.bar__lang a) {
+      padding: 0.3rem 0.45rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
+    }
+    .bar__toggle {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .bar__in,
     .bar__nav a::after {
