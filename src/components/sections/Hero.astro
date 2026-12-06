@@ -208,6 +208,108 @@ const last = words.slice(words.length - tail).join(' ');
     }
   }
 
+  /* ── Evening over the footage: the picture goes dark and warm at the edges and
+     stays clear in the middle, where the lashes are; the words turn light. ── */
+  .hx--video {
+    color: #fff;
+  }
+  .hx--video .hx__vid {
+    object-position: 50% 42%;
+    transform: scale(1);
+    transition:
+      opacity 1.6s ease,
+      transform 8s linear;
+    filter: saturate(1.08) contrast(1.04);
+  }
+  .hx--video .hx__vid.is-on {
+    transform: scale(1.07);
+  }
+  .hx--video .hx__veil {
+    background:
+      radial-gradient(60% 50% at 70% 45%, transparent 0%, rgb(42 21 25 / 0.28) 100%),
+      linear-gradient(90deg, rgb(32 14 20 / 0.82) 0%, rgb(32 14 20 / 0.5) 42%, rgb(32 14 20 / 0.12) 100%),
+      linear-gradient(180deg, rgb(32 14 20 / 0.45) 0%, rgb(32 14 20 / 0) 30%, rgb(32 14 20 / 0.25) 70%, var(--paper) 100%);
+  }
+  @media (max-width: 60rem) {
+    .hx--video .hx__veil {
+      background:
+        linear-gradient(180deg, rgb(32 14 20 / 0.62) 0%, rgb(32 14 20 / 0.28) 38%, rgb(32 14 20 / 0.5) 78%, var(--paper) 100%);
+    }
+  }
+  /* rose and gold light breathing over the picture */
+  .hx--video .hx__bg::after {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(40% 35% at 18% 82%, rgb(227 166 171 / 0.28), transparent 70%),
+      radial-gradient(35% 30% at 85% 12%, rgb(230 211 174 / 0.22), transparent 70%);
+    mix-blend-mode: screen;
+    animation: hx-breathe 9s ease-in-out infinite alternate;
+  }
+  @keyframes hx-breathe {
+    from {
+      opacity: 0.5;
+      transform: translate3d(-2%, 1%, 0) scale(1);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(2%, -1%, 0) scale(1.08);
+    }
+  }
+  .hx--video .hx__eyebrow {
+    color: var(--gold-soft);
+    letter-spacing: 0.32em;
+    text-shadow: 0 1px 14px rgb(0 0 0 / 0.5);
+  }
+  .hx--video .hx__title {
+    color: #fff;
+    font-size: clamp(2.7rem, 9.5vw, 6.6rem);
+    text-shadow: 0 2px 30px rgb(20 6 12 / 0.55);
+  }
+  .hx--video .hx__title :global(.hx__em),
+  .hx--video .hx__title :global(em) {
+    font-style: italic;
+    color: transparent;
+    background: linear-gradient(100deg, #ffd9dc 0%, var(--accent-hot) 30%, var(--gold-soft) 55%, #fff 75%, var(--accent-hot) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: hx-shimmer 7s ease-in-out infinite alternate;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 18px rgb(227 166 171 / 0.45));
+  }
+  @keyframes hx-shimmer {
+    to {
+      background-position: 100% 0;
+    }
+  }
+  .hx--video .hx__plate {
+    background: rgb(32 14 20 / 0.42);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow:
+      0 0 0 1px rgb(230 211 174 / 0.35),
+      0 30px 60px -30px rgb(0 0 0 / 0.6);
+  }
+  .hx--video .hx__lead {
+    color: #fff;
+    font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+  }
+  .hx--video .hx__plate :global(.b--quiet),
+  .hx--video .hx__plate :global(.b--quiet *) {
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hx--video .hx__vid.is-on,
+    .hx--video .hx__bg::after,
+    .hx--video .hx__title :global(em) {
+      animation: none;
+      transform: none;
+    }
+  }
+
   .hx__in {
     inline-size: var(--shell);
     margin-inline: auto;
