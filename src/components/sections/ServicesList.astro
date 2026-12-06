@@ -40,6 +40,24 @@ const limit = Number(block.value('limit') ?? 0);
 const all = site.entries('services', { locale });
 const shown = limit > 0 ? all.slice(0, limit) : all;
 
+/* The price board. Entries are told apart by what their slug begins with — lashes
+   first, then brows — and the first three lash services stand as tall cards, the
+   rest as menu lines under them. Nothing here is a second copy of a price: every
+   figure is its entry's. */
+const GROUPS = [
+  { key: 'lashes', label: 'Ресницы', note: 'Наращивание, снятие, доплаты' },
+  { key: 'brows', label: 'Брови', note: 'Коррекция, окрашивание, ламинирование, комплексы' },
+];
+const groupOf = (slug: string): string => (slug.startsWith('lashes') ? 'lashes' : slug.startsWith('brows') ? 'brows' : 'other');
+const slugOf = (entry: (typeof all)[number]): string => rowId(entry).replace(/^services-/, '');
+const board = [
+  ...GROUPS.map((g) => ({ ...g, items: shown.filter((e) => groupOf(slugOf(e)) === g.key) })),
+  { key: 'other', label: 'Ещё', note: '', items: shown.filter((e) => groupOf(slugOf(e)) === 'other') },
+].filter((g) => g.items.length > 0);
+const FEATURED = 3;
+const cur = (money: string): string => money.replace(/[\d\s.,\u00a0]/g, '');
+const whole = (costs: unknown): number => Math.round(Number((costs as { minor?: number })?.minor ?? 0) / 100);
+
 /** A length as the booking form says it (src/lib/length.ts). */
 const length = (minutes: number): string => lengthOf(minutes, locale);
 const listedAt = site.shownOn('services', locale) ?? withLocale(locale, '/services');
@@ -49,7 +67,7 @@ const headed = block.text('eyebrow') || block.text('title') || block.text('lead'
 const RowTitle = block.text('title') ? 'h3' : 'h2';
 ---
 
-<section class="s ledger" id={first ? 'services' : undefined}>
+<section class="s ledger pb" id={first ? 'services' : undefined}>
   <div class="s__in">
     {
       headed && (
@@ -61,31 +79,87 @@ const RowTitle = block.text('title') ? 'h3' : 'h2';
       )
     }
 
-    <ul class="ledger__rows" data-reveal="stagger" data-measure={measureOf(surface)}>
+    <div class="pb__board" data-measure={measureOf(surface)}>
       {
-        shown.map((entry) => {
-          const { fields } = entry;
-          const photo = fields.picture('photo');
-          const takes = fields.value('takes');
-          const costs = fields.value('costs');
+        board.map((group, gi) => {
+          const cards = group.key === 'lashes' ? group.items.slice(0, FEATURED) : [];
+          const lines = group.key === 'lashes' ? group.items.slice(FEATURED) : group.items;
           return (
-            <li class="ledger__row" id={rowId(entry) || undefined}>
-              {photo.src && (
-                <Shot name={photo.src} alt={photo.alt} lang={photo.lang} path={photo['data-jtk-path']} focus={photo.focus} ratio="4 / 3" class="ledger__shot" width={480} sizes="(min-width: 60rem) 11rem, 30vw" />
+            <section class="pb__group" data-seen>
+              {(board.length > 1 || group.key !== 'other') && (
+                <header class="pb__head">
+                  <span class="pb__no">{String(gi + 1).padStart(2, '0')}</span>
+                  <h3 class="pb__name">{group.label}</h3>
+                  <span class="pb__rule" aria-hidden="true" />
+                  {group.note && <p class="pb__note">{group.note}</p>}
+                </header>
               )}
-              <div class="ledger__words">
-                {fields.text('title') && <RowTitle class="ledger__title" {...{ ...fields.at('title'), ...fields.lang('title') }}>{fields.text('title')}</RowTitle>}
-                {fields.text('about') && <p class="ledger__about" {...{ ...fields.at('about'), ...fields.lang('about') }}>{fields.text('about')}</p>}
-              </div>
-              <div class="ledger__terms">
-                {costs !== undefined && <span class="ledger__price" {...fields.at('costs')}>{site.money(costs, locale)}</span>}
-                {typeof takes === 'number' && <span class="ledger__takes label" {...fields.at('takes')}>{length(takes)}</span>}
-              </div>
-            </li>
+
+              {cards.length > 0 && (
+                <ul class="pb__cards">
+                  {cards.map((entry, ci) => {
+                    const { fields } = entry;
+                    const takes = fields.value('takes');
+                    const costs = fields.value('costs');
+                    return (
+                      <li class="pb__card" id={rowId(entry) || undefined} data-seen style={`--i:${ci}`} data-tilt>
+                        <span class="pb__shine" aria-hidden="true" />
+                        <span class="pb__dots" aria-hidden="true">
+                          {[0, 1, 2].map((d) => <i class:list={['pb__dot', d <= ci && 'is-on']} />)}
+                        </span>
+                        {fields.text('title') && <RowTitle class="pb__title" {...{ ...fields.at('title'), ...fields.lang('title') }}>{fields.text('title')}</RowTitle>}
+                        {fields.text('about') && <p class="pb__about" {...{ ...fields.at('about'), ...fields.lang('about') }}>{fields.text('about')}</p>}
+                        <div class="pb__terms">
+                          {costs !== undefined && (
+                            <span class="pb__price" {...fields.at('costs')}>
+                              <span class="pb__num" data-count={whole(costs)}>{whole(costs)}</span>
+                              <span class="pb__cur">{cur(site.money(costs, locale))}</span>
+                            </span>
+                          )}
+                          {typeof takes === 'number' && <span class="pb__takes" {...fields.at('takes')}>{length(takes)}</span>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {lines.length > 0 && (
+                <ul class="pb__lines">
+                  {lines.map((entry, li) => {
+                    const { fields } = entry;
+                    const photo = fields.picture('photo');
+                    const takes = fields.value('takes');
+                    const costs = fields.value('costs');
+                    return (
+                      <li class="pb__line" id={rowId(entry) || undefined} data-seen style={`--i:${li}`}>
+                        {photo.src && (
+                          <Shot name={photo.src} alt={photo.alt} lang={photo.lang} path={photo['data-jtk-path']} focus={photo.focus} ratio="4 / 3" class="pb__shot" width={480} sizes="8rem" />
+                        )}
+                        <div class="pb__words">
+                          {fields.text('title') && <RowTitle class="pb__ltitle" {...{ ...fields.at('title'), ...fields.lang('title') }}>{fields.text('title')}</RowTitle>}
+                          {fields.text('about') && <p class="pb__about" {...{ ...fields.at('about'), ...fields.lang('about') }}>{fields.text('about')}</p>}
+                        </div>
+                        <span class="pb__leader" aria-hidden="true" />
+                        <div class="pb__terms pb__terms--line">
+                          {costs !== undefined && (
+                            <span class="pb__price pb__price--line" {...fields.at('costs')}>
+                              <span class="pb__num" data-count={whole(costs)}>{whole(costs)}</span>
+                              <span class="pb__cur">{cur(site.money(costs, locale))}</span>
+                            </span>
+                          )}
+                          {typeof takes === 'number' && <span class="pb__takes" {...fields.at('takes')}>{length(takes)}</span>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
           );
         })
       }
-    </ul>
+    </div>
 
     {
       block.text('more_label') && (
@@ -98,85 +172,362 @@ const RowTitle = block.text('title') ? 'h3' : 'h2';
 </section>
 
 <style>
-  .ledger__rows {
+  .pb__board {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  /* ── a group's head: a numeral, the name, a gold line that draws itself ── */
+  .pb__head {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .pb__no {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-2, 1.4rem);
+    color: var(--gold);
+  }
+  .pb__name {
     margin: 0;
-    padding: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-4, 2.4rem);
+    line-height: 1;
+  }
+  .pb__rule {
+    align-self: center;
+    block-size: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.6s var(--soft, ease);
+  }
+  .pb__note {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--ink-quiet);
+    font-size: 0.95rem;
+  }
+  .pb__group.is-seen .pb__rule {
+    transform: scaleX(1);
+  }
+
+  /* ── the tall cards ───────────────────────────────────────────────────── */
+  .pb__cards {
     list-style: none;
-    border-block-start: 1px solid var(--line);
-  }
-
-  .ledger__row {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    padding: 0;
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) auto;
-    gap: clamp(1rem, 3vw, 2.5rem);
-    align-items: center;
-    padding-block: clamp(1rem, calc(var(--screen) * 0.025), 1.5rem);
-    border-block-end: 1px solid var(--line);
-    scroll-margin-block-start: 6rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
   }
-
-  .ledger__row:not(:has(.ledger__shot)) {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .ledger__row :global(.ledger__shot .shot__frame) {
-    border-radius: var(--r-3);
-  }
-
-  .ledger__words {
+  .pb__card {
+    --tx: 0;
+    --ty: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    gap: 0.35rem;
+    align-content: space-between;
+    gap: 1.25rem;
+    min-block-size: clamp(15rem, 28vw, 21rem);
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: 26px;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(var(--glow) / 0.16), transparent 60%),
+      linear-gradient(165deg, #fffdfa, #f8e9e3);
+    box-shadow:
+      0 0 0 1px rgb(184 147 90 / 0.38),
+      0 30px 50px -40px rgb(var(--glow) / 0.7);
+    transform: perspective(900px) rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 6deg)) translateY(1.6rem);
+    opacity: 0;
+    transition:
+      opacity 1.1s var(--soft, ease),
+      transform 0.6s var(--soft, ease),
+      box-shadow 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 140ms), 0s, 0s;
   }
-
-  .ledger__title {
-    font-size: var(--step-2);
+  .pb__card.is-seen {
+    opacity: 1;
+    transform: perspective(900px) rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 6deg));
+    transition-delay: calc(var(--i, 0) * 140ms), 0s, 0s;
+  }
+  .pb__card:hover {
+    box-shadow:
+      0 0 0 1px rgb(184 147 90 / 0.7),
+      0 40px 60px -36px rgb(var(--glow) / 0.9);
+    transition-delay: 0s;
+  }
+  /* a band of light that passes over the card when it is looked at */
+  .pb__shine {
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    inline-size: 45%;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    transform: skewX(-18deg);
+    opacity: 0;
+  }
+  .pb__card:hover .pb__shine {
+    opacity: 1;
+    animation: pb-shine 1.4s var(--soft, ease) both;
+  }
+  @keyframes pb-shine {
+    to {
+      inset-inline-start: 130%;
+    }
+  }
+  .pb__dots {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+  .pb__dot {
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+  }
+  .pb__dot.is-on {
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+  }
+  .pb__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-3, 1.8rem);
     line-height: 1.1;
   }
-
-  .ledger__about {
-    margin: 0;
-    max-inline-size: 38rem;
+  .pb__about {
+    margin: 0.4rem 0 0;
     color: var(--ink-quiet);
+    font-size: 0.95rem;
   }
-
-  /* A price and a length: figures that line up, row under row. */
-  .ledger__terms {
-    font-variant-numeric: lining-nums tabular-nums;
-    display: grid;
-    justify-items: end;
-    gap: 0.4rem;
-    text-align: end;
+  .pb__terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
   }
-
-  .ledger__price {
+  .pb__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 600;
-    letter-spacing: var(--tracking-display);
+    color: var(--accent-deep);
+    line-height: 1;
+  }
+  .pb__num {
+    font-size: clamp(3rem, 6vw, 4.6rem);
+    font-weight: 500;
     font-variant-numeric: lining-nums tabular-nums;
+  }
+  .pb__cur {
+    font-size: var(--step-2, 1.4rem);
+    color: var(--gold);
+  }
+  .pb__takes {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--ink-quiet);
     white-space: nowrap;
   }
 
-  .ledger__more {
-    margin: clamp(1.5rem, calc(var(--screen) * 0.04), 2.5rem) 0 0;
+  /* ── the menu lines: name … leader … price ───────────────────────────── */
+  .pb__lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .pb__line {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(1.5rem, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1rem;
+    padding: 1.15rem clamp(0.5rem, 1.5vw, 1.25rem);
+    border-radius: 16px;
+    opacity: 0;
+    transform: translateY(1.2rem);
+    transition:
+      opacity 1s var(--soft, ease),
+      transform 1s var(--soft, ease),
+      background 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s;
+  }
+  .pb__line.is-seen {
+    opacity: 1;
+    transform: none;
+  }
+  .pb__line::after {
+    content: '';
+    position: absolute;
+    inset-inline: clamp(0.5rem, 1.5vw, 1.25rem);
+    inset-block-end: 0;
+    block-size: 1px;
+    background: var(--line);
+  }
+  .pb__line:hover {
+    background: linear-gradient(90deg, rgb(var(--glow) / 0.13), transparent 85%);
+    transition-delay: 0s;
+  }
+  .pb__shot {
+    grid-column: 1 / -1;
+    margin-block-end: 0.75rem;
+    max-inline-size: 12rem;
+  }
+  .pb__ltitle {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-1, 1.2rem);
+    line-height: 1.25;
+  }
+  .pb__words .pb__about {
+    margin-block-start: 0.2rem;
+  }
+  .pb__leader {
+    align-self: end;
+    block-size: 0.6em;
+    margin-block-end: 0.4em;
+    border-block-end: 1.5px dotted var(--gold);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.5s var(--soft, ease);
+    transition-delay: calc(var(--i, 0) * 70ms + 0.25s);
+  }
+  .pb__line.is-seen .pb__leader {
+    transform: scaleX(1);
+  }
+  .pb__terms--line {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+  .pb__price--line .pb__num {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  .pb__price--line .pb__cur {
+    font-size: 1.1rem;
+  }
+  .pb__line:hover .pb__price {
+    color: var(--accent);
   }
 
-  @media (max-width: 760px) {
-    .ledger__row {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
-      align-items: start;
+  @media (max-width: 860px) {
+    .pb__cards {
+      grid-template-columns: 1fr;
     }
-    .ledger__terms {
-      grid-column: 2;
-      justify-items: start;
-      text-align: start;
-      grid-auto-flow: column;
-      justify-content: start;
-      align-items: baseline;
-      gap: 1rem;
+    .pb__card {
+      min-block-size: 0;
     }
-    .ledger__price {
-      font-size: var(--step-1);
+    .pb__head {
+      grid-template-columns: auto 1fr;
+    }
+    .pb__rule {
+      display: none;
+    }
+    .pb__note {
+      grid-column: 1 / -1;
     }
   }
+  @media (max-width: 560px) {
+    .pb__line {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .pb__leader {
+      display: none;
+    }
+    .pb__terms--line {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pb__card,
+    .pb__line,
+    .pb__rule,
+    .pb__leader {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .pb__rule,
+    .pb__leader {
+      transform: scaleX(1);
+    }
+  }
+
+  .ledger__more {
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    display: flex;
+    justify-content: center;
+  }
 </style>
+
+<script>
+  /* The board plays whenever it is looked at: each part is marked seen as it
+     enters and unmarked as it leaves, so it comes back again on the way up or down.
+     Prices count up from nothing as their card arrives. */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll<HTMLElement>('.pb [data-seen]');
+
+  const count = (host: HTMLElement) => {
+    host.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const to = Number(el.dataset.count || 0);
+      if (still || !to) return (el.textContent = String(to));
+      const t0 = performance.now();
+      const run = (now: number) => {
+        const k = Math.min(1, (now - t0) / 1300);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(run);
+      };
+      el.textContent = '0';
+      requestAnimationFrame(run);
+    });
+  };
+
+  if (still || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-seen'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) {
+            el.classList.add('is-seen');
+            if (el.matches('.pb__card, .pb__line')) count(el);
+          } else {
+            el.classList.remove('is-seen');
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+
+  /* A card leans toward the pointer, a little. */
+  if (!still) {
+    document.querySelectorAll<HTMLElement>('.pb__card[data-tilt]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--tx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+        card.style.setProperty('--ty', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--tx', '0');
+        card.style.setProperty('--ty', '0');
+      });
+    });
+  }
+</script>

@@ -180,6 +180,18 @@ const last = words.slice(words.length - tail).join(' ');
         rgb(251 245 239 / 0.74);
     }
   }
+  /* Over footage the plate stands in the flow under the heading, never over it. */
+  .hx--video .hx__plate {
+    position: static;
+    inset: auto;
+    margin: 0 auto 0 0;
+    max-inline-size: 36rem;
+  }
+  @media (max-width: 60rem) {
+    .hx--video .hx__plate {
+      margin-inline: auto;
+    }
+  }
   /* With footage behind it the portrait steps aside and the words take the screen. */
   .hx--video :global(.hx__shot) {
     display: none;
