@@ -1,0 +1,205 @@
+/*
+ * ── the look, as tokens ─────────────────────────────────────────────────────
+ *
+ * This site was laid out by `jtk create` as an example in the design system
+ * of Brumy (brumy.ch), the company that makes jtakeit: its palette, its three
+ * typefaces, its glass and its pill buttons. It may be kept. It is meant to
+ * be adapted: a palette and a type pairing from the brief replace this file
+ * and the three font packages, and every component keeps working, because
+ * no component names a colour, a family or a size of its own.
+ *
+ * Every value the example's components use is a custom property here, and
+ * global.css's names (`--paper`, `--ink`, `--accent`…) are kept, so the
+ * template's own pieces — the form, the galleries, the listings — follow.
+ * `jtk/design.json`'s `paper`, `ink` and `accent` still win at runtime (the
+ * studio bar's live accent): Layout.astro writes them on <html>.
+ *
+ * `html:root`, not `:root`: global.css says `:root` too, and which of two
+ * stylesheets a bundler puts first is not a decision this file should rest on.
+ */
+/*
+ * ── the stand-ins: the type doesn't jump ────────────────────────────────────
+ *
+ * While a face loads the page is set in a system face, and when it arrives
+ * every line is set again — longer or shorter, taller or lower — and the page
+ * jumps under the reader. Each face here has a stand-in: a face the visitor
+ * already has, set to the face's proportions, so the swap moves nothing. The
+ * numbers are measured off the @fontsource files by `npx @jtakeit/astro fonts
+ * <file.woff2>` (the kit's lib/fonts.mjs); a design that changes the type
+ * measures its own faces the same way and replaces these. The faces the first
+ * screen shows are preloaded in Look.astro.
+ */
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400 500;
+  size-adjust: 111.29%;
+  ascent-override: 88.42%;
+  descent-override: 26.24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 102.74%;
+  ascent-override: 95.77%;
+  descent-override: 28.42%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 500 700;
+  size-adjust: 108.61%;
+  ascent-override: 89.2%;
+  descent-override: 22.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  font-weight: 400 700;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+html:root {
+  /* ── colour: Brumy's «snow» ──────────────────────────────────────────── */
+  --paper: #f8f7f4;
+  --paper-lift: #ffffff;
+  --paper-deep: #efece6;
+  --ink: #111110;
+  /*
+   * The quiet ink is the ink quietened towards the paper — two thirds of it, as
+   * global.css does — and not a grey of its own: a fixed grey is 5.9:1 on this
+   * paper and 2.8:1 on a dark page whose `jtk/design.json` sets another paper
+   * and ink, which it did (the shop's walk on a dark palette, 16 November
+   * 2026). Two thirds of the ink is the grey this palette had, and keeps 4.5:1
+   * on any.
+   */
+  --ink-quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --line: #e0ddd6;
+  --accent: #e2431f;
+  /* The accent as words on paper: a step deeper, 5:1 and more (WCAG 1.4.3). */
+  --accent-deep: #c4360f;
+  /*
+   * And as words on any paper: the accent a step towards the ink — global.css
+   * takes 70% of the accent, this palette 80%, so that it is the red it had —
+   * so it follows the accent and the paper `jtk/design.json` sets:
+   * `--accent-deep` as words was 2.5:1 on a dark page with an amber accent.
+   * Four fifths of the accent is above 4.5:1 on this paper and its deeper grey.
+   */
+  --accent-ink: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  --accent-hot: #ff8a5c;
+  /* Words on the accent: Layout.astro chooses by its lightness; this is the default. */
+  --on-accent: #16130f;
+  /* Words on the deep accent, where a control is filled with it: 5.4:1. */
+  --on-accent-deep: #ffffff;
+  /* The accent as channels, for a glow at a given strength: rgb(var(--glow) / .06). */
+  --glow: 226 67 31;
+  /* A state that is fine: «open now». */
+  --ok: #2f8f4e;
+  /* Whether anything glows: 0 on paper, where a glow reads as a printing fault. */
+  --bloom: 0;
+
+  /* ── type ────────────────────────────────────────────────────────────── */
+  /* Each face, then its measured stand-in (above), then the system's. */
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.8rem, 1.4rem + 2vw, 2.9rem);
+  --step-4: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem);
+  --step-5: clamp(2.8rem, 1rem + 7vw, 7.5rem);
+  /* The display step: the hero's heading. */
+  --step-6: clamp(3rem, 0.6rem + 8.4vw, 9.5rem);
+  --tracking-display: -0.022em;
+  --tracking-tight: -0.035em;
+  --tracking-label: 0.22em;
+  --leading-display: 0.94;
+
+  /* ── space ───────────────────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --space-8: 8rem;
+  --section-y: clamp(3.75rem, calc(var(--screen) * 0.09), 7rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --shell: min(80rem, 100%);
+  /*
+   * The measures (global.css, docs/kit.md «The floor»): a line of text, and a
+   * filled surface — the form, the price list, a card — as wide as the
+   * header's capsule, which is the shell.
+   */
+  --measure-read: 36rem;
+  --measure-object: var(--shell);
+  --measure: var(--measure-read);
+
+  /* ── radius: one base, the steps derived from it ─────────────────────── */
+  --radius: 8px;
+  --r-1: calc(var(--radius) * 0.5);
+  --r-2: var(--radius);
+  --r-3: calc(var(--radius) * 1.75);
+  --r-4: calc(var(--radius) * 2.75);
+  --r-pill: 999px;
+  /* A photograph in a post's body is printed square. */
+  --r-figure: 0;
+
+  /* ── motion ──────────────────────────────────────────────────────────── */
+  --dur: 180ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 0.75, 0.2, 1);
+  --ease-enter: cubic-bezier(0.19, 0.78, 0.18, 1);
+  --sweep-dur: 1150ms;
+
+  /* ── material: the glass ─────────────────────────────────────────────── */
+  --glass-fill:
+    linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.28) 62%, rgb(255 255 255 / 0.4)),
+    rgb(255 255 255 / 0.22);
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(17 17 16 / 0.05);
+  --glass-shadow:
+    0 0 0 1px rgb(17 17 16 / 0.06),
+    0 1px 2px rgb(17 17 16 / 0.05),
+    0 18px 40px -24px rgb(17 17 16 / 0.28);
+  --glass-blur: 18px;
+  --glass-saturate: 170%;
+  /* Where nothing is blurred behind it: a card, not a smear. */
+  --glass-solid: rgb(255 255 255 / 0.92);
+}
+
+/* The glass on a dark ground — a section, or a page, that says it is dark. */
+[data-ground='dark'] {
+  --glass-fill:
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05) 62%, rgb(255 255 255 / 0.08)),
+    rgb(20 18 16 / 0.35);
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  --glass-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 18px 40px -24px rgb(0 0 0 / 0.6);
+  --glass-solid: rgb(24 22 20 / 0.94);
+}

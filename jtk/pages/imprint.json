@@ -1,0 +1,17 @@
+{
+  "id": "01a24bc5-ff60-7357-b8cb-31ae43104d3d",
+  "path": "/imprint",
+  "name": "Imprint",
+  "seo": {
+    "title": "Imprint"
+  },
+  "blocks": [
+    {
+      "_key": "impr0001",
+      "type": "imprint",
+      "v": 1,
+      "title": "Imprint",
+      "body": "Commercial register: CHE-000.000.000 — an example: write the business's entry here, or delete this line.\nVAT number: CHE-000.000.000 MWST — an example.\nResponsible for the content: the owner of the business."
+    }
+  ]
+}

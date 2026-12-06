@@ -1,0 +1,16 @@
+{
+  "id": "01a24bc5-fff6-72ad-9a1e-f9c40b88bb90",
+  "collection": "team",
+  "slug": "maria-muster",
+  "rank": "a1",
+  "visible": true,
+  "fields": {
+    "title": "Maria Muster",
+    "role": "Craft and advice",
+    "portrait": {
+      "src": "media/jtk-example/fb75f6152bc2174d.jpg",
+      "alt": "Hands holding a ceramic mug in front of a linen apron"
+    },
+    "bio": "Takes the time to understand what you have in mind before she starts."
+  }
+}

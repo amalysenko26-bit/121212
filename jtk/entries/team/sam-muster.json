@@ -1,0 +1,16 @@
+{
+  "id": "01a24bc5-fff6-7426-85df-f9720f28fe4c",
+  "collection": "team",
+  "slug": "sam-muster",
+  "rank": "a2",
+  "visible": true,
+  "fields": {
+    "title": "Sam Muster",
+    "role": "Appointments and the front desk",
+    "portrait": {
+      "src": "media/jtk-example/2dc401fcb241b1a8.jpg",
+      "alt": "A silhouette against a sunlit linen curtain"
+    },
+    "bio": "Answers the phone, keeps the calendar and makes sure nobody waits."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "01a24bc5-ff60-7c3a-97e4-b4135570aac8",
+  "path": "/privacy",
+  "name": "Privacy",
+  "blocks": [
+    {
+      "_key": "priv0001",
+      "type": "privacy",
+      "v": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "01a24bc5-ffca-727a-8b3b-993835a9bb01",
+  "path": "/services",
+  "name": "Services",
+  "seo": {
+    "title": "Services and prices",
+    "description": "What _romanovna.beauty_ does, how long it takes and what it costs."
+  },
+  "blocks": [
+    {
+      "_key": "intr0001",
+      "type": "intro",
+      "v": 1,
+      "eyebrow": "_romanovna.beauty_",
+      "title": "Services and prices",
+      "lead": "Prices include materials unless it says otherwise. Ask us about anything that is not on the list."
+    },
+    {
+      "_key": "serv0002",
+      "type": "services_all",
+      "v": 1
+    }
+  ]
+}

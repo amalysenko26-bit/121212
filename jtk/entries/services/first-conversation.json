@@ -1,0 +1,19 @@
+{
+  "id": "01a24bc5-ffcc-7f66-a2d4-ba14d1202336",
+  "collection": "services",
+  "slug": "first-conversation",
+  "rank": "a0",
+  "visible": true,
+  "fields": {
+    "title": "First conversation",
+    "about": "We sit down together, look at what you need and say honestly what we would do.",
+    "photo": {
+      "src": "media/jtk-example/bf11de558b35886b.jpg",
+      "alt": "Two people talking over coffee at a round table, an open notebook between them"
+    },
+    "takes": 30,
+    "costs": {
+      "minor": 5000
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "01a24bc5-ffcc-74d9-8de3-6b2ca977f7fa",
+  "collection": "services",
+  "slug": "finishing",
+  "rank": "a2",
+  "visible": true,
+  "fields": {
+    "title": "Finishing touches",
+    "about": "Small corrections and the last details, for work that is almost there.",
+    "photo": {
+      "src": "media/jtk-example/9e99119858a12769.jpg",
+      "alt": "Hands tying a parcel in kraft paper with cotton string"
+    },
+    "takes": 45,
+    "costs": {
+      "minor": 8500
+    }
+  }
+}

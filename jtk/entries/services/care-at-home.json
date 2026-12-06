@@ -1,0 +1,19 @@
+{
+  "id": "01a24bc5-ffcc-733b-9d3e-02f309354563",
+  "collection": "services",
+  "slug": "care-at-home",
+  "rank": "a3",
+  "visible": true,
+  "fields": {
+    "title": "Care at home",
+    "about": "We show you how to keep it looking good until your next visit.",
+    "photo": {
+      "src": "media/jtk-example/360fe554c851e54e.jpg",
+      "alt": "A stoneware bowl, a wooden spoon and a rust ribbon on linen"
+    },
+    "takes": 20,
+    "costs": {
+      "minor": 3500
+    }
+  }
+}

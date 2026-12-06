@@ -1,0 +1,719 @@
+/*
+ * Base for _romanovna.beauty_.
+ *
+ * Deliberately plain. The palette, the type and the layout are decided per
+ * variant from the brief — nothing in this file is a design suggestion, and the
+ * default look must never be mistaken for a direction somebody chose.
+ *
+ * What it does establish is the token vocabulary the components expect, so that
+ * a variant fills these in rather than inventing new names. One rule matters
+ * more than the rest and is easy to get wrong:
+ *
+ *   --accent        the FILL. Buttons, bars, badges — anything ink sits ON.
+ *   --accent-ink    the same signal as TEXT. On a light ground it is a step
+ *                   DARKER; on a dark ground it inverts. A component that puts
+ *                   words on --accent is a contrast bug, not a preference.
+ *
+ * Surfaces run in one direction: --paper is the MIDDLE tone, --panel is LIFTED
+ * above it, --paper-deep is RECESSED below it. "Deep" means recessed, not dark.
+ *
+ * The preview shell drives --accent live from the studio bar, so a variant's
+ * brand colour must route through this property and everything derived from it
+ * should be derived in CSS rather than hard-coded — otherwise the picker moves
+ * one colour and leaves five behind.
+ */
+
+/*
+ * Edges, entrances, and the host class a block-scope ground needs. Kept in its
+ * own file because it is a catalogue rather than a base: see
+ * `docs/surface.md` of @jtakeit/astro.
+ */
+@import './surface.css';
+
+:root {
+  --paper: #ffffff;
+  /* Derived: see the note on tokens above and Layout.astro's `--lift`. */
+  --lift: #ffffff;
+  --panel: color-mix(in srgb, var(--paper) 88%, var(--lift));
+  --paper-deep: #f4f2ee;
+
+  --ink: #16130f;
+  /*
+   * The quiet ink is the ink, quietened towards the paper — not a colour of
+   * its own. A fixed grey was right on white and 3.45:1 on a dark page, where
+   * nobody had thought to change it (12 October 2026). Two thirds of the ink
+   * keeps it above 4.5:1 on the paper and on a panel either way.
+   */
+  --ink-quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --line: #e2ded7;
+
+  --accent: #2f5bff;
+  /* Words on the accent: Layout.astro chooses from the accent's lightness. */
+  --on-accent: #ffffff;
+  /* The accent as text: a step towards the ink, following a live accent. */
+  --accent-ink: color-mix(in srgb, var(--accent) 70%, var(--ink));
+  --danger: #b3261e;
+
+  /*
+   * ── the floor (docs/kit.md, «The floor») ──────────────────────────────────
+   *
+   * How the site is built, never what it looks like: the same on every site,
+   * in every look. A design changes the values; the names stay, because the
+   * template's pieces and the kit's checks read them.
+   *
+   * The screen's height. Every height measured against the screen reads
+   * `var(--screen)` and never vh, svh or dvh: the browsers inside Telegram,
+   * Instagram and WhatsApp slide their bar away under a scrolling thumb and
+   * back, every viewport unit follows it, and the hero and every band sized
+   * by the screen squeeze and stretch while the page only scrolls.
+   * Layout.astro measures innerHeight before the first paint and changes it
+   * only when the width does — a turned phone; this is the value without
+   * scripts. Put a ceiling on a first screen — min(var(--screen), 56rem) —
+   * because the panel draws the page in a frame as tall as the document.
+   */
+  --screen: 100svh;
+
+  /*
+   * How wide things are allowed to be — different questions with different
+   * answers, and collapsing them is why a page built at 1440 looks stranded
+   * on a 27-inch monitor.
+   *
+   *   --shell           the layout's outer width. It GROWS with the screen.
+   *   --measure-read    how long a line of text may get — text and photographs
+   *                     on paper. It does NOT grow: past about 65 characters
+   *                     the eye loses the start of the next line.
+   *   --measure-object  a filled surface — a calendar, a form, a card, a price
+   *                     list: wider than a line of text, one width with the
+   *                     header's capsule where the design has one.
+   *   full bleed        the shell's edge to the screen's: the beginning and
+   *                     the end of a page. No token — `inline-size: 100%` of
+   *                     a band with no gutter.
+   *   --measure         the reading measure, by its old name: every site
+   *                     before the floor reads it.
+   *
+   * A shell capped at 1200px is 47% of a 2560px screen, and everything inside
+   * it reads as an island. Cap the measures instead and let the composition
+   * use the space. A piece that draws a surface says which it is —
+   * `data-measure="read|object|full"`, below — and the template's take a
+   * `surface` (docs/kit.md).
+   */
+  --shell: min(92rem, 92vw);
+  --measure-read: 34rem;
+  --measure-object: min(72rem, 100%);
+  --measure: var(--measure-read);
+
+  /*
+   * One radius family, from one base. The steps are the base, scaled — a
+   * design that wants squarer or softer corners changes `--radius` and every
+   * corner follows, in proportion — and the pill is a pill. A circle is
+   * `50%`, a shape and not a step.
+   *
+   * A corner inside a corner is the outer one less the padding between them,
+   * or the inner corner looks fatter than the outer: say `--r-outer` and
+   * `--pad` on the outer element and give the inner one `.r-nested`, below.
+   */
+  --radius: 8px;
+  --r-1: calc(var(--radius) * 0.5);
+  --r-2: var(--radius);
+  --r-3: calc(var(--radius) * 1.75);
+  --r-4: calc(var(--radius) * 2.75);
+  --r-pill: 999px;
+
+  --dur: 180ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /*
+   * The surface: the ground a page is printed on, the edge a block is drawn
+   * with, and how a block arrives. Three catalogues, one reference —
+   * `docs/surface.md` of @jtakeit/astro — and the same discipline as
+   * the rest of this file: a component reads these names rather than typing a
+   * value of its own.
+   *
+   * --pattern-ink is the only colour here on purpose. Everything the ground
+   * draws is that one token at that one opacity, which is what keeps a
+   * background inside the variant's palette instead of beside it. <Pattern>
+   * sets its own geometry per ground; these are the parts a variant tunes.
+   */
+  --pattern-ink: var(--ink);
+
+  --edge-ink: var(--line);
+  --edge-weight: 1px;
+  /* How much of a corner `corners` draws, and how deep `notch` cuts. */
+  --edge-corner: 18px;
+  --edge-offset: 7px;
+
+  --reveal-dur: 0.7s;
+  --reveal-dist: 24px;
+  /* Between one staggered child and the next. Past ~120ms a list reads as slow. */
+  --reveal-step: 80ms;
+
+  /*
+   * What a photograph is printed in. Six treatments in <Shot>, all built from
+   * these four and nothing else — see `docs/photos.md` of @jtakeit/astro.
+   *
+   * --photo-shadow carries the ground's hue on purpose. A neutral black in the
+   * shadows of a photograph on a warm page turns them grey, which is the same
+   * fault as a neutral shadow under a card and reads the same way: dirty rather
+   * than photographed.
+   */
+  --photo-shadow: color-mix(in srgb, var(--ink) 78%, var(--accent));
+  --photo-light: var(--paper);
+  --photo-ink: var(--accent);
+  /* What `recede` veils a picture with, so copy can sit on it. */
+  --photo-veil: var(--paper);
+  --photo-amount: 1;
+
+  /*
+   * The hand.
+   *
+   * How far off square something laid down by a person sits. Measured off the
+   * sites that do this well, it is ±3–6°: past about 8° it stops reading as a
+   * hand and starts reading as a template, and the difference between a page
+   * that looks made and one that looks generated is that single number.
+   *
+   * It is a token because it has to be the *same* number everywhere on a page.
+   * Two elements at two angles nobody chose is the thing that makes a
+   * composition look accidental rather than casual.
+   */
+  --tilt: 4deg;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+ * `hidden` means hidden, whatever the element's class says.
+ *
+ * The browser's own `[hidden] { display: none }` loses to any class that sets
+ * `display` — and every script here shows and hides by the attribute: the
+ * booking form's fields, its «you are booked» panel, the lead form's answer. A
+ * design pass that gave `.field` a grid put an empty «ви записані» panel on
+ * the page before anybody had booked (an agent's rehearsal, 30 September
+ * 2026). Important, because it is the one rule that must win.
+ */
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * An in-page link is an instant jump unless told otherwise, and on a long
+ * landing page a jump reads as a page reload: the visitor loses the thread and
+ * often scrolls back up to check what happened. Smooth scrolling is the
+ * expected behaviour here, and it is switched off wholesale for anyone who
+ * asked for less motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Where a link lands. Without this the target's border box goes to the top of
+ * the screen — which on a section with generous top padding means arriving at
+ * an empty screen, with the heading the visitor came for still below the fold.
+ * Layout.astro sets each section's offset from the header that stays and the
+ * section's own top padding, so its first words land just under the header
+ * (the floor's F9); this is the value without scripts, and for a target that
+ * is not a section. A target that sets its own says `data-land="own"`.
+ */
+[id] {
+  scroll-margin-block-start: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Nothing on the page scrolls sideways. Wide things scroll inside their own
+     container; the body never does. */
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg,
+video {
+  max-inline-size: 100%;
+}
+
+/* With the width capped, the height has to follow it — an <img> carries its
+   own height attribute, and without this a photograph squeezed to the column
+   kept its full height and was drawn as a tall smear (Schorem's journal,
+   15 October 2026). */
+img,
+video {
+  block-size: auto;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/*
+ * Autofill. Chrome and Safari repaint a filled field with their own background
+ * and their own text colour, which on any palette that is not white turns a
+ * designed form into a white-and-yellow one the moment the browser helps. There
+ * is no property to switch it off: the background has to be covered by an inset
+ * shadow, and the text colour set through -webkit-text-fill-color, which wins
+ * over `color`. The long transition is the standard trick for the repaint that
+ * fires on submit.
+ *
+ * These are the tokens the field itself uses. A variant that gives its inputs a
+ * different surface overrides this rule with the same two properties rather than
+ * deleting it.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 100vmax var(--paper-deep) inset;
+  box-shadow: 0 0 0 100vmax var(--paper-deep) inset;
+  caret-color: var(--ink);
+  transition: background-color 100000s ease-in-out 0s;
+}
+
+/* Visible keyboard focus is a floor, not a feature. */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/*
+ * Type scales with the screen and then stops. A bare vw is unbounded and a
+ * fixed rem never grows — clamp() is the whole answer, and a heading that is
+ * the same size on a laptop and on a 27-inch monitor is the commonest sign
+ * that nobody opened the page wide.
+ */
+h1 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 4.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/*
+ * ── the floor's utilities ─────────────────────────────────────────────────
+ *
+ * Numbers that line up. A price, a time, a length, a total: lining figures
+ * the height of capitals, each as wide as the next, so a column of prices
+ * aligns on its last digit and a clock that ticks does not shake the line.
+ * The kit's booking form and the template's prices, hours and totals carry
+ * it already; `.num` is for the ones a design adds.
+ */
+.num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* An entry's own values — a price, a length, a date, a time — line up too. */
+.entry-facts dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* A surface's measure (`surface` on the template's pieces, docs/kit.md). */
+[data-measure='read'] {
+  max-inline-size: var(--measure-read);
+}
+[data-measure='object'] {
+  max-inline-size: var(--measure-object);
+}
+[data-measure='full'] {
+  max-inline-size: none;
+}
+
+/* A corner inside a corner: the outer one's less the padding between them. */
+.r-nested {
+  border-radius: max(0px, calc(var(--r-outer, var(--r-3)) - var(--pad, 0px)));
+}
+
+/* An <a class="btn"> is a button, not a link in a sentence: no underline. */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--r-2);
+  cursor: pointer;
+  transition: filter var(--dur) var(--ease);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/*
+ * Reduced motion means the finished state, never a broken one. The catalogue in
+ * surface.css lands each of its own entrances in the right finished place; this
+ * is the floor under everything else.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── the page's sections ─────────────────────────────────────────────────────
+ *
+ * A starting point, not a design. `Blocks.astro` renders whatever shape the
+ * content document has, and this gives it a readable measure, some air and a
+ * heading scale so it can be looked at before anybody has styled it. The design
+ * pass replaces all of it; what it must not remove is the annotation, which
+ * lives in the markup rather than here.
+ */
+
+.hero,
+.band {
+  padding: clamp(3rem, 8vw, 7rem) 1.25rem;
+}
+
+.hero__inner,
+.band__inner {
+  width: var(--shell);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.band:nth-of-type(even) {
+  background: var(--paper-deep);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.lead {
+  max-width: var(--measure-read);
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--ink-quiet);
+}
+
+.quiet {
+  margin: 0.25rem 0 0;
+  color: var(--ink-quiet);
+}
+
+.prose {
+  max-width: var(--measure-read);
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+/* A page that is only prose — the privacy page — keeps the site's gutter and
+   sits in the middle, not against the left edge of the screen. */
+main.prose {
+  box-sizing: content-box;
+  margin-inline: auto;
+  padding: clamp(3rem, 8vw, 6rem) 1.25rem;
+}
+
+/* The listings and the entries: the same gutter as every band. */
+.listing {
+  inline-size: var(--shell);
+  max-inline-size: calc(100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+/* The booking form under a listing: in the same frame, a filled surface at
+   the object measure — it ran from the screen's edge to the screen's edge,
+   wider than the price list above it (the floor, 18 November 2026). */
+.listing-book {
+  inline-size: var(--shell);
+  max-inline-size: calc(100% - 2.5rem);
+  margin-inline: auto;
+  padding-block-end: clamp(3rem, 8vw, 6rem);
+}
+
+.entry {
+  inline-size: min(46rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  line-height: 1.7;
+}
+
+.entry > img,
+.entry > picture img {
+  display: block;
+  inline-size: 100%;
+  max-block-size: calc(var(--screen) * 0.7);
+  margin-block: 1.5rem;
+  object-fit: cover;
+  border-radius: var(--r-2);
+}
+
+.prose > * + * {
+  margin-top: 0.85em;
+}
+
+/*
+ * A picture in a body, and pictures side by side.
+ *
+ * These two class names are the whole of what a post's pictures can look like,
+ * and `figures.mjs` is what makes them out of plain markdown: one image alone
+ * in a paragraph is a figure, several in *one* paragraph are a row, and the
+ * caption is markdown's own title slot.
+ *
+ * Restyle them. Do not invent a third — the point of a small named set is that
+ * what a body can look like was decided once by the kit rather than again by
+ * every site, and the editor can only offer what exists here.
+ */
+.jtk-figure {
+  margin: 2rem 0;
+}
+
+.jtk-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  /* The family's step, or a look's own corner for a photograph in a body —
+     Brumy's prints them square (`--r-figure: 0`). */
+  border-radius: var(--r-figure, var(--r-2));
+}
+
+.jtk-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-quiet);
+}
+
+/*
+ * A row wraps rather than shrinking past legibility: three photographs on a
+ * phone are three photographs, not three stamps. `--3` and `--4` say how many
+ * were asked for; how many actually fit is the screen's to decide.
+ */
+.jtk-row {
+  display: grid;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  margin: 2rem 0;
+}
+
+.jtk-row .jtk-figure {
+  margin: 0;
+}
+
+/* Two is the one count that must not wrap on a small screen: a pair is a
+   comparison, and a comparison stacked is two pictures. */
+.jtk-row--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.actions {
+  margin: 1.75rem 0 0;
+}
+
+.items {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An edge needs somewhere to sit: a card with no padding gets a line hard
+   against its text. The design decides the real value; this keeps the starting
+   point honest. */
+.item[data-edge] {
+  padding: 1.25rem;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.item p {
+  margin: 0.5rem 0 0;
+  line-height: 1.65;
+  color: var(--ink-quiet);
+}
+
+/* The hero sits on the field, so its own padding has to survive the canvas
+ * behind it — the component fills its box and puts the content above. */
+.field.hero {
+  padding: 0;
+}
+
+.field.hero .field__content {
+  padding: clamp(3rem, 8vw, 7rem) 1.25rem;
+}
+
+/*
+ * The language switcher (components/Languages.astro), where Layout.astro
+ * puts it until the design gives it a place in the header. A page in one
+ * language draws none.
+ */
+.languages {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.languages a {
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--r-pill);
+  color: var(--ink-quiet);
+  text-decoration: none;
+}
+.languages a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.languages--corner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+}
+
+/*
+ * A collection's tiles — the blog's listing (pages/[...lang]/blog/index.astro)
+ * and every collection's (components/EntryListing.astro, EntryCard.astro):
+ * plain, like Blocks.
+ */
+.posts {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.post-card a {
+  display: grid;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.post-card img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-2);
+}
+.post-card time {
+  font-size: 0.8125rem;
+  color: var(--ink-quiet);
+}
+.post-card h2 {
+  margin: 0;
+}
+.post-card p {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+.listing-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 3rem 0 0;
+  font-size: 0.875rem;
+}
+
+/*
+ * Groups, archives and trails (pages/[...listing].astro, [...entry].astro;
+ * the kit's door): a grouped listing's headings, what points at an entry
+ * under its page, the parents above a category's title. Plain, like the rest:
+ * the design pass restyles them, the classes and the annotations stay.
+ */
+.listing-group {
+  margin: 2.5rem 0 0;
+  font-size: 1.25rem;
+}
+.entry-refs {
+  margin: 3rem 0 0;
+}
+.entry-refs h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+.entry-refs ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry-refs-more {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+.entry-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.entry-trail li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--ink-quiet);
+}
+
+/*
+ * The skip link (Layout.astro): off-screen until a keyboard reaches it, then
+ * pinned to the top corner above everything, in the page's own ink and paper.
+ */
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-2);
+  text-decoration: none;
+}
+/* Clipped rather than moved off the page: moving it made focusing it scroll
+   some pages, and the link landed outside the screen it was meant to start. */
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}

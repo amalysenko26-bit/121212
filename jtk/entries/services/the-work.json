@@ -1,0 +1,19 @@
+{
+  "id": "01a24bc5-ffcc-772b-afba-334a7b503d56",
+  "collection": "services",
+  "slug": "the-work",
+  "rank": "a1",
+  "visible": true,
+  "fields": {
+    "title": "The work itself",
+    "about": "The main thing we do, done properly, with time to get the details right.",
+    "photo": {
+      "src": "media/jtk-example/639513f4ced07c4a.jpg",
+      "alt": "Hands sanding the edge of an oak board"
+    },
+    "takes": 90,
+    "costs": {
+      "minor": 18000
+    }
+  }
+}

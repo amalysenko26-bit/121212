@@ -1,0 +1,106 @@
+---
+/**
+ * The landing page.
+ *
+ * A deliberately plain starting point: the structure and every visual decision
+ * come from the brief, through the frontend-design skill, one variant at a
+ * time. Nothing here is a design suggestion — it is a page that builds, with a
+ * correct <head>, a working form, a photo slot and every section of the content
+ * document rendered, so the first commit of a new project is already deployable
+ * and a generated one is already viewable.
+ *
+ * ── data-jtk-path, and why it is here from the first commit ──────────────────
+ *
+ * The studio's admin edits this site by tapping the text on it. That works
+ * because every element whose content comes from the home page's document
+ * carries the path of the field it came from, and the kit's door writes those
+ * (`block.at('title')`) rather than anything written by hand.
+ *
+ * The build fails without them — `jtkit lint` compares the published
+ * content against the generated HTML and refuses a page that dropped one. It is
+ * a gate rather than a convention, because an element that loses its path stops
+ * opening the editor **silently**, and nobody finds out for a week.
+ *
+ * So: whatever a variant does to this page, every field it renders keeps its
+ * `{...block.at(...)}`.
+ *
+ * ── the hero's ground ───────────────────────────────────────────────────────
+ *
+ * `jtk/design.json` holds the palette and which of the ten fields to
+ * paint. It is a document rather than props written into this file for the same
+ * reason the copy is: it can then be changed without an agent, and the studio
+ * bar's live accent drives the same tokens. With the document empty — a fresh
+ * `jtk create`, before anything has been designed — the hero is a plain section on
+ * the kit's own ground, which is what a scaffold should be.
+ *
+ * ── the surface ─────────────────────────────────────────────────────────────
+ *
+ * The same document's `surface` block holds the other three choices: the ground
+ * the page is printed on, the edge its blocks are drawn with, and how they
+ * arrive. Empty means none, and none is a real choice rather than a missing
+ * one — on a page carrying strong photographs it is usually the right one. See
+ * `docs/surface.md` of @jtakeit/astro.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Blocks from '../../components/Blocks.astro';
+import HeroField from '../../components/motion/HeroField.astro';
+import Pattern from '../../components/surface/Pattern.astro';
+import { copyFor } from '../../copy';
+import { site } from '../../lib/site';
+import { localeOf, localeParams } from '../../lib/locale';
+import { SECTIONS } from '../../lib/sections';
+
+export const getStaticPaths = localeParams;
+
+const locale = localeOf(Astro.url.pathname);
+const { HOME } = copyFor(locale);
+// The home page of this language, by its address, as the door finds every
+// page — and the languages it exists in, for hreflang.
+const alternates = site.alternatesOf(site.page('/', locale));
+// And every language it can be read in, for the switch.
+const languages = site.languagesOf(site.page('/', locale));
+import design from '../../../jtk/design.json';
+
+const painted =
+  design.field !== '' && Array.isArray(design.colors) && design.colors.length === 4;
+
+const surface = design.surface ?? {};
+const grounded = Boolean(surface.pattern);
+// A site whose hero has a section of its own (src/components/sections/) draws
+// it in the page's order with the rest, and this file draws no first screen.
+const sectioned = SECTIONS.hero !== undefined;
+---
+
+<Layout title={HOME.title} description={HOME.description} suffix={false} alternates={alternates} languages={languages}>
+  {
+    grounded && (
+      <Pattern
+        pattern={surface.pattern as never}
+        scope={(surface.scope || 'page') as never}
+        size={surface.size || undefined}
+        weight={surface.weight || undefined}
+        opacity={surface.opacity || undefined}
+        draw={surface.draw === true}
+      />
+    )
+  }
+
+  <main id="content">
+    {sectioned ? null : painted ? (
+      <HeroField
+        field={design.field as never}
+        ground="var(--jtk-ground)"
+        colors={['var(--jtk-c1)', 'var(--jtk-c2)', 'var(--jtk-c3)', 'var(--jtk-c4)']}
+        scrim={design.scrim !== false}
+        class="hero"
+      >
+        <Hero />
+      </HeroField>
+    ) : (
+      <section class="hero"><Hero /></section>
+    )}
+
+    <Blocks />
+  </main>
+</Layout>

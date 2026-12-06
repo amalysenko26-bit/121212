@@ -1,0 +1,337 @@
+---
+/**
+ * The foot of every page: the business's name at the size of a building's
+ * lettering — in two lines at most, sized by its length — a line of its own,
+ * and a card of glass with where it is, when it is open, how to reach it and
+ * where it is elsewhere — then the legal pages. Brumy's foot, as design; every
+ * fact the business's, from the shared text (`contacts`, `hours`, `footer`).
+ * No «built on jtakeit»: the business pays for its site, and its foot is its
+ * own (the owner, 26 November 2026).
+ *
+ * The year is the build's (`virtual:jtk/build`), never the clock's at render:
+ * the page drawn live from a draft must be the page the build made.
+ */
+import Hours from './Hours.astro';
+import Label from './Label.astro';
+import { frameLang, frameWords } from './words';
+import { site } from '../../lib/site';
+import { copyFor } from '../../copy';
+import { langOf, withLocale } from '../../lib/locale';
+import { under } from '../../lib/under';
+import { YEAR } from 'virtual:jtk/build';
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+const lang = langOf(locale);
+const W = frameWords(lang);
+const wordsLang = frameLang(lang);
+const facts = site.facts(locale);
+const footer = site.shared(locale).block('footer');
+const contacts = site.shared(locale).block('contacts');
+const hours = site.shared(locale).block('hours');
+const name = facts.text('name');
+const street = facts.text('street');
+const postal = facts.text('postal_code');
+const city = facts.text('city');
+const country = facts.text('country');
+const countryName = (() => {
+  if (!/^[A-Z]{2}$/.test(country)) return country;
+  try {
+    return new Intl.DisplayNames([lang], { type: 'region' }).of(country) ?? country;
+  } catch {
+    return country;
+  }
+})();
+const phone = facts.text('phone');
+const email = facts.text('email');
+const maps = facts.text('maps');
+const social = facts.rows('social').filter((row) => row.text('url') !== '');
+const nameOfLink = (url: string): string => {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '').split('.')[0];
+    return host.charAt(0).toUpperCase() + host.slice(1);
+  } catch {
+    return url;
+  }
+};
+const imprint = site.page('/imprint', locale);
+const legal = [
+  { href: under(withLocale(locale, '/privacy')), label: copyFor(locale).PRIVACY.title },
+  ...(imprint.file !== undefined || imprint.blocks.length > 0 ? [{ href: under(withLocale(locale, '/imprint')), label: imprint.name || W.imprint }] : []),
+];
+const tagline = footer.text('tagline');
+// The name in two lines at most (the owner, 26 November 2026: «Манікюр
+// Педикюр Львів» stood in three): the longer line of its best cut in two,
+// in letters, and the size the line's width gives that many — about 0.58 em
+// a letter in the display face — never larger than the lettering's own.
+const words = name.trim().split(/\s+/).filter(Boolean);
+// Capitals counted wider, as the hero counts them (the owner, 28 November
+// 2026: «MANICURA • PEDICURA • MADRID» was sized as lowercase and ran into
+// a third line, cut with its top showing).
+const lettersOf = (some: string[]) => [...some.join(' ')].reduce((n, letter) => n + (letter !== letter.toLowerCase() ? 1.3 : 1), 0);
+let longest = lettersOf(words);
+for (let cut = 1; cut < words.length; cut += 1) {
+  longest = Math.min(longest, Math.max(lettersOf(words.slice(0, cut)), lettersOf(words.slice(cut))));
+}
+const markLetters = Math.max(4, Math.ceil(longest));
+---
+
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__top">
+      <p class="foot__mark" aria-hidden="true" data-fit-lines="2" style={`--letters: ${markLetters}`} {...facts.at('name')}>{name}</p>
+      {
+        tagline && (
+          <p class="foot__tagline" {...{ ...footer.at('tagline'), ...footer.lang('tagline') }}>
+            {tagline}
+          </p>
+        )
+      }
+    </div>
+
+    <div class="foot__card glass" {...facts.from()}>
+      <div class="foot__col">
+        <Label of={contacts} field="address_label" standIn={W.address} standInLang={wordsLang} />
+        <address class="foot__addr">
+          <strong {...facts.at('name')}>{name}</strong>
+          {street && <span {...facts.at('street')}>{street}</span>}
+          {(postal || city) && (
+            <span>
+              {postal && <span {...facts.at('postal_code')}>{postal}</span>} {city && <span {...{ ...facts.at('city'), ...contacts.lang('city') }}>{city}</span>}
+            </span>
+          )}
+          {countryName && <span data-country={country} {...facts.at('country')}>{countryName}</span>}
+        </address>
+        {maps && (
+          <a class="foot__link" href={maps} rel="noopener" target="_blank">
+            {contacts.text('maps_label') ? <span {...{ ...contacts.at('maps_label'), ...contacts.lang('maps_label') }}>{contacts.text('maps_label')}</span> : <span {...contacts.at('maps_label')} lang={wordsLang}>{W.directions}</span>} ↗
+          </a>
+        )}
+      </div>
+
+      <div class="foot__col">
+        <Label of={hours} field="label" standIn={W.hours} standInLang={wordsLang} />
+        <Hours locale={locale} />
+      </div>
+
+      <div class="foot__col">
+        <Label of={contacts} field="reach_label" standIn={W.write} standInLang={wordsLang} />
+        <p class="foot__reach">
+          {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} {...facts.at('phone')}>{phone}</a>}
+          {email && <a href={`mailto:${email}`} {...facts.at('email')}>{email}</a>}
+        </p>
+        {
+          social.length > 0 && (
+            <p class="foot__social">
+              {social.map((row) =>
+                row.text('label') ? (
+                  <a href={row.text('url')} rel="noopener me" target="_blank">
+                    <span {...{ ...row.at('label'), ...row.lang('label') }}>{row.text('label')}</span> ↗
+                  </a>
+                ) : (
+                  <a href={row.text('url')} rel="noopener me" target="_blank" data-jtk-fixed>
+                    {nameOfLink(row.text('url'))} ↗
+                  </a>
+                ),
+              )}
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="foot__base">
+      <span><span data-jtk-fixed>© {YEAR}</span> <span {...facts.at('name')}>{name}</span></span>
+      <nav class="foot__legal" aria-label={W.legal} lang={wordsLang} data-jtk-fixed>
+        {legal.map((one) => <a href={one.href}>{one.label}</a>)}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* A page whose contact section already says where, when and how — the
+     home page — does not hear it again in the foot: the address, the hours
+     and «open now» twice, a screen apart (19 November 2026, a staging site).
+     Every other page keeps them here. The same in the bare look. */
+  :global(body:has(.reach__card)) .foot__card {
+    display: none;
+  }
+  .foot {
+    padding: clamp(3rem, calc(var(--screen) * 0.08), 5rem) var(--gutter) clamp(1.5rem, calc(var(--screen) * 0.04), 2.5rem);
+    color: var(--ink);
+  }
+
+  .foot__in {
+    display: grid;
+    gap: clamp(1.4rem, calc(var(--screen) * 0.035), 2.2rem);
+    inline-size: var(--shell);
+    margin-inline: auto;
+  }
+
+  .foot__top {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  /* The one large gesture at the foot, so the page ends on the business, not on a form. */
+  .foot__mark {
+    margin: 0;
+    max-inline-size: 100%;
+    font-family: var(--font-display);
+    /* The line's width over its letters, so the longer line of two fits. */
+    font-size: min(13rem, calc(100cqi / (var(--letters, 10) * 0.58)));
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    color: color-mix(in srgb, var(--ink) 90%, transparent);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    /* Two lines, whatever a face wider than the guess does: cut at two. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    /* The cut is drawn at the padding's edge, and the lines are tighter than
+       the face: room above for Ä and É, below for g and y, given back by the
+       margin, so the name sits where it did (the owner, 28 November 2026:
+       «Fancy Nails» had its y cut off at the foot). */
+    padding-block: 0.12em 0.2em;
+    margin-block: -0.12em -0.12em;
+  }
+
+  .foot__tagline {
+    margin: 0 0 1rem;
+    max-inline-size: 22rem;
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--ink-quiet);
+  }
+
+  .foot__card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border-radius: calc(var(--radius) * 2.25);
+  }
+
+  .foot__col {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .foot__addr {
+    display: grid;
+    gap: 0.1rem;
+    font-style: normal;
+    font-size: 0.95rem;
+  }
+
+  .foot__addr strong {
+    font-weight: 600;
+  }
+
+  .foot__link,
+  .foot__reach a,
+  .foot__social a {
+    inline-size: fit-content;
+    color: var(--ink);
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-block-end: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+
+  .foot__link:hover,
+  .foot__reach a:hover,
+  .foot__social a:hover {
+    border-block-end-color: currentColor;
+  }
+
+  .foot__reach,
+  .foot__social {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .foot__social {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+
+  .foot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-quiet);
+  }
+
+  .foot__legal {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .foot__base a {
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .foot__card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  /*
+   * The name in two lines, as the hero's: the size the style guessed from
+   * its letters is held to the lines the face really made — stepped down
+   * while a third shows — once the face has loaded and again when the
+   * column changes width. Without a script the guess and the cut stand.
+   */
+  const fit = (mark: HTMLElement) => {
+    const most = Number(mark.dataset.fitLines || 2);
+    mark.style.fontSize = '';
+    // Measured whole: the cut at two lines would hide the third it looks for.
+    mark.style.setProperty('-webkit-line-clamp', 'none');
+    mark.style.setProperty('line-clamp', 'none');
+    mark.style.display = 'block';
+    let size = parseFloat(getComputedStyle(mark).fontSize);
+    const lines = () => {
+      const style = getComputedStyle(mark);
+      const tall = mark.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      return Math.round(tall / (parseFloat(style.lineHeight) || size * 0.92));
+    };
+    let guard = 30;
+    while (lines() > most && size > 16 && guard-- > 0) {
+      size *= 0.94;
+      mark.style.fontSize = `${size}px`;
+    }
+    mark.style.removeProperty('-webkit-line-clamp');
+    mark.style.removeProperty('line-clamp');
+    mark.style.removeProperty('display');
+  };
+  const all = () => document.querySelectorAll<HTMLElement>('.foot__mark[data-fit-lines]').forEach(fit);
+  document.fonts?.ready.then(all);
+  all();
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    all();
+  }, { passive: true });
+</script>

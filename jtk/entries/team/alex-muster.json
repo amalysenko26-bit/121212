@@ -1,0 +1,16 @@
+{
+  "id": "01a24bc5-fff5-7aec-887c-f8900233d54f",
+  "collection": "team",
+  "slug": "alex-muster",
+  "rank": "a0",
+  "visible": true,
+  "fields": {
+    "title": "Alex Muster",
+    "role": "Founder",
+    "portrait": {
+      "src": "media/jtk-example/9cc36d49a5a68ea6.jpg",
+      "alt": "A person in a linen shirt at a tall window, seen from behind"
+    },
+    "bio": "Started the business to do one thing well, and still does most of it."
+  }
+}

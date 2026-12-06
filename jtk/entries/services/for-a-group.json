@@ -1,0 +1,19 @@
+{
+  "id": "01a24bc5-ffcc-7b3c-bd8f-eef7ee1f80f1",
+  "collection": "services",
+  "slug": "for-a-group",
+  "rank": "a4",
+  "visible": true,
+  "fields": {
+    "title": "For a group",
+    "about": "For two to six people who come together: one appointment, planned around all of you.",
+    "photo": {
+      "src": "media/jtk-example/20de367cd3e742e2.jpg",
+      "alt": "A tidy work counter with a jug, a tray of tools and a linen towel"
+    },
+    "takes": 180,
+    "costs": {
+      "minor": 24000
+    }
+  }
+}

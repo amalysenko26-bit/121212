@@ -1,0 +1,103 @@
+{
+  "blocks": [
+    {
+      "_key": "contacts",
+      "type": "contacts",
+      "v": 1,
+      "name": "_romanovna.beauty_",
+      "city": "Zurich",
+      "street": "Musterstrasse 1",
+      "postal_code": "8000",
+      "country": "CH",
+      "phone": "+41 44 000 00 00",
+      "email": "hello@example.com",
+      "maps": "https://www.openstreetmap.org/search?query=8000%20Z%C3%BCrich",
+      "social": [
+        {
+          "_key": "social-1",
+          "label": "Instagram",
+          "url": "https://www.instagram.com/"
+        }
+      ]
+    },
+    {
+      "_key": "header",
+      "type": "header",
+      "v": 1,
+      "nav": [
+        {
+          "_key": "nav-services",
+          "label": "Services",
+          "link": "/services"
+        },
+        {
+          "_key": "nav-team",
+          "label": "Team",
+          "link": "/#team"
+        },
+        {
+          "_key": "nav-questions",
+          "label": "Questions",
+          "link": "/#questions"
+        },
+        {
+          "_key": "nav-contact",
+          "label": "Contact",
+          "link": "/#contact"
+        }
+      ],
+      "cta_label": "Get in touch",
+      "cta_link": "/#contact"
+    },
+    {
+      "_key": "hours",
+      "type": "hours",
+      "v": 1,
+      "rows": [
+        {
+          "_key": "hours-mon",
+          "day": "monday",
+          "opens": 540,
+          "closes": 1080
+        },
+        {
+          "_key": "hours-tue",
+          "day": "tuesday",
+          "opens": 540,
+          "closes": 1080
+        },
+        {
+          "_key": "hours-wed",
+          "day": "wednesday",
+          "opens": 540,
+          "closes": 1080
+        },
+        {
+          "_key": "hours-thu",
+          "day": "thursday",
+          "opens": 540,
+          "closes": 1080
+        },
+        {
+          "_key": "hours-fri",
+          "day": "friday",
+          "opens": 540,
+          "closes": 1080
+        },
+        {
+          "_key": "hours-sat",
+          "day": "saturday",
+          "opens": 540,
+          "closes": 840
+        }
+      ],
+      "note": "Sundays by appointment"
+    },
+    {
+      "_key": "footer",
+      "type": "footer",
+      "v": 1,
+      "tagline": "Good work, close to home."
+    }
+  ]
+}
