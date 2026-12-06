@@ -214,6 +214,21 @@
       "by": "agent",
       "from": "cf482acc"
     },
+    "blocks[intr0502].eyebrow": {
+      "at": "2026-12-06T20:49:47Z",
+      "by": "agent",
+      "from": "9827b087"
+    },
+    "blocks[intr0502].lead": {
+      "at": "2026-12-06T20:49:47Z",
+      "by": "agent",
+      "from": "a6426586"
+    },
+    "blocks[intr0502].title": {
+      "at": "2026-12-06T20:49:47Z",
+      "by": "agent",
+      "from": "aeb27a48"
+    },
     "blocks[ques0001].items[ques0101].answer": {
       "at": "2026-12-06T20:30:02Z",
       "by": "agent",
