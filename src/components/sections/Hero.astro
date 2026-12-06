@@ -68,7 +68,7 @@ const last = words.slice(words.length - tail).join(' ');
           {[0, 1, 2, 3].flatMap((round) =>
             clips.map((f, i) => (
               <div class="hx__tile" style={`--o:${(round * clips.length + i) % 5}`}>
-                <video class="hx__clip" src={`/video/${f}`} poster={poster} muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture disableremoteplayback />
+                <video class="hx__clip" src={`/video/${f}`} poster={poster} muted loop playsinline preload={round === 0 ? 'auto' : 'metadata'} tabindex="-1" disablepictureinpicture disableremoteplayback />
               </div>
             )),
           )}
@@ -217,13 +217,13 @@ const last = words.slice(words.length - tail).join(' ');
   /* ── footage as a row of upright clips: each keeps its own proportions (9:16),
      none is stretched, and the row drifts slowly sideways ── */
   .hx__bg {
-    container-type: size;
     background: #1b0b10;
   }
   .hx__track {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
+    block-size: 100%;
     display: flex;
     inline-size: max-content;
     animation: hx-drift 80s linear infinite;
@@ -231,8 +231,8 @@ const last = words.slice(words.length - tail).join(' ');
   }
   .hx__tile {
     flex: 0 0 auto;
-    block-size: 100cqh;
-    inline-size: calc(100cqh * 9 / 16);
+    block-size: 100%;
+    aspect-ratio: 9 / 16;
     min-inline-size: 11rem;
     border-inline-end: 3px solid rgb(27 11 16 / 0.85);
     overflow: hidden;
@@ -683,12 +683,14 @@ const last = words.slice(words.length - tail).join(' ');
       };
       fit();
       let wide = hero.clientWidth;
-      addEventListener('resize', () => {
-        if (hero.clientWidth !== wide) {
+      let tall = hero.clientHeight;
+      new ResizeObserver(() => {
+        if (Math.abs(hero.clientWidth - wide) > 4 || Math.abs(hero.clientHeight - tall) > 24) {
           wide = hero.clientWidth;
+          tall = hero.clientHeight;
           fit();
         }
-      });
+      }).observe(hero);
 
       let last: [number, number] | null = null;
       let wiped = false;
