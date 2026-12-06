@@ -1,45 +1,22 @@
 /*
- * The eye: a real photograph, with the lash extensions drawn over its upper
- * lid. One <path> holds every lash, so a frame is one write. Switching an
+ * The eye: a lifelike eye drawn in layers, with the lash extensions on its upper
+ * lid and a gaze that follows the pointer. One <path> holds every lash, so a frame is one write. Switching an
  * effect lets the old lashes shrink to the lid and the new ones grow out of it
  * from the inner corner to the outer one. The photograph itself is "own lashes".
  */
 
-/* The lash line of the photograph (1200 x 851), inner corner to outer corner. */
-const MARGIN = [
-  [92, 462], [108, 412], [148, 334], [200, 272], [280, 240], [400, 228], [500, 228],
-  [600, 238], [700, 246], [780, 264], [850, 292], [910, 332], [960, 382], [1010, 432],
-  [1060, 482], [1104, 514],
-];
-
-/* Catmull-Rom through the points, then walked by arc length. */
-const LINE = (() => {
-  const P = MARGIN;
-  const out = [];
-  for (let i = 0; i < P.length - 1; i++) {
-    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
-    for (let s = 0; s < 24; s++) {
-      const t = s / 24, t2 = t * t, t3 = t2 * t;
-      out.push([
-        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
-        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
-      ]);
-    }
-  }
-  out.push(P[P.length - 1]);
-  const acc = [0];
-  for (let i = 1; i < out.length; i++) acc.push(acc[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]));
-  return { out, acc, total: acc[acc.length - 1] };
-})();
+/* The upper lid's lash line: one cubic, inner corner to outer corner. */
+const LID = { p0: [150, 410], p1: [300, 190], p2: [800, 140], p3: [1060, 360] };
 
 function at(t) {
-  const d = Math.min(1, Math.max(0, t)) * LINE.total;
-  let i = 1;
-  while (i < LINE.acc.length - 1 && LINE.acc[i] < d) i++;
-  const a = LINE.out[i - 1], b = LINE.out[i];
-  const k = (d - LINE.acc[i - 1]) / ((LINE.acc[i] - LINE.acc[i - 1]) || 1);
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, tx: (b[0] - a[0]) / l, ty: (b[1] - a[1]) / l };
+  const u = 1 - t;
+  const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+  const x = a * LID.p0[0] + b * LID.p1[0] + c * LID.p2[0] + d * LID.p3[0];
+  const y = a * LID.p0[1] + b * LID.p1[1] + c * LID.p2[1] + d * LID.p3[1];
+  const tx = 3 * u * u * (LID.p1[0] - LID.p0[0]) + 6 * u * t * (LID.p2[0] - LID.p1[0]) + 3 * t * t * (LID.p3[0] - LID.p2[0]);
+  const ty = 3 * u * u * (LID.p1[1] - LID.p0[1]) + 6 * u * t * (LID.p2[1] - LID.p1[1]) + 3 * t * t * (LID.p3[1] - LID.p2[1]);
+  const l = Math.hypot(tx, ty) || 1;
+  return { x, y, tx: tx / l, ty: ty / l };
 }
 function rand(seed) {
   let s = seed >>> 0;
@@ -54,11 +31,11 @@ function rand(seed) {
    and how heavy a stroke is. */
 export const EFFECTS = {
   none: { count: 0, fan: 1, spread: 0, length: 0, curl: 0, width: 0 },
-  classic: { count: 38, fan: 1, spread: 0, length: 96, curl: 0.4, width: 4.4 },
-  d2: { count: 44, fan: 2, spread: 0.17, length: 106, curl: 0.42, width: 3.8 },
-  d3: { count: 48, fan: 3, spread: 0.21, length: 118, curl: 0.5, width: 3.3 },
-  d4: { count: 54, fan: 4, spread: 0.25, length: 130, curl: 0.54, width: 3.0 },
-  d5: { count: 58, fan: 6, spread: 0.3, length: 142, curl: 0.58, width: 2.6 },
+  classic: { count: 30, fan: 1, spread: 0, length: 120, curl: 0.42, width: 7.5 },
+  d2: { count: 36, fan: 2, spread: 0.17, length: 135, curl: 0.46, width: 6.2 },
+  d3: { count: 42, fan: 3, spread: 0.21, length: 150, curl: 0.5, width: 5.2 },
+  d4: { count: 48, fan: 4, spread: 0.25, length: 166, curl: 0.54, width: 4.6 },
+  d5: { count: 54, fan: 6, spread: 0.3, length: 182, curl: 0.58, width: 4.0 },
 };
 
 function strokes(name) {
@@ -71,7 +48,7 @@ function strokes(name) {
     const p = at(t);
     const bx = p.x, by = p.y, tx = p.tx, ty = p.ty;
     const nx = ty, ny = -tx; /* outward, away from the eye */
-    const lift = 0.1 + 0.66 * Math.pow(t, 1.1); /* leans toward the outer corner */
+    const lift = 0.06 + 0.58 * Math.pow(t, 1.1); /* leans toward the outer corner */
     const profile = 0.42 + 0.7 * Math.sin(Math.PI * Math.pow(t, 0.8)) + 0.16 * t;
     for (let k = 0; k < e.fan; k++) {
       const off = e.fan === 1 ? 0 : (k / (e.fan - 1) - 0.5) * 2 * e.spread * (0.7 + 0.5 * t);
@@ -118,10 +95,95 @@ function pathOf(list, grow, width) {
   return d;
 }
 
+/* Her own lashes: always there, short and fine. */
+function natural() {
+  const list = [];
+  const r = rand(4242);
+  for (let i = 0; i < 46; i++) {
+    const t = 0.03 + (i / 45) * 0.94;
+    const p = at(t);
+    const nx = p.ty, ny = -p.tx;
+    const a = 0.05 + 0.5 * t + (r() - 0.5) * 0.12;
+    const len = (36 + 40 * Math.sin(Math.PI * t)) * (0.8 + r() * 0.4);
+    const dx = nx * Math.cos(a) + p.tx * Math.sin(a);
+    const dy = ny * Math.cos(a) + p.ty * Math.sin(a);
+    list.push({ t, bx: p.x, by: p.y, dx, dy, ex: dx, ey: dy, len, w: 0.8 + r() * 0.4 });
+  }
+  return list;
+}
+
+/* What makes it an eye: fibres and crypts in the iris, veins in the white,
+   small lashes under the eye. Drawn once, seeded, the same every time. */
+function decorate(root) {
+  const r = rand(77);
+  const fib = root.querySelector('[data-eye-fibres]');
+  if (fib) {
+    const out = ['', '', '', ''];
+    for (let i = 0; i < 520; i++) {
+      const ang = r() * Math.PI * 2;
+      const r0 = 60 + r() * 8;
+      const r1 = 96 + r() * 86;
+      const wob = (r() - 0.5) * 0.07;
+      const x0 = Math.cos(ang) * r0, y0 = Math.sin(ang) * r0;
+      const x1 = Math.cos(ang + wob) * r1, y1 = Math.sin(ang + wob) * r1;
+      const m = r1 > 150 ? 2 : r() < 0.5 ? 0 : r() < 0.6 ? 3 : 1;
+      out[m] += blade(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, x1, y1, 1.4 + r() * 2.8);
+    }
+    ['f1', 'f2', 'f3', 'f4'].forEach((k, i) => fib.querySelector('[data-' + k + ']')?.setAttribute('d', out[i]));
+  }
+  const cr = root.querySelector('[data-eye-crypts]');
+  if (cr) {
+    let d = '';
+    for (let i = 0; i < 46; i++) {
+      const ang = r() * Math.PI * 2, rad = 112 + r() * 56;
+      const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
+      const l = 12 + r() * 20;
+      d += blade(x, y, x + Math.cos(ang) * l * 0.5, y + Math.sin(ang) * l * 0.5, x + Math.cos(ang) * l, y + Math.sin(ang) * l, 7 + r() * 9);
+    }
+    cr.innerHTML = '<path d="' + d + '"></path>';
+  }
+  const vn = root.querySelector('[data-eye-veins]');
+  if (vn) {
+    let d = '';
+    for (let i = 0; i < 16; i++) {
+      const left = i % 2 === 0;
+      const sx = left ? 170 + r() * 50 : 1030 - r() * 40;
+      const sy = (left ? 420 : 370) + (r() - 0.5) * 120;
+      const ex = left ? 330 + r() * 160 : 880 - r() * 150;
+      const ey = sy + (r() - 0.5) * 120;
+      d += 'M' + sx.toFixed(0) + ' ' + sy.toFixed(0) +
+        'C' + ((sx + ex) / 2 + (r() - 0.5) * 40).toFixed(0) + ' ' + (sy + (r() - 0.5) * 50).toFixed(0) + ' ' +
+        ((sx + ex) / 2 + (r() - 0.5) * 40).toFixed(0) + ' ' + (ey + (r() - 0.5) * 50).toFixed(0) + ' ' + ex.toFixed(0) + ' ' + ey.toFixed(0);
+      vn.setAttribute('stroke-width', '1.3');
+    }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d);
+    vn.appendChild(p);
+  }
+  const low = root.querySelector('[data-eye-lower]');
+  if (low) {
+    let d = '';
+    const P = [[1060, 360], [900, 590], [340, 640], [150, 410]];
+    for (let i = 0; i < 26; i++) {
+      const t = 0.1 + (i / 25) * 0.8, u = 1 - t;
+      const x = u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0];
+      const y = u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1];
+      const len = 20 + 22 * Math.sin(Math.PI * t) + r() * 8;
+      const ang = Math.PI / 2 + (t - 0.55) * 0.9 + (r() - 0.5) * 0.25;
+      const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len;
+      d += blade(x, y, x + (x1 - x) * 0.5, y + (y1 - y) * 0.5 + 2, x1, y1, 3.2);
+    }
+    low.setAttribute('d', d);
+  }
+}
+
 export function mount(root) {
   const lashes = root.querySelector('[data-eye-lashes]');
   const shade = root.querySelector('[data-eye-shade]');
+  const base = root.querySelector('[data-eye-natural]');
   if (!lashes) return;
+  if (base) base.setAttribute('d', pathOf(natural(), 1, 4.2));
+  decorate(root);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let current = 'none';
@@ -178,5 +240,33 @@ export function mount(root) {
   }
 
   setWidth('classic');
-  return { go, effects: Object.keys(EFFECTS) };
+
+  /* The gaze: the iris and pupil slide toward the pointer, a touch ahead of the
+     highlight, so the eye turns rather than the picture shifting. */
+  const iris = root.querySelector('[data-eye-iris]');
+  const pupil = root.querySelector('[data-eye-pupil]');
+  const spec = root.querySelector('[data-eye-spec]');
+  const ir = root.querySelector('[data-eye-ir]');
+  let gx = 0, gy = 0, tx = 0, ty = 0, pr = 1, tp = 1, raf2 = 0;
+  const loop = () => {
+    gx += (tx - gx) * 0.14;
+    gy += (ty - gy) * 0.14;
+    pr += (tp - pr) * 0.12;
+    if (iris) iris.setAttribute('transform', 'translate(' + (610 + gx * 105).toFixed(1) + ' ' + (385 + gy * 52).toFixed(1) + ')');
+    if (pupil) pupil.setAttribute('transform', 'translate(' + (gx * 9).toFixed(1) + ' ' + (gy * 5).toFixed(1) + ') scale(' + pr.toFixed(3) + ')');
+    if (ir) ir.setAttribute('transform', 'translate(' + (gx * -3).toFixed(1) + ' ' + (gy * -2).toFixed(1) + ')');
+    if (spec) spec.setAttribute('transform', 'translate(' + (gx * -42).toFixed(1) + ' ' + (gy * -22).toFixed(1) + ')');
+    if (Math.abs(tx - gx) + Math.abs(ty - gy) + Math.abs(tp - pr) > 0.002) raf2 = requestAnimationFrame(loop);
+    else raf2 = 0;
+  };
+  const look = (x, y) => {
+    tx = Math.max(-1, Math.min(1, x));
+    ty = Math.max(-1, Math.min(1, y));
+    if (!raf2) raf2 = requestAnimationFrame(loop);
+  };
+  const focus = (on) => {
+    tp = on ? 0.82 : 1;
+    if (!raf2) raf2 = requestAnimationFrame(loop);
+  };
+  return { go, effects: Object.keys(EFFECTS), look, focus };
 }
