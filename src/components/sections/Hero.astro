@@ -58,13 +58,11 @@ const last = words.slice(words.length - tail).join(' ');
     (
       <div class="hx__bg" aria-hidden="true" data-hx-bg>
         <div class="hx__track">
-          {[0, 1, 2, 3].flatMap((round) =>
-            clips.map((f, i) => (
-              <div class="hx__tile" style={`--o:${(round * clips.length + i) % 5}`}>
-                <video class="hx__clip" src={`/video/${f}`} poster={poster} muted loop playsinline preload={round === 0 ? 'auto' : 'metadata'} tabindex="-1" disablepictureinpicture disableremoteplayback />
-              </div>
-            )),
-          )}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div class="hx__tile">
+              <video class="hx__clip" src={`/video/${clips[i % clips.length]}`} poster={poster} autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback />
+            </div>
+          ))}
         </div>
         <div class="hx__veil" />
       </div>
@@ -209,42 +207,44 @@ const last = words.slice(words.length - tail).join(' ');
   .hx__bg {
     background: #1b0b10;
   }
+  /* Five upright columns across the screen, each a clip filling its column's whole height. */
   .hx__track {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    block-size: 100%;
-    display: flex;
-    inline-size: max-content;
-    animation: hx-drift 80s linear infinite;
-    will-change: transform;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .hx__tile {
-    flex: 0 0 auto;
-    block-size: 100%;
-    aspect-ratio: 9 / 16;
-    min-inline-size: 11rem;
-    border-inline-end: 3px solid rgb(27 11 16 / 0.85);
+    position: relative;
+    min-inline-size: 0;
     overflow: hidden;
+    border-inline-end: 3px solid rgb(27 11 16 / 0.85);
+  }
+  @media (max-width: 60rem) {
+    .hx__track {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .hx__tile:nth-child(n + 4) {
+      display: none;
+    }
+  }
+  @media (max-width: 36rem) {
+    .hx__track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hx__tile:nth-child(n + 3) {
+      display: none;
+    }
   }
   .hx__clip {
-    display: block;
+    position: absolute;
+    inset: 0;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
     object-position: 50% 40%;
     filter: saturate(1.1) contrast(1.05);
     pointer-events: none;
-  }
-  @keyframes hx-drift {
-    to {
-      transform: translateX(-25%);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hx__track {
-      animation: none;
-    }
   }
 
   .hx__in {
@@ -445,14 +445,7 @@ const last = words.slice(words.length - tail).join(' ');
         animation-timeline: scroll(root);
         animation-range: 0 70vh;
       }
-      @keyframes hx-drift {
-        to {
-          transform: scale(1.1) translateY(-4%);
-        }
-      }
-    }
-  }
-
+    
   .hx__stage {
     position: relative;
   }
@@ -523,35 +516,18 @@ const last = words.slice(words.length - tail).join(' ');
 </style>
 
 <script>
-  /* The footage is a row of upright clips sliding slowly sideways. Only the ones in
-     view are playing; the rest wait, so a phone is never asked to decode them all. */
-  const bg = document.querySelector<HTMLElement>('[data-hx-bg]');
-  if (bg) {
-    const clips = [...bg.querySelectorAll<HTMLVideoElement>('.hx__clip')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting && !document.hidden) {
-            if (v.dataset.set !== '1') {
-              v.dataset.set = '1';
-              v.addEventListener('loadedmetadata', () => { if (v.duration) v.currentTime = (Number(v.closest<HTMLElement>('.hx__tile')?.style.getPropertyValue('--o')) || 0) * 0.9 % v.duration; }, { once: true });
-              if (v.readyState >= 1 && v.duration) v.currentTime = (Number(v.closest<HTMLElement>('.hx__tile')?.style.getPropertyValue('--o')) || 0) * 0.9 % v.duration;
-            }
-            if (!still) v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        }
-      },
-      { rootMargin: '0px 120px' },
-    );
-    clips.forEach((v) => io.observe(v));
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) clips.forEach((v) => v.pause());
-    });
-  }
+  /* The columns play together; where a browser holds one back until it is nudged, nudge it. */
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-hx-bg] .hx__clip')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = () => videos.forEach((v, i) => {
+    if (still) return v.pause();
+    if (i > 0 && v.duration) v.currentTime = (i * 1.3) % v.duration;
+    v.play().catch(() => {});
+  });
+  videos.forEach((v) => v.addEventListener('loadeddata', () => { if (v.paused && !still) v.play().catch(() => {}); }, { once: true }));
+  go();
+  addEventListener('pointerdown', go, { once: true });
+  document.addEventListener('visibilitychange', () => (document.hidden ? videos.forEach((v) => v.pause()) : go()));
 </script>
 
 
