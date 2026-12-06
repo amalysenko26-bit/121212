@@ -59,7 +59,7 @@ const last = words.slice(words.length - tail).join(' ');
       <div class="hx__bg" aria-hidden="true" data-hx-bg>
         <div class="hx__track">
           {[0, 1, 2, 3, 4].map((i) => (
-            <div class="hx__tile">
+            <div class="hx__tile" style={poster ? `background-image:url(${poster})` : undefined}>
               <video class="hx__clip" src={`/video/${clips[i % clips.length]}`} poster={poster} autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture disableremoteplayback />
             </div>
           ))}
@@ -218,6 +218,8 @@ const last = words.slice(words.length - tail).join(' ');
     position: relative;
     min-inline-size: 0;
     overflow: hidden;
+    background-size: cover;
+    background-position: 50% 40%;
     border-inline-end: 3px solid rgb(27 11 16 / 0.85);
   }
   @media (max-width: 60rem) {
