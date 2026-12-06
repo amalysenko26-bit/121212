@@ -13,18 +13,13 @@
  * Adapting the design: replace tokens.css, and these imports with the brief's
  * typefaces (another `@fontsource` package, added to the scaffold's lockfile).
  */
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
-import '@fontsource/space-grotesk/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
-import '@fontsource/jetbrains-mono/500.css';
 import '../../styles/tokens.css';
 import '../../styles/look.css';
-import display from '@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2?url';
 import text from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 ---
 
-<link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/lora-500.woff" as="font" type="font/woff" crossorigin />
 <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
-<meta name="theme-color" content="#f8f7f4" />
+<meta name="theme-color" content="#faf5ef" />

@@ -4,9 +4,9 @@
   "scrim": true,
   "ground": "",
   "colors": [],
-  "paper": "#faf6f2",
-  "ink": "#1d1a18",
-  "accent": "#9c5a52",
+  "paper": "#faf5ef",
+  "ink": "#2a201d",
+  "accent": "#b3685d",
   "palette": {
     "bg": "",
     "surface": "",

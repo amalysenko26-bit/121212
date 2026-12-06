@@ -75,12 +75,32 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-500.woff') format('woff');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-italic-500.woff') format('woff');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 100%;
+}
+
 html:root {
   /* ── colour: Brumy's «snow» ──────────────────────────────────────────── */
-  --paper: #f8f7f4;
-  --paper-lift: #ffffff;
-  --paper-deep: #efece6;
-  --ink: #111110;
+  --paper: #faf5ef;
+  --paper-lift: #fffdf9;
+  --paper-deep: #f1e7dc;
+  --ink: #2a201d;
   /*
    * The quiet ink is the ink quietened towards the paper — two thirds of it, as
    * global.css does — and not a grey of its own: a fixed grey is 5.9:1 on this
@@ -90,10 +110,10 @@ html:root {
    * on any.
    */
   --ink-quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
-  --line: #e0ddd6;
-  --accent: #e2431f;
+  --line: #e6d9cb;
+  --accent: #b3685d;
   /* The accent as words on paper: a step deeper, 5:1 and more (WCAG 1.4.3). */
-  --accent-deep: #c4360f;
+  --accent-deep: #8f4a41;
   /*
    * And as words on any paper: the accent a step towards the ink — global.css
    * takes 70% of the accent, this palette 80%, so that it is the red it had —
@@ -102,13 +122,13 @@ html:root {
    * Four fifths of the accent is above 4.5:1 on this paper and its deeper grey.
    */
   --accent-ink: color-mix(in srgb, var(--accent) 80%, var(--ink));
-  --accent-hot: #ff8a5c;
+  --accent-hot: #d99a8c;
   /* Words on the accent: Layout.astro chooses by its lightness; this is the default. */
-  --on-accent: #16130f;
+  --on-accent: #ffffff;
   /* Words on the deep accent, where a control is filled with it: 5.4:1. */
   --on-accent-deep: #ffffff;
   /* The accent as channels, for a glow at a given strength: rgb(var(--glow) / .06). */
-  --glow: 226 67 31;
+  --glow: 179 104 93;
   /* A state that is fine: «open now». */
   --ok: #2f8f4e;
   /* Whether anything glows: 0 on paper, where a glow reads as a printing fault. */
@@ -116,9 +136,9 @@ html:root {
 
   /* ── type ────────────────────────────────────────────────────────────── */
   /* Each face, then its measured stand-in (above), then the system's. */
-  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Lora', 'Lora Fallback', Georgia, 'Times New Roman', serif;
   --font-text: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
   --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
@@ -127,11 +147,11 @@ html:root {
   --step-4: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem);
   --step-5: clamp(2.8rem, 1rem + 7vw, 7.5rem);
   /* The display step: the hero's heading. */
-  --step-6: clamp(3rem, 0.6rem + 8.4vw, 9.5rem);
-  --tracking-display: -0.022em;
+  --step-6: clamp(2.8rem, 0.8rem + 7vw, 7.2rem);
+  --tracking-display: -0.012em;
   --tracking-tight: -0.035em;
-  --tracking-label: 0.22em;
-  --leading-display: 0.94;
+  --tracking-label: 0.18em;
+  --leading-display: 1.02;
 
   /* ── space ───────────────────────────────────────────────────────────── */
   --space-1: 0.25rem;
@@ -155,7 +175,7 @@ html:root {
   --measure: var(--measure-read);
 
   /* ── radius: one base, the steps derived from it ─────────────────────── */
-  --radius: 8px;
+  --radius: 14px;
   --r-1: calc(var(--radius) * 0.5);
   --r-2: var(--radius);
   --r-3: calc(var(--radius) * 1.75);
@@ -183,7 +203,7 @@ html:root {
     0 0 0 1px rgb(17 17 16 / 0.06),
     0 1px 2px rgb(17 17 16 / 0.05),
     0 18px 40px -24px rgb(17 17 16 / 0.28);
-  --glass-blur: 18px;
+  --glass-blur: 22px;
   --glass-saturate: 170%;
   /* Where nothing is blurred behind it: a card, not a smear. */
   --glass-solid: rgb(255 255 255 / 0.92);
