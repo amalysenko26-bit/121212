@@ -3,15 +3,47 @@
   "locale": "en",
   "name": "Services & prices",
   "seo": {
-    "title": "Services and prices — lashes and brows in Rustavi",
-    "description": "_romanovna.beauty_ price list: lash extensions, removal, correction, brow tinting and lamination. Prices in GEL."
+    "description": "_romanovna.beauty_ price list: lash extensions, removal, correction, brow tinting and lamination. Prices in GEL.",
+    "title": "Services and prices — lashes and brows in Rustavi"
   },
   "blocks": [
     {
       "_key": "intr0001",
       "eyebrow": "Price list",
-      "title": "Services & prices",
-      "lead": "All prices are in GEL. Lashes first, then brows and combos below."
+      "lead": "All prices are in GEL. Lashes first, then brows and combos below.",
+      "title": "Services & prices"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[intr0001].eyebrow": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "dd206d12"
+    },
+    "blocks[intr0001].lead": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "0946a0bd"
+    },
+    "blocks[intr0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "adbfd9c2"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "adbfd9c2"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "e6eb84b9"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "c7cf46f2"
+    }
+  }
 }

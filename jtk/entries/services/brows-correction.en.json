@@ -2,7 +2,19 @@
   "of": "01b30000-0000-7000-8000-000000000008",
   "locale": "en",
   "fields": {
-    "title": "Brow correction",
-    "about": "With tweezers or wax."
+    "about": "With tweezers or wax.",
+    "title": "Brow correction"
+  },
+  "translated": {
+    "fields.about": {
+      "at": "2026-12-06T20:30:00Z",
+      "by": "agent",
+      "from": "4f4c8d22"
+    },
+    "fields.title": {
+      "at": "2026-12-06T20:30:00Z",
+      "by": "agent",
+      "from": "45885c60"
+    }
   }
 }

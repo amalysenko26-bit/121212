@@ -7,6 +7,7 @@
     },
     {
       "_key": "header",
+      "cta_label": "ჩაწერა",
       "nav": [
         {
           "_key": "nav-services",
@@ -24,8 +25,7 @@
           "_key": "nav-contacts",
           "label": "კონტაქტი"
         }
-      ],
-      "cta_label": "ჩაწერა"
+      ]
     },
     {
       "_key": "hours",
@@ -35,5 +35,47 @@
       "_key": "footer",
       "tagline": "წამწამები და წარბები რუსთავში."
     }
-  ]
+  ],
+  "translated": {
+    "blocks[contacts].city": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "fdb73fa3"
+    },
+    "blocks[footer].tagline": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "78d0f42b"
+    },
+    "blocks[header].cta_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "1b449f81"
+    },
+    "blocks[header].nav[nav-contacts].label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "blocks[header].nav[nav-effects].label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "9827b087"
+    },
+    "blocks[header].nav[nav-gallery].label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "f383610c"
+    },
+    "blocks[header].nav[nav-services].label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "adbfd9c2"
+    },
+    "blocks[hours].note": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "1d350d07"
+    }
+  }
 }

@@ -3,15 +3,47 @@
   "locale": "en",
   "name": "Contacts",
   "seo": {
-    "title": "Contacts and booking — _romanovna.beauty_, Rustavi",
-    "description": "Book lash extensions and brow services in Rustavi: request form and Instagram _romanovna.beauty_."
+    "description": "Book lash extensions and brow services in Rustavi: request form and Instagram _romanovna.beauty_.",
+    "title": "Contacts and booking — _romanovna.beauty_, Rustavi"
   },
   "blocks": [
     {
       "_key": "intr0301",
       "eyebrow": "Contacts",
-      "title": "Booking and contacts",
-      "lead": "Leave a request and we’ll get in touch. Or message us on Instagram."
+      "lead": "Leave a request and we’ll get in touch. Or message us on Instagram.",
+      "title": "Booking and contacts"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[intr0301].eyebrow": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "blocks[intr0301].lead": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "6bb363ca"
+    },
+    "blocks[intr0301].title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "bde03045"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "67e527a4"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "59fe9f69"
+    }
+  }
 }

@@ -3,15 +3,47 @@
   "locale": "ka",
   "name": "კონტაქტი",
   "seo": {
-    "title": "კონტაქტი და ჩაწერა — _romanovna.beauty_, რუსთავი",
-    "description": "ჩაწერა წამწამების დაგრძელებასა და წარბებზე რუსთავში: განაცხადის ფორმა და Instagram _romanovna.beauty_."
+    "description": "ჩაწერა წამწამების დაგრძელებასა და წარბებზე რუსთავში: განაცხადის ფორმა და Instagram _romanovna.beauty_.",
+    "title": "კონტაქტი და ჩაწერა — _romanovna.beauty_, რუსთავი"
   },
   "blocks": [
     {
       "_key": "intr0301",
       "eyebrow": "კონტაქტი",
-      "title": "ჩაწერა და კონტაქტი",
-      "lead": "დატოვეთ განაცხადი — ჩვენ დაგიკავშირდებით. ან მოგვწერეთ Instagram-ზე."
+      "lead": "დატოვეთ განაცხადი — ჩვენ დაგიკავშირდებით. ან მოგვწერეთ Instagram-ზე.",
+      "title": "ჩაწერა და კონტაქტი"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[intr0301].eyebrow": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "blocks[intr0301].lead": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "6bb363ca"
+    },
+    "blocks[intr0301].title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "bde03045"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "67e527a4"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "59fe9f69"
+    }
+  }
 }

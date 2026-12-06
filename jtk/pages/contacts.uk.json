@@ -3,15 +3,47 @@
   "locale": "uk",
   "name": "Контакти",
   "seo": {
-    "title": "Контакти та запис — _romanovna.beauty_, Руставі",
-    "description": "Запис на нарощування вій та брови в Руставі: форма заявки та Instagram _romanovna.beauty_."
+    "description": "Запис на нарощування вій та брови в Руставі: форма заявки та Instagram _romanovna.beauty_.",
+    "title": "Контакти та запис — _romanovna.beauty_, Руставі"
   },
   "blocks": [
     {
       "_key": "intr0301",
       "eyebrow": "Контакти",
-      "title": "Запис і контакти",
-      "lead": "Залиште заявку — ми зв’яжемося з вами. Або напишіть нам в Instagram."
+      "lead": "Залиште заявку — ми зв’яжемося з вами. Або напишіть нам в Instagram.",
+      "title": "Запис і контакти"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[intr0301].eyebrow": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "blocks[intr0301].lead": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "6bb363ca"
+    },
+    "blocks[intr0301].title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "bde03045"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "4c968bbb"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "67e527a4"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "59fe9f69"
+    }
+  }
 }

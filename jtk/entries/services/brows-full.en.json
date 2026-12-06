@@ -3,5 +3,12 @@
   "locale": "en",
   "fields": {
     "title": "Combo: brow lamination, correction and tinting"
+  },
+  "translated": {
+    "fields.title": {
+      "at": "2026-12-06T20:30:00Z",
+      "by": "agent",
+      "from": "8d767045"
+    }
   }
 }

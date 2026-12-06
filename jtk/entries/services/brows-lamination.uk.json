@@ -3,5 +3,12 @@
   "locale": "uk",
   "fields": {
     "title": "Ламінування брів"
+  },
+  "translated": {
+    "fields.title": {
+      "at": "2026-12-06T20:30:00Z",
+      "by": "agent",
+      "from": "ebe2067d"
+    }
   }
 }

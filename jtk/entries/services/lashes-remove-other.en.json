@@ -2,7 +2,19 @@
   "of": "01b30000-0000-7000-8000-000000000006",
   "locale": "en",
   "fields": {
-    "title": "Removing another salon’s work",
-    "about": "We remove lashes that were extended elsewhere."
+    "about": "We remove lashes that were extended elsewhere.",
+    "title": "Removing another salon’s work"
+  },
+  "translated": {
+    "fields.about": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "f9862da7"
+    },
+    "fields.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "2a99bb46"
+    }
   }
 }

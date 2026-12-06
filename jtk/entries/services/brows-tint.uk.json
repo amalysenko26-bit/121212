@@ -3,5 +3,12 @@
   "locale": "uk",
   "fields": {
     "title": "Фарбування брів"
+  },
+  "translated": {
+    "fields.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "aff732be"
+    }
   }
 }

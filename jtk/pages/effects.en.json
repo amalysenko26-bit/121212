@@ -3,15 +3,47 @@
   "locale": "en",
   "name": "Lash effects",
   "seo": {
-    "title": "Extension effects: classic, 2D, 3D, 4D — Rustavi",
-    "description": "See in the drawing how classic, 2D, 3D and 4D differ: how the density and volume of the lashes change."
+    "description": "See in the drawing how classic, 2D, 3D and 4D differ: how the density and volume of the lashes change.",
+    "title": "Extension effects: classic, 2D, 3D, 4D — Rustavi"
   },
   "blocks": [
     {
       "_key": "intr0501",
       "eyebrow": "Effects",
-      "title": "Which lash volume to choose",
-      "lead": "Flip through the effects and watch the look change: from light classic to maximum volume."
+      "lead": "Flip through the effects and watch the look change: from light classic to maximum volume.",
+      "title": "Which lash volume to choose"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[intr0501].eyebrow": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "9827b087"
+    },
+    "blocks[intr0501].lead": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "a6426586"
+    },
+    "blocks[intr0501].title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "aeb27a48"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "a0d609ed"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "a141fa28"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "c1fe750f"
+    }
+  }
 }

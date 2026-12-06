@@ -2,7 +2,19 @@
   "of": "01b30000-0000-7000-8000-000000000005",
   "locale": "en",
   "fields": {
-    "title": "Extension correction",
-    "about": "A correction costs 70% of the price of the extensions."
+    "about": "A correction costs 70% of the price of the extensions.",
+    "title": "Extension correction"
+  },
+  "translated": {
+    "fields.about": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "a3f9559c"
+    },
+    "fields.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "9e1cbcf5"
+    }
   }
 }

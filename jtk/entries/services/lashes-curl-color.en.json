@@ -2,7 +2,19 @@
   "of": "01b30000-0000-7000-8000-000000000004",
   "locale": "en",
   "fields": {
-    "title": "L or M curl, or coloured lashes",
-    "about": "A surcharge on any extension."
+    "about": "A surcharge on any extension.",
+    "title": "L or M curl, or coloured lashes"
+  },
+  "translated": {
+    "fields.about": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "8974571d"
+    },
+    "fields.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "708dfcab"
+    }
   }
 }

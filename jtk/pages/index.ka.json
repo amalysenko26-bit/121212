@@ -111,5 +111,232 @@
       "title": "ჩაწერა.",
       "topic_label": "რომელი მომსახურება გაინტერესებთ"
     }
-  ]
+  ],
+  "translated": {
+    "blocks[ctab0001].contact_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "6fc22179"
+    },
+    "blocks[ctab0001].cta_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "bcd67bec"
+    },
+    "blocks[ctab0001].lead": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "c54aaeea"
+    },
+    "blocks[ctab0001].message_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "a3822415"
+    },
+    "blocks[ctab0001].name_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "f9249a14"
+    },
+    "blocks[ctab0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "e32eaacd"
+    },
+    "blocks[ctab0001].topic_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "ca988a12"
+    },
+    "blocks[gall0001].eyebrow": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "cd885da6"
+    },
+    "blocks[gall0001].images[gall0101].alt": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "558678ce"
+    },
+    "blocks[gall0001].images[gall0102].alt": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "955d2140"
+    },
+    "blocks[gall0001].images[gall0103].alt": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "506f9747"
+    },
+    "blocks[gall0001].images[gall0105].alt": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "4ce39227"
+    },
+    "blocks[gall0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "c421f4cd"
+    },
+    "blocks[hero0001].cta_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "1b449f81"
+    },
+    "blocks[hero0001].eyebrow": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "20fdebd2"
+    },
+    "blocks[hero0001].image.alt": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "6c2f9221"
+    },
+    "blocks[hero0001].lead": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "f57e3a70"
+    },
+    "blocks[hero0001].more_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "adbfd9c2"
+    },
+    "blocks[hero0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "cf482acc"
+    },
+    "blocks[ques0001].items[ques0101].answer": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "a0468aa8"
+    },
+    "blocks[ques0001].items[ques0101].question": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "727a1db0"
+    },
+    "blocks[ques0001].items[ques0102].answer": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "ffa8f2d4"
+    },
+    "blocks[ques0001].items[ques0102].question": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "8dadcd8d"
+    },
+    "blocks[ques0001].items[ques0103].answer": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "bb867bd9"
+    },
+    "blocks[ques0001].items[ques0103].question": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "b61ea750"
+    },
+    "blocks[ques0001].items[ques0104].answer": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "2dcafd49"
+    },
+    "blocks[ques0001].items[ques0104].question": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "652aa17d"
+    },
+    "blocks[ques0001].items[ques0105].answer": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "59fbd86f"
+    },
+    "blocks[ques0001].items[ques0105].question": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "ab4734a4"
+    },
+    "blocks[ques0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "01a74196"
+    },
+    "blocks[serv0001].eyebrow": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "adbfd9c2"
+    },
+    "blocks[serv0001].lead": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "130e1f59"
+    },
+    "blocks[serv0001].more_label": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "f7bb59a9"
+    },
+    "blocks[serv0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "1d831d27"
+    },
+    "blocks[valu0001].eyebrow": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "63c3210d"
+    },
+    "blocks[valu0001].items[valu0101].text": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "af852d30"
+    },
+    "blocks[valu0001].items[valu0101].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "6e08ecc2"
+    },
+    "blocks[valu0001].items[valu0102].text": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "87594e52"
+    },
+    "blocks[valu0001].items[valu0102].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "fec11fd0"
+    },
+    "blocks[valu0001].items[valu0103].text": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "371914f3"
+    },
+    "blocks[valu0001].items[valu0103].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "20c1ede8"
+    },
+    "blocks[valu0001].title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "92cfd0a3"
+    },
+    "name": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "9772c5f9"
+    },
+    "seo.description": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "19bb46dd"
+    },
+    "seo.title": {
+      "at": "2026-12-06T20:30:02Z",
+      "by": "agent",
+      "from": "ffbf4681"
+    }
+  }
 }

@@ -3,5 +3,12 @@
   "locale": "ka",
   "fields": {
     "title": "კომპლექსი: წარბების შეღებვა და კორექცია"
+  },
+  "translated": {
+    "fields.title": {
+      "at": "2026-12-06T20:30:00Z",
+      "by": "agent",
+      "from": "3e2d7fcf"
+    }
   }
 }

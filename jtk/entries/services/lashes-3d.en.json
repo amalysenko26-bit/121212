@@ -2,7 +2,19 @@
   "of": "01b30000-0000-7000-8000-000000000003",
   "locale": "en",
   "fields": {
-    "title": "Lash extensions · 3D",
-    "about": "LED extensions with 3D volume. Takes about 2–2.5 hours."
+    "about": "LED extensions with 3D volume. Takes about 2–2.5 hours.",
+    "title": "Lash extensions · 3D"
+  },
+  "translated": {
+    "fields.about": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "dca6cdc3"
+    },
+    "fields.title": {
+      "at": "2026-12-06T20:30:01Z",
+      "by": "agent",
+      "from": "db8bd24f"
+    }
   }
 }
