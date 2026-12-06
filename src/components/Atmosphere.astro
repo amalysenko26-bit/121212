@@ -23,23 +23,85 @@
 
 <div class="lid" aria-hidden="true">
   <div class="lid__dark"></div>
-  <svg class="lid__top" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="lidSkin" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1b0b10" />
-        <stop offset="0.8" stop-color="#2a1519" />
-        <stop offset="1" stop-color="#4a2430" />
-      </linearGradient>
-    </defs>
-    <path d="M0 -10H1000V150Q500 330 0 150Z" fill="url(#lidSkin)"></path>
-    <path d="M0 150Q500 330 1000 150" fill="none" stroke="#e6d3ae" stroke-opacity="0.45" stroke-width="1.2" vector-effect="non-scaling-stroke"></path>
-    <path d="M30.0 160.5Q0.1 193.8 -11.8 201.7 M50.9 167.4Q20.9 202.4 9.0 210.8 M71.8 174.0Q41.9 210.7 30.0 219.6 M92.7 180.3Q63.0 218.7 51.2 228.0 M113.6 186.2Q84.3 226.3 72.6 236.0 M134.4 191.9Q105.8 233.5 94.3 243.7 M155.3 197.2Q127.4 240.4 116.1 251.0 M176.2 202.3Q149.1 246.9 138.2 257.9 M197.1 207.0Q171.0 253.0 160.5 264.5 M218.0 211.4Q193.0 258.8 182.9 270.6 M238.9 215.5Q215.1 264.2 205.5 276.4 M259.8 219.2Q237.4 269.2 228.3 281.8 M280.7 222.7Q259.7 273.9 251.3 286.8 M301.6 225.8Q282.2 278.2 274.4 291.4 M322.4 228.7Q304.8 282.0 297.7 295.6 M343.3 231.2Q327.5 285.5 321.1 299.4 M364.2 233.4Q350.3 288.7 344.7 302.8 M385.1 235.2Q373.2 291.4 368.3 305.7 M406.0 236.8Q396.1 293.7 392.1 308.3 M426.9 238.1Q419.1 295.6 415.9 310.4 M447.8 239.0Q442.2 297.1 439.9 312.0 M468.7 239.6Q465.3 298.1 463.9 313.2 M489.6 240.0Q488.4 298.7 488.0 313.8 M510.4 240.0Q511.6 298.7 512.0 313.8 M531.3 239.6Q534.7 298.1 536.1 313.2 M552.2 239.0Q557.8 297.1 560.1 312.0 M573.1 238.1Q580.9 295.6 584.1 310.4 M594.0 236.8Q603.9 293.7 607.9 308.3 M614.9 235.2Q626.8 291.4 631.7 305.7 M635.8 233.4Q649.7 288.7 655.3 302.8 M656.7 231.2Q672.5 285.5 678.9 299.4 M677.6 228.7Q695.2 282.0 702.3 295.6 M698.4 225.8Q717.8 278.2 725.6 291.4 M719.3 222.7Q740.3 273.9 748.7 286.8 M740.2 219.2Q762.6 269.2 771.7 281.8 M761.1 215.5Q784.9 264.2 794.5 276.4 M782.0 211.4Q807.0 258.8 817.1 270.6 M802.9 207.0Q829.0 253.0 839.5 264.5 M823.8 202.3Q850.9 246.9 861.8 257.9 M844.7 197.2Q872.6 240.4 883.9 251.0 M865.6 191.9Q894.2 233.5 905.7 243.7 M886.4 186.2Q915.7 226.3 927.4 236.0 M907.3 180.3Q937.0 218.7 948.8 228.0 M928.2 174.0Q958.1 210.7 970.0 219.6 M949.1 167.4Q979.1 202.4 991.0 210.8 M970.0 160.5Q999.9 193.8 1011.8 201.7" fill="none" stroke="#120609" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-  </svg>
-  <svg class="lid__bot" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false">
-    <path d="M0 310H1000V150Q500 -30 0 150Z" fill="url(#lidSkin)"></path>
-    <path d="M0 150Q500 -30 1000 150" fill="none" stroke="#e6d3ae" stroke-opacity="0.35" stroke-width="1.2" vector-effect="non-scaling-stroke"></path>
-  </svg>
+  <svg class="lid__top" focusable="false"></svg>
+  <svg class="lid__bot" focusable="false"></svg>
 </div>
+<script is:inline>
+  /* The lids are drawn in real pixels for this screen, so nothing is stretched: the
+     curve, the number of lashes and their length all follow the width. */
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    var top = document.querySelector('.lid__top');
+    var bot = document.querySelector('.lid__bot');
+    if (!top || !bot) return;
+    function el(name, attrs) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
+    }
+    var geo;
+    function size() {
+      var W = window.innerWidth, H = window.innerHeight;
+      var Hl = Math.round(H * 0.62);
+      var wide = W / H > 1;
+      geo = { W: W, H: H, Hl: Hl, wide: wide, edge: Hl * 0.5, sag: Math.max(36, Math.min(W * (wide ? 0.12 : 0.28), Hl * 0.3)) };
+      [top, bot].forEach(function (svg) {
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hl);
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', Hl);
+      });
+    }
+    /* k runs 0 → 1: a closed eye's lash line sags like a smile; an open eye's lid arches. */
+    function draw(k) {
+      var W = geo.W, Hl = geo.Hl, edge = geo.edge, wide = geo.wide;
+      var mid = edge + geo.sag * (1 - 2 * k);
+      var cy = edge + (mid - edge) * 2;
+      [top, bot].forEach(function (svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); });
+      var defs = el('defs', {});
+      var g = el('linearGradient', { id: 'lidSkin', x1: 0, y1: 0, x2: 0, y2: 1 });
+      [['0', '#1b0b10'], ['0.8', '#2a1519'], ['1', '#4a2430']].forEach(function (st) {
+        g.appendChild(el('stop', { offset: st[0], 'stop-color': st[1] }));
+      });
+      defs.appendChild(g);
+      top.appendChild(defs);
+      top.appendChild(el('path', { d: 'M0 -20H' + W + 'V' + edge + 'Q' + W / 2 + ' ' + cy + ' 0 ' + edge + 'Z', fill: 'url(#lidSkin)' }));
+      top.appendChild(el('path', { d: 'M0 ' + edge + 'Q' + W / 2 + ' ' + cy + ' ' + W + ' ' + edge, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.45, 'stroke-width': 1.2 }));
+      var n = Math.max(16, Math.round(W / (wide ? 24 : 15)));
+      var Lmax = Math.max(24, Math.min(70, W * 0.055));
+      var d = '';
+      for (var i = 0; i < n; i++) {
+        var t = 0.025 + (0.95 * i) / (n - 1);
+        var x = 2 * (1 - t) * t * (W / 2) + t * t * W;
+        var y = (1 - t) * (1 - t) * edge + 2 * (1 - t) * t * cy + t * t * edge;
+        var dx = 2 * (1 - t) * (W / 2) + 2 * t * (W / 2);
+        var dy = 2 * (1 - t) * (cy - edge) + 2 * t * (edge - cy);
+        var l = Math.hypot(dx, dy);
+        var nx = -dy / l, ny = dx / l;
+        if (ny < 0) { nx = -nx; ny = -ny; }
+        var m = 1 - Math.pow(Math.abs(2 * t - 1), 1.6);
+        var L = Lmax * (0.45 + 0.55 * m);
+        var side = (t - 0.5) * 2;
+        var ex = x + nx * L + side * L * 0.5, ey = y + ny * L - L * 0.1;
+        var qx = x + nx * L * 0.55 + side * L * 0.4, qy = y + ny * L * 0.65;
+        d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+      }
+      top.appendChild(el('path', { d: d, fill: 'none', stroke: '#120609', 'stroke-width': W < 600 ? 1.8 : 2.4, 'stroke-linecap': 'round' }));
+      var by = Hl - edge, bc = Hl - cy;
+      bot.appendChild(el('path', { d: 'M0 ' + (Hl + 10) + 'H' + W + 'V' + by + 'Q' + W / 2 + ' ' + bc + ' 0 ' + by + 'Z', fill: 'url(#lidSkin)' }));
+      bot.appendChild(el('path', { d: 'M0 ' + by + 'Q' + W / 2 + ' ' + bc + ' ' + W + ' ' + by, fill: 'none', stroke: '#e6d3ae', 'stroke-opacity': 0.35, 'stroke-width': 1.2 }));
+    }
+    var start = performance.now(), k = 0, raf;
+    function frame(now) {
+      var u = Math.min(1, Math.max(0, (now - start - 900) / 1500));
+      k = u * u * (3 - 2 * u);
+      draw(k);
+      if (now - start < 3000 && document.documentElement.classList.contains('lid-on')) raf = requestAnimationFrame(frame);
+    }
+    size();
+    frame(start);
+    addEventListener('resize', function () { size(); draw(k); });
+  })();
+</script>
 
 <canvas class="snow" aria-hidden="true"></canvas>
 
